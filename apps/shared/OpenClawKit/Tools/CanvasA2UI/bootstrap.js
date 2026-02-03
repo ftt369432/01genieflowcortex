@@ -32,10 +32,6 @@ if (modalElement && Array.isArray(modalElement.styles)) {
   modalElement.styles = [...modalElement.styles, modalStyles];
 }
 
-<<<<<<< HEAD
-const empty = Object.freeze({});
-=======
->>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 const emptyClasses = () => ({});
 const textHintStyles = () => ({ h1: {}, h2: {}, h3: {}, h4: {}, h5: {}, body: {}, caption: {} });
 
@@ -163,11 +159,7 @@ class OpenClawA2UIHost extends LitElement {
   };
 
   #processor = v0_8.Data.createSignalA2uiMessageProcessor();
-<<<<<<< HEAD
-  #themeProvider = new ContextProvider(this, {
-=======
   themeProvider = new ContextProvider(this, {
->>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
     context: themeContext,
     initialValue: openclawTheme,
   });
@@ -325,13 +317,8 @@ class OpenClawA2UIHost extends LitElement {
 
   #handleActionStatus(evt) {
     const detail = evt?.detail ?? null;
-<<<<<<< HEAD
-    if (!detail || typeof detail.id !== "string") return;
-    if (!this.pendingAction || this.pendingAction.id !== detail.id) return;
-=======
     if (!detail || typeof detail.id !== "string") {return;}
     if (!this.pendingAction || this.pendingAction.id !== detail.id) {return;}
->>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 
     if (detail.ok) {
       this.pendingAction = { ...this.pendingAction, phase: "sent", sentAt: Date.now() };
@@ -374,11 +361,7 @@ class OpenClawA2UIHost extends LitElement {
     for (const item of ctxItems) {
       const key = item?.key;
       const value = item?.value ?? null;
-<<<<<<< HEAD
-      if (!key || !value) continue;
-=======
       if (!key || !value) {continue;}
->>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 
       if (typeof value.path === "string") {
         const resolved = sourceNode
