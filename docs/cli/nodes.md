@@ -3,6 +3,10 @@ summary: "CLI reference for `openclaw nodes` (list/status/approve/invoke, camera
 read_when:
   - You’re managing paired nodes (cameras, screen, canvas)
   - You need to approve requests or invoke node commands
+<<<<<<< HEAD
+=======
+title: "nodes"
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ---
 
 # `openclaw nodes`
@@ -10,11 +14,19 @@ read_when:
 Manage paired nodes (devices) and invoke node capabilities.
 
 Related:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - Nodes overview: [Nodes](/nodes)
 - Camera: [Camera nodes](/nodes/camera)
 - Images: [Image nodes](/nodes/images)
 
 Common options:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `--url`, `--token`, `--timeout`, `--json`
 
 ## Common commands
@@ -44,6 +56,10 @@ openclaw nodes run --agent main --node <id|name|ip> --raw "git status"
 ```
 
 Invoke flags:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `--params <json>`: JSON object string (default `{}`).
 - `--invoke-timeout <ms>`: node invoke timeout (default `15000`).
 - `--idempotency-key <key>`: optional idempotency key.
@@ -58,6 +74,10 @@ Invoke flags:
 - Requires a node that advertises `system.run` (macOS companion app or headless node host).
 
 Flags:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `--cwd <path>`: working directory.
 - `--env <key=val>`: env override (repeatable).
 - `--command-timeout <ms>`: command timeout.

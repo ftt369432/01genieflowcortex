@@ -3,7 +3,13 @@ summary: "Sign in to GitHub Copilot from OpenClaw using the device flow"
 read_when:
   - You want to use GitHub Copilot as a model provider
   - You need the `openclaw models auth login-github-copilot` flow
+<<<<<<< HEAD
 ---
+=======
+title: "GitHub Copilot"
+---
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 # GitHub Copilot
 
 ## What is GitHub Copilot?
@@ -57,7 +63,11 @@ openclaw models set github-copilot/gpt-4o
 
 ```json5
 {
+<<<<<<< HEAD
   agents: { defaults: { model: { primary: "github-copilot/gpt-4o" } } }
+=======
+  agents: { defaults: { model: { primary: "github-copilot/gpt-4o" } } },
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 }
 ```
 

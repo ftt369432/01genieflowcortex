@@ -1,16 +1,28 @@
 ---
 description: Audit changelog entries before release
 ---
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 Audit changelog entries for all commits since the last release.
 
 ## Process
 
 1. **Find the last release tag:**
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
    ```bash
    git tag --sort=-version:refname | head -1
    ```
 
 2. **List all commits since that tag:**
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
    ```bash
    git log <tag>..HEAD --oneline
    ```
@@ -42,6 +54,10 @@ Audit changelog entries for all commits since the last release.
 ## Changelog Format Reference
 
 Sections (in order):
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `### Breaking Changes` - API changes requiring migration
 - `### Added` - New features
 - `### Changed` - Changes to existing functionality
@@ -49,5 +65,9 @@ Sections (in order):
 - `### Removed` - Removed features
 
 Attribution:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - Internal: `Fixed foo ([#123](https://github.com/badlogic/pi-mono/issues/123))`
 - External: `Added bar ([#456](https://github.com/badlogic/pi-mono/pull/456) by [@user](https://github.com/user))`

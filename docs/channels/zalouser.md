@@ -3,7 +3,13 @@ summary: "Zalo personal account support via zca-cli (QR login), capabilities, an
 read_when:
   - Setting up Zalo Personal for OpenClaw
   - Debugging Zalo Personal login or message flow
+<<<<<<< HEAD
 ---
+=======
+title: "Zalo Personal"
+---
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 # Zalo Personal (unofficial)
 
 Status: experimental. This integration automates a **personal Zalo account** via `zca-cli`.
@@ -11,29 +17,49 @@ Status: experimental. This integration automates a **personal Zalo account** via
 > **Warning:** This is an unofficial integration and may result in account suspension/ban. Use at your own risk.
 
 ## Plugin required
+<<<<<<< HEAD
 Zalo Personal ships as a plugin and is not bundled with the core install.
+=======
+
+Zalo Personal ships as a plugin and is not bundled with the core install.
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - Install via CLI: `openclaw plugins install @openclaw/zalouser`
 - Or from a source checkout: `openclaw plugins install ./extensions/zalouser`
 - Details: [Plugins](/plugin)
 
 ## Prerequisite: zca-cli
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 The Gateway machine must have the `zca` binary available in `PATH`.
 
 - Verify: `zca --version`
 - If missing, install zca-cli (see `extensions/zalouser/README.md` or the upstream zca-cli docs).
 
 ## Quick setup (beginner)
+<<<<<<< HEAD
 1) Install the plugin (see above).
 2) Login (QR, on the Gateway machine):
    - `openclaw channels login --channel zalouser`
    - Scan the QR code in the terminal with the Zalo mobile app.
 3) Enable the channel:
+=======
+
+1. Install the plugin (see above).
+2. Login (QR, on the Gateway machine):
+   - `openclaw channels login --channel zalouser`
+   - Scan the QR code in the terminal with the Zalo mobile app.
+3. Enable the channel:
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 
 ```json5
 {
   channels: {
     zalouser: {
       enabled: true,
+<<<<<<< HEAD
       dmPolicy: "pairing"
     }
   }
@@ -44,14 +70,35 @@ The Gateway machine must have the `zca` binary available in `PATH`.
 5) DM access defaults to pairing; approve the pairing code on first contact.
 
 ## What it is
+=======
+      dmPolicy: "pairing",
+    },
+  },
+}
+```
+
+4. Restart the Gateway (or finish onboarding).
+5. DM access defaults to pairing; approve the pairing code on first contact.
+
+## What it is
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - Uses `zca listen` to receive inbound messages.
 - Uses `zca msg ...` to send replies (text/media/link).
 - Designed for “personal account” use cases where Zalo Bot API is not available.
 
 ## Naming
+<<<<<<< HEAD
 Channel id is `zalouser` to make it explicit this automates a **personal Zalo user account** (unofficial). We keep `zalo` reserved for a potential future official Zalo API integration.
 
 ## Finding IDs (directory)
+=======
+
+Channel id is `zalouser` to make it explicit this automates a **personal Zalo user account** (unofficial). We keep `zalo` reserved for a potential future official Zalo API integration.
+
+## Finding IDs (directory)
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 Use the directory CLI to discover peers/groups and their IDs:
 
 ```bash
@@ -61,18 +108,34 @@ openclaw directory groups list --channel zalouser --query "work"
 ```
 
 ## Limits
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - Outbound text is chunked to ~2000 characters (Zalo client limits).
 - Streaming is blocked by default.
 
 ## Access control (DMs)
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 `channels.zalouser.dmPolicy` supports: `pairing | allowlist | open | disabled` (default: `pairing`).
 `channels.zalouser.allowFrom` accepts user IDs or names. The wizard resolves names to IDs via `zca friend find` when available.
 
 Approve via:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `openclaw pairing list zalouser`
 - `openclaw pairing approve zalouser <code>`
 
 ## Group access (optional)
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - Default: `channels.zalouser.groupPolicy = "open"` (groups allowed). Use `channels.defaults.groupPolicy` to override the default when unset.
 - Restrict to an allowlist with:
   - `channels.zalouser.groupPolicy = "allowlist"`
@@ -82,6 +145,10 @@ Approve via:
 - On startup, OpenClaw resolves group/user names in allowlists to IDs and logs the mapping; unresolved entries are kept as typed.
 
 Example:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ```json5
 {
   channels: {
@@ -89,14 +156,25 @@ Example:
       groupPolicy: "allowlist",
       groups: {
         "123456789": { allow: true },
+<<<<<<< HEAD
         "Work Chat": { allow: true }
       }
     }
   }
+=======
+        "Work Chat": { allow: true },
+      },
+    },
+  },
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 }
 ```
 
 ## Multi-account
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 Accounts map to zca profiles. Example:
 
 ```json5
@@ -106,18 +184,33 @@ Accounts map to zca profiles. Example:
       enabled: true,
       defaultAccount: "default",
       accounts: {
+<<<<<<< HEAD
         work: { enabled: true, profile: "work" }
       }
     }
   }
+=======
+        work: { enabled: true, profile: "work" },
+      },
+    },
+  },
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 }
 ```
 
 ## Troubleshooting
 
 **`zca` not found:**
+<<<<<<< HEAD
 - Install zca-cli and ensure it’s on `PATH` for the Gateway process.
 
 **Login doesn’t stick:**
+=======
+
+- Install zca-cli and ensure it’s on `PATH` for the Gateway process.
+
+**Login doesn’t stick:**
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `openclaw channels status --probe`
 - Re-login: `openclaw channels logout --channel zalouser && openclaw channels login --channel zalouser`

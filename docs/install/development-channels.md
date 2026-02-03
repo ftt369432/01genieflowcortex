@@ -3,6 +3,10 @@ summary: "Stable, beta, and dev channels: semantics, switching, and tagging"
 read_when:
   - You want to switch between stable/beta/dev
   - You are tagging or publishing prereleases
+<<<<<<< HEAD
+=======
+title: "Development Channels"
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ---
 
 # Development channels

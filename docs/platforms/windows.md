@@ -3,22 +3,41 @@ summary: "Windows (WSL2) support + companion app status"
 read_when:
   - Installing OpenClaw on Windows
   - Looking for Windows companion app status
+<<<<<<< HEAD
 ---
+=======
+title: "Windows (WSL2)"
+---
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 # Windows (WSL2)
 
 OpenClaw on Windows is recommended **via WSL2** (Ubuntu recommended). The
 CLI + Gateway run inside Linux, which keeps the runtime consistent and makes
 tooling far more compatible (Node/Bun/pnpm, Linux binaries, skills). Native
+<<<<<<< HEAD
 Windows installs are untested and more problematic.
+=======
+Windows might be trickier. WSL2 gives you the full Linux experience — one command
+to install: `wsl --install`.
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 
 Native Windows companion apps are planned.
 
 ## Install (WSL2)
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - [Getting Started](/start/getting-started) (use inside WSL)
 - [Install & updates](/install/updating)
 - Official WSL2 guide (Microsoft): https://learn.microsoft.com/windows/wsl/install
 
 ## Gateway
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - [Gateway runbook](/gateway)
 - [Configuration](/gateway/configuration)
 
@@ -87,6 +106,10 @@ netsh interface portproxy add v4tov4 listenport=$ListenPort listenaddress=0.0.0.
 ```
 
 Notes:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - SSH from another machine targets the **Windows host IP** (example: `ssh user@windows-host -p 2222`).
 - Remote nodes must point at a **reachable** Gateway URL (not `127.0.0.1`); use
   `openclaw status --all` to confirm.

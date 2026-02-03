@@ -4,6 +4,10 @@ read_when:
   - You need to inspect raw model output for reasoning leakage
   - You want to run the Gateway in watch mode while iterating
   - You need a repeatable debugging workflow
+<<<<<<< HEAD
+=======
+title: "Debugging"
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ---
 
 # Debugging
@@ -66,13 +70,21 @@ If you don’t have a global install yet, run the CLI via `pnpm openclaw ...`.
 
 What this does:
 
+<<<<<<< HEAD
 1) **Profile isolation** (global `--dev`)
+=======
+1. **Profile isolation** (global `--dev`)
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
    - `OPENCLAW_PROFILE=dev`
    - `OPENCLAW_STATE_DIR=~/.openclaw-dev`
    - `OPENCLAW_CONFIG_PATH=~/.openclaw-dev/openclaw.json`
    - `OPENCLAW_GATEWAY_PORT=19001` (browser/canvas shift accordingly)
 
+<<<<<<< HEAD
 2) **Dev bootstrap** (`gateway --dev`)
+=======
+2. **Dev bootstrap** (`gateway --dev`)
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
    - Writes a minimal config if missing (`gateway.mode=local`, bind loopback).
    - Sets `agent.workspace` to the dev workspace.
    - Sets `agent.skipBootstrap=true` (no BOOTSTRAP.md).

@@ -191,12 +191,21 @@ docker compose "${COMPOSE_ARGS[@]}" run --rm openclaw-cli onboard --no-install-d
 echo ""
 echo "==> Provider setup (optional)"
 echo "WhatsApp (QR):"
+<<<<<<< HEAD
 echo "  ${COMPOSE_HINT} run --rm openclaw-cli providers login"
 echo "Telegram (bot token):"
 echo "  ${COMPOSE_HINT} run --rm openclaw-cli providers add --provider telegram --token <token>"
 echo "Discord (bot token):"
 echo "  ${COMPOSE_HINT} run --rm openclaw-cli providers add --provider discord --token <token>"
 echo "Docs: https://docs.openclaw.ai/providers"
+=======
+echo "  ${COMPOSE_HINT} run --rm openclaw-cli channels login"
+echo "Telegram (bot token):"
+echo "  ${COMPOSE_HINT} run --rm openclaw-cli channels add --channel telegram --token <token>"
+echo "Discord (bot token):"
+echo "  ${COMPOSE_HINT} run --rm openclaw-cli channels add --channel discord --token <token>"
+echo "Docs: https://docs.openclaw.ai/channels"
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 
 echo ""
 echo "==> Starting gateway"
@@ -211,4 +220,8 @@ echo "Token: $OPENCLAW_GATEWAY_TOKEN"
 echo ""
 echo "Commands:"
 echo "  ${COMPOSE_HINT} logs -f openclaw-gateway"
+<<<<<<< HEAD
 echo "  ${COMPOSE_HINT} exec openclaw-gateway node dist/index.mjs health --token \"$OPENCLAW_GATEWAY_TOKEN\""
+=======
+echo "  ${COMPOSE_HINT} exec openclaw-gateway node dist/index.js health --token \"$OPENCLAW_GATEWAY_TOKEN\""
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3

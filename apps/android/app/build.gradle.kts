@@ -21,8 +21,13 @@ android {
     applicationId = "ai.openclaw.android"
     minSdk = 31
     targetSdk = 36
+<<<<<<< HEAD
     versionCode = 202601290
     versionName = "2026.1.29"
+=======
+    versionCode = 202602010
+    versionName = "2026.2.1"
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
   }
 
   buildTypes {

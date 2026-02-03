@@ -4,6 +4,10 @@ read_when:
   - Configuring broadcast groups
   - Debugging multi-agent replies in WhatsApp
 status: experimental
+<<<<<<< HEAD
+=======
+title: "Broadcast Groups"
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ---
 
 # Broadcast Groups
@@ -22,7 +26,13 @@ Broadcast groups are evaluated after channel allowlists and group activation rul
 ## Use Cases
 
 ### 1. Specialized Agent Teams
+<<<<<<< HEAD
 Deploy multiple agents with atomic, focused responsibilities:
+=======
+
+Deploy multiple agents with atomic, focused responsibilities:
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ```
 Group: "Development Team"
 Agents:
@@ -35,6 +45,10 @@ Agents:
 Each agent processes the same message and provides its specialized perspective.
 
 ### 2. Multi-Language Support
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ```
 Group: "International Support"
 Agents:
@@ -44,6 +58,10 @@ Agents:
 ```
 
 ### 3. Quality Assurance Workflows
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ```
 Group: "Customer Support"
 Agents:
@@ -52,6 +70,10 @@ Agents:
 ```
 
 ### 4. Task Automation
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ```
 Group: "Project Management"
 Agents:
@@ -65,6 +87,10 @@ Agents:
 ### Basic Setup
 
 Add a top-level `broadcast` section (next to `bindings`). Keys are WhatsApp peer ids:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - group chats: group JID (e.g. `120363403215116621@g.us`)
 - DMs: E.164 phone number (e.g. `+15551234567`)
 
@@ -83,7 +109,13 @@ Add a top-level `broadcast` section (next to `bindings`). Keys are WhatsApp peer
 Control how agents process messages:
 
 #### Parallel (Default)
+<<<<<<< HEAD
 All agents process simultaneously:
+=======
+
+All agents process simultaneously:
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ```json
 {
   "broadcast": {
@@ -94,7 +126,13 @@ All agents process simultaneously:
 ```
 
 #### Sequential
+<<<<<<< HEAD
 Agents process in order (one waits for previous to finish):
+=======
+
+Agents process in order (one waits for previous to finish):
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ```json
 {
   "broadcast": {
@@ -152,7 +190,11 @@ Agents process in order (one waits for previous to finish):
 4. **If not in broadcast list**:
    - Normal routing applies (first matching binding)
 
+<<<<<<< HEAD
 Note: broadcast groups do not bypass channel allowlists or group activation rules (mentions/commands/etc). They only change *which agents run* when a message is eligible for processing.
+=======
+Note: broadcast groups do not bypass channel allowlists or group activation rules (mentions/commands/etc). They only change _which agents run_ when a message is eligible for processing.
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 
 ### Session Isolation
 
@@ -166,6 +208,10 @@ Each agent in a broadcast group maintains completely separate:
 - **Group context buffer** (recent group messages used for context) is shared per peer, so all broadcast agents see the same context when triggered
 
 This allows each agent to have:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - Different personalities
 - Different tool access (e.g., read-only vs. read-write)
 - Different models (e.g., opus vs. sonnet)
@@ -176,6 +222,10 @@ This allows each agent to have:
 In group `120363403215116621@g.us` with agents `["alfred", "baerbel"]`:
 
 **Alfred's context:**
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ```
 Session: agent:alfred:whatsapp:group:120363403215116621@g.us
 History: [user message, alfred's previous responses]
@@ -184,8 +234,14 @@ Tools: read, write, exec
 ```
 
 **Bärbel's context:**
+<<<<<<< HEAD
 ```
 Session: agent:baerbel:whatsapp:group:120363403215116621@g.us  
+=======
+
+```
+Session: agent:baerbel:whatsapp:group:120363403215116621@g.us
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 History: [user message, baerbel's previous responses]
 Workspace: /Users/pascal/openclaw-baerbel/
 Tools: read only
@@ -230,10 +286,17 @@ Give agents only the tools they need:
 {
   "agents": {
     "reviewer": {
+<<<<<<< HEAD
       "tools": { "allow": ["read", "exec"] }  // Read-only
     },
     "fixer": {
       "tools": { "allow": ["read", "write", "edit", "exec"] }  // Read-write
+=======
+      "tools": { "allow": ["read", "exec"] } // Read-only
+    },
+    "fixer": {
+      "tools": { "allow": ["read", "write", "edit", "exec"] } // Read-write
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
     }
   }
 }
@@ -242,6 +305,10 @@ Give agents only the tools they need:
 ### 4. Monitor Performance
 
 With many agents, consider:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - Using `"strategy": "parallel"` (default) for speed
 - Limiting broadcast groups to 5-10 agents
 - Using faster models for simpler agents
@@ -260,6 +327,10 @@ Result: Agent A and C respond, Agent B logs error
 ### Providers
 
 Broadcast groups currently work with:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - ✅ WhatsApp (implemented)
 - 🚧 Telegram (planned)
 - 🚧 Discord (planned)
@@ -272,7 +343,14 @@ Broadcast groups work alongside existing routing:
 ```json
 {
   "bindings": [
+<<<<<<< HEAD
     { "match": { "channel": "whatsapp", "peer": { "kind": "group", "id": "GROUP_A" } }, "agentId": "alfred" }
+=======
+    {
+      "match": { "channel": "whatsapp", "peer": { "kind": "group", "id": "GROUP_A" } },
+      "agentId": "alfred"
+    }
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
   ],
   "broadcast": {
     "GROUP_B": ["agent1", "agent2"]
@@ -290,11 +368,19 @@ Broadcast groups work alongside existing routing:
 ### Agents Not Responding
 
 **Check:**
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 1. Agent IDs exist in `agents.list`
 2. Peer ID format is correct (e.g., `120363403215116621@g.us`)
 3. Agents are not in deny lists
 
 **Debug:**
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ```bash
 tail -f ~/.openclaw/logs/gateway.log | grep broadcast
 ```
@@ -308,6 +394,10 @@ tail -f ~/.openclaw/logs/gateway.log | grep broadcast
 ### Performance Issues
 
 **If slow with many agents:**
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - Reduce number of agents per group
 - Use lighter models (sonnet instead of opus)
 - Check sandbox startup time
@@ -329,9 +419,27 @@ tail -f ~/.openclaw/logs/gateway.log | grep broadcast
   },
   "agents": {
     "list": [
+<<<<<<< HEAD
       { "id": "code-formatter", "workspace": "~/agents/formatter", "tools": { "allow": ["read", "write"] } },
       { "id": "security-scanner", "workspace": "~/agents/security", "tools": { "allow": ["read", "exec"] } },
       { "id": "test-coverage", "workspace": "~/agents/testing", "tools": { "allow": ["read", "exec"] } },
+=======
+      {
+        "id": "code-formatter",
+        "workspace": "~/agents/formatter",
+        "tools": { "allow": ["read", "write"] }
+      },
+      {
+        "id": "security-scanner",
+        "workspace": "~/agents/security",
+        "tools": { "allow": ["read", "exec"] }
+      },
+      {
+        "id": "test-coverage",
+        "workspace": "~/agents/testing",
+        "tools": { "allow": ["read", "exec"] }
+      },
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
       { "id": "docs-checker", "workspace": "~/agents/docs", "tools": { "allow": ["read"] } }
     ]
   }
@@ -340,6 +448,10 @@ tail -f ~/.openclaw/logs/gateway.log | grep broadcast
 
 **User sends:** Code snippet  
 **Responses:**
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - code-formatter: "Fixed indentation and added type hints"
 - security-scanner: "⚠️ SQL injection vulnerability in line 12"
 - test-coverage: "Coverage is 45%, missing tests for error cases"
@@ -381,7 +493,10 @@ interface OpenClawConfig {
 - `strategy` (optional): How to process agents
   - `"parallel"` (default): All agents process simultaneously
   - `"sequential"`: Agents process in array order
+<<<<<<< HEAD
   
+=======
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `[peerId]`: WhatsApp group JID, E.164 number, or other peer ID
   - Value: Array of agent IDs that should process messages
 
@@ -395,6 +510,10 @@ interface OpenClawConfig {
 ## Future Enhancements
 
 Planned features:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - [ ] Shared context mode (agents see each other's responses)
 - [ ] Agent coordination (agents can signal each other)
 - [ ] Dynamic agent selection (choose agents based on message content)

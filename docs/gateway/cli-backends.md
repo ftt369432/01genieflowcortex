@@ -4,7 +4,13 @@ read_when:
   - You want a reliable fallback when API providers fail
   - You are running Claude Code CLI or other local AI CLIs and want to reuse them
   - You need a text-only, tool-free path that still supports sessions and images
+<<<<<<< HEAD
 ---
+=======
+title: "CLI Backends"
+---
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 # CLI backends (fallback runtime)
 
 OpenClaw can run **local AI CLIs** as a **text-only fallback** when API providers are down,
@@ -41,11 +47,19 @@ command path:
     defaults: {
       cliBackends: {
         "claude-cli": {
+<<<<<<< HEAD
           command: "/opt/homebrew/bin/claude"
         }
       }
     }
   }
+=======
+          command: "/opt/homebrew/bin/claude",
+        },
+      },
+    },
+  },
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 }
 ```
 
@@ -61,6 +75,7 @@ Add a CLI backend to your fallback list so it only runs when primary models fail
     defaults: {
       model: {
         primary: "anthropic/claude-opus-4-5",
+<<<<<<< HEAD
         fallbacks: [
           "claude-cli/opus-4.5"
         ]
@@ -71,10 +86,24 @@ Add a CLI backend to your fallback list so it only runs when primary models fail
       }
     }
   }
+=======
+        fallbacks: ["claude-cli/opus-4.5"],
+      },
+      models: {
+        "anthropic/claude-opus-4-5": { alias: "Opus" },
+        "claude-cli/opus-4.5": {},
+      },
+    },
+  },
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 }
 ```
 
 Notes:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - If you use `agents.defaults.models` (allowlist), you must include `claude-cli/...`.
 - If the primary provider fails (auth, rate limits, timeouts), OpenClaw will
   try the CLI backend next.
@@ -102,7 +131,11 @@ The provider id becomes the left side of your model ref:
     defaults: {
       cliBackends: {
         "claude-cli": {
+<<<<<<< HEAD
           command: "/opt/homebrew/bin/claude"
+=======
+          command: "/opt/homebrew/bin/claude",
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
         },
         "my-cli": {
           command: "my-cli",
@@ -112,7 +145,11 @@ The provider id becomes the left side of your model ref:
           modelArg: "--model",
           modelAliases: {
             "claude-opus-4-5": "opus",
+<<<<<<< HEAD
             "claude-sonnet-4-5": "sonnet"
+=======
+            "claude-sonnet-4-5": "sonnet",
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
           },
           sessionArg: "--session",
           sessionMode: "existing",
@@ -121,21 +158,37 @@ The provider id becomes the left side of your model ref:
           systemPromptWhen: "first",
           imageArg: "--image",
           imageMode: "repeat",
+<<<<<<< HEAD
           serialize: true
         }
       }
     }
   }
+=======
+          serialize: true,
+        },
+      },
+    },
+  },
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 }
 ```
 
 ## How it works
 
+<<<<<<< HEAD
 1) **Selects a backend** based on the provider prefix (`claude-cli/...`).
 2) **Builds a system prompt** using the same OpenClaw prompt + workspace context.
 3) **Executes the CLI** with a session id (if supported) so history stays consistent.
 4) **Parses output** (JSON or plain text) and returns the final text.
 5) **Persists session ids** per backend, so follow-ups reuse the same CLI session.
+=======
+1. **Selects a backend** based on the provider prefix (`claude-cli/...`).
+2. **Builds a system prompt** using the same OpenClaw prompt + workspace context.
+3. **Executes the CLI** with a session id (if supported) so history stays consistent.
+4. **Parses output** (JSON or plain text) and returns the final text.
+5. **Persists session ids** per backend, so follow-ups reuse the same CLI session.
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 
 ## Sessions
 
@@ -172,6 +225,10 @@ load local files from plain paths (Claude Code CLI behavior).
 - `output: "text"` treats stdout as the final response.
 
 Input modes:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `input: "arg"` (default) passes the prompt as the last CLI arg.
 - `input: "stdin"` sends the prompt via stdin.
 - If the prompt is very long and `maxPromptArgChars` is set, stdin is used.

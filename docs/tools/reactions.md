@@ -2,7 +2,13 @@
 summary: "Reaction semantics shared across channels"
 read_when:
   - Working on reactions in any channel
+<<<<<<< HEAD
 ---
+=======
+title: "Reactions"
+---
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 # Reaction tooling
 
 Shared reaction semantics across channels:

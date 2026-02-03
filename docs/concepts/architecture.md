@@ -2,7 +2,13 @@
 summary: "WebSocket gateway architecture, components, and client flows"
 read_when:
   - Working on gateway protocol, clients, or transports
+<<<<<<< HEAD
 ---
+=======
+title: "Gateway Architecture"
+---
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 # Gateway architecture
 
 Last updated: 2026-01-22
@@ -22,26 +28,46 @@ Last updated: 2026-01-22
 ## Components and flows
 
 ### Gateway (daemon)
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - Maintains provider connections.
 - Exposes a typed WS API (requests, responses, server‑push events).
 - Validates inbound frames against JSON Schema.
 - Emits events like `agent`, `chat`, `presence`, `health`, `heartbeat`, `cron`.
 
 ### Clients (mac app / CLI / web admin)
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - One WS connection per client.
 - Send requests (`health`, `status`, `send`, `agent`, `system-presence`).
 - Subscribe to events (`tick`, `agent`, `presence`, `shutdown`).
 
 ### Nodes (macOS / iOS / Android / headless)
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - Connect to the **same WS server** with `role: node`.
 - Provide a device identity in `connect`; pairing is **device‑based** (role `node`) and
   approval lives in the device pairing store.
 - Expose commands like `canvas.*`, `camera.*`, `screen.record`, `location.get`.
 
 Protocol details:
+<<<<<<< HEAD
 - [Gateway protocol](/gateway/protocol)
 
 ### WebChat
+=======
+
+- [Gateway protocol](/gateway/protocol)
+
+### WebChat
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - Static UI that uses the Gateway WS API for chat history and sends.
 - In remote setups, connects through the same SSH/Tailscale tunnel as other
   clients.

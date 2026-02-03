@@ -17,6 +17,10 @@ This is the message body.
 ## Headers
 
 Common headers:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `From`: Sender address
 - `To`: Primary recipient(s)
 - `Cc`: Carbon copy recipients
@@ -37,6 +41,10 @@ To: user1@example.com, user2@example.com, "Jane" <jane@example.com>
 ## Plain Text Body
 
 Simple plain text email:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ```
 From: alice@localhost
 To: bob@localhost
@@ -54,6 +62,10 @@ Alice
 ### Multipart Messages
 
 Alternative text/html parts:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ```
 From: alice@localhost
 To: bob@localhost
@@ -69,6 +81,10 @@ This is the plain text version.
 ### Attachments
 
 Attach a file:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ```
 From: alice@localhost
 To: bob@localhost
@@ -80,11 +96,19 @@ Here is the document you requested.
 ```
 
 Attachment with custom name:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ```
 <#part filename=/path/to/file.pdf name=report.pdf><#/part>
 ```
 
 Multiple attachments:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ```
 <#part filename=/path/to/doc1.pdf><#/part>
 <#part filename=/path/to/doc2.pdf><#/part>
@@ -93,6 +117,10 @@ Multiple attachments:
 ### Inline Images
 
 Embed an image inline:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ```
 From: alice@localhost
 To: bob@localhost
@@ -129,13 +157,25 @@ Alice
 ## MML Tag Reference
 
 ### `<#multipart>`
+<<<<<<< HEAD
 Groups multiple parts together.
+=======
+
+Groups multiple parts together.
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `type=alternative`: Different representations of same content
 - `type=mixed`: Independent parts (text + attachments)
 - `type=related`: Parts that reference each other (HTML + images)
 
 ### `<#part>`
+<<<<<<< HEAD
 Defines a message part.
+=======
+
+Defines a message part.
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `type=<mime-type>`: Content type (e.g., `text/html`, `application/pdf`)
 - `filename=<path>`: File to attach
 - `name=<name>`: Display name for attachment
@@ -145,28 +185,50 @@ Defines a message part.
 ## Composing from CLI
 
 ### Interactive compose
+<<<<<<< HEAD
 Opens your `$EDITOR`:
+=======
+
+Opens your `$EDITOR`:
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ```bash
 himalaya message write
 ```
 
 ### Reply (opens editor with quoted message)
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ```bash
 himalaya message reply 42
 himalaya message reply 42 --all  # reply-all
 ```
 
 ### Forward
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ```bash
 himalaya message forward 42
 ```
 
 ### Send from stdin
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ```bash
 cat message.txt | himalaya template send
 ```
 
 ### Prefill headers from CLI
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ```bash
 himalaya message write \
   -H "To:recipient@example.com" \

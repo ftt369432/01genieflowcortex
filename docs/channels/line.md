@@ -4,6 +4,10 @@ read_when:
   - You want to connect OpenClaw to LINE
   - You need LINE webhook + credential setup
   - You want LINE-specific message options
+<<<<<<< HEAD
+=======
+title: LINE
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ---
 
 # LINE (plugin)
@@ -32,12 +36,21 @@ openclaw plugins install ./extensions/line
 
 ## Setup
 
+<<<<<<< HEAD
 1) Create a LINE Developers account and open the Console:
    https://developers.line.biz/console/
 2) Create (or pick) a Provider and add a **Messaging API** channel.
 3) Copy the **Channel access token** and **Channel secret** from the channel settings.
 4) Enable **Use webhook** in the Messaging API settings.
 5) Set the webhook URL to your gateway endpoint (HTTPS required):
+=======
+1. Create a LINE Developers account and open the Console:
+   https://developers.line.biz/console/
+2. Create (or pick) a Provider and add a **Messaging API** channel.
+3. Copy the **Channel access token** and **Channel secret** from the channel settings.
+4. Enable **Use webhook** in the Messaging API settings.
+5. Set the webhook URL to your gateway endpoint (HTTPS required):
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 
 ```
 https://gateway-host/line/webhook
@@ -58,9 +71,15 @@ Minimal config:
       enabled: true,
       channelAccessToken: "LINE_CHANNEL_ACCESS_TOKEN",
       channelSecret: "LINE_CHANNEL_SECRET",
+<<<<<<< HEAD
       dmPolicy: "pairing"
     }
   }
+=======
+      dmPolicy: "pairing",
+    },
+  },
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 }
 ```
 
@@ -76,9 +95,15 @@ Token/secret files:
   channels: {
     line: {
       tokenFile: "/path/to/line-token.txt",
+<<<<<<< HEAD
       secretFile: "/path/to/line-secret.txt"
     }
   }
+=======
+      secretFile: "/path/to/line-secret.txt",
+    },
+  },
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 }
 ```
 
@@ -92,11 +117,19 @@ Multiple accounts:
         marketing: {
           channelAccessToken: "...",
           channelSecret: "...",
+<<<<<<< HEAD
           webhookPath: "/line/marketing"
         }
       }
     }
   }
+=======
+          webhookPath: "/line/marketing",
+        },
+      },
+    },
+  },
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 }
 ```
 
@@ -148,11 +181,21 @@ messages.
         title: "Office",
         address: "123 Main St",
         latitude: 35.681236,
+<<<<<<< HEAD
         longitude: 139.767125
       },
       flexMessage: {
         altText: "Status card",
         contents: { /* Flex payload */ }
+=======
+        longitude: 139.767125,
+      },
+      flexMessage: {
+        altText: "Status card",
+        contents: {
+          /* Flex payload */
+        },
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
       },
       templateMessage: {
         type: "confirm",
@@ -160,10 +203,17 @@ messages.
         confirmLabel: "Yes",
         confirmData: "yes",
         cancelLabel: "No",
+<<<<<<< HEAD
         cancelData: "no"
       }
     }
   }
+=======
+        cancelData: "no",
+      },
+    },
+  },
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 }
 ```
 

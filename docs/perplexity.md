@@ -3,6 +3,10 @@ summary: "Perplexity Sonar setup for web_search"
 read_when:
   - You want to use Perplexity Sonar for web search
   - You need PERPLEXITY_API_KEY or OpenRouter setup
+<<<<<<< HEAD
+=======
+title: "Perplexity Sonar"
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ---
 
 # Perplexity Sonar
@@ -34,11 +38,19 @@ through Perplexity’s direct API or via OpenRouter.
         perplexity: {
           apiKey: "pplx-...",
           baseUrl: "https://api.perplexity.ai",
+<<<<<<< HEAD
           model: "perplexity/sonar-pro"
         }
       }
     }
   }
+=======
+          model: "perplexity/sonar-pro",
+        },
+      },
+    },
+  },
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 }
 ```
 
@@ -52,11 +64,19 @@ through Perplexity’s direct API or via OpenRouter.
         provider: "perplexity",
         perplexity: {
           apiKey: "pplx-...",
+<<<<<<< HEAD
           baseUrl: "https://api.perplexity.ai"
         }
       }
     }
   }
+=======
+          baseUrl: "https://api.perplexity.ai",
+        },
+      },
+    },
+  },
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 }
 ```
 

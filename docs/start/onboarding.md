@@ -3,7 +3,13 @@ summary: "First-run onboarding flow for OpenClaw (macOS app)"
 read_when:
   - Designing the macOS onboarding assistant
   - Implementing auth or identity setup
+<<<<<<< HEAD
 ---
+=======
+title: "Onboarding"
+---
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 # Onboarding (macOS app)
 
 This doc describes the **current** first‑run onboarding flow. The goal is a
@@ -12,6 +18,7 @@ wizard, and let the agent bootstrap itself.
 
 ## Page order (current)
 
+<<<<<<< HEAD
 1) Welcome + security notice
 2) **Gateway selection** (Local / Remote / Configure later)
 3) **Auth (Anthropic OAuth)** — local only
@@ -22,6 +29,22 @@ wizard, and let the agent bootstrap itself.
 8) Ready
 
 ## 1) Local vs Remote
+=======
+1. Welcome + security notice
+2. **Gateway selection** (Local / Remote / Configure later)
+3. **Auth (Anthropic OAuth)** — local only
+4. **Setup Wizard** (Gateway‑driven)
+5. **Permissions** (TCC prompts)
+6. **CLI** (optional)
+7. **Onboarding chat** (dedicated session)
+8. Ready
+
+## 1) Welcome + security notice
+
+Read the security notice displayed and decide accordingly.
+
+## 2) Local vs Remote
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 
 Where does the **Gateway** run?
 
@@ -32,11 +55,19 @@ Where does the **Gateway** run?
 - **Configure later:** skip setup and leave the app unconfigured.
 
 Gateway auth tip:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - The wizard now generates a **token** even for loopback, so local WS clients must authenticate.
 - If you disable auth, any local process can connect; use that only on fully trusted machines.
 - Use a **token** for multi‑machine access or non‑loopback binds.
 
+<<<<<<< HEAD
 ## 2) Local-only auth (Anthropic OAuth)
+=======
+## 3) Local-only auth (Anthropic OAuth)
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 
 The macOS app supports Anthropic OAuth (Claude Pro/Max). The flow:
 
@@ -47,12 +78,20 @@ The macOS app supports Anthropic OAuth (Claude Pro/Max). The flow:
 Other providers (OpenAI, custom APIs) are configured via environment variables
 or config files for now.
 
+<<<<<<< HEAD
 ## 3) Setup Wizard (Gateway‑driven)
+=======
+## 4) Setup Wizard (Gateway‑driven)
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 
 The app can run the same setup wizard as the CLI. This keeps onboarding in sync
 with Gateway‑side behavior and avoids duplicating logic in SwiftUI.
 
+<<<<<<< HEAD
 ## 4) Permissions
+=======
+## 5) Permissions
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 
 Onboarding requests TCC permissions needed for:
 
@@ -62,12 +101,20 @@ Onboarding requests TCC permissions needed for:
 - Microphone / Speech Recognition
 - Automation (AppleScript)
 
+<<<<<<< HEAD
 ## 5) CLI (optional)
+=======
+## 6) CLI (optional)
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 
 The app can install the global `openclaw` CLI via npm/pnpm so terminal
 workflows and launchd tasks work out of the box.
 
+<<<<<<< HEAD
 ## 6) Onboarding chat (dedicated session)
+=======
+## 7) Onboarding chat (dedicated session)
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 
 After setup, the app opens a dedicated onboarding chat session so the agent can
 introduce itself and guide next steps. This keeps first‑run guidance separate

@@ -3,7 +3,13 @@ summary: "Use OpenAI via API keys or Codex subscription in OpenClaw"
 read_when:
   - You want to use OpenAI models in OpenClaw
   - You want Codex subscription auth instead of API keys
+<<<<<<< HEAD
 ---
+=======
+title: "OpenAI"
+---
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 # OpenAI
 
 OpenAI provides developer APIs for GPT models. Codex supports **ChatGPT sign-in** for subscription
@@ -27,7 +33,11 @@ openclaw onboard --openai-api-key "$OPENAI_API_KEY"
 ```json5
 {
   env: { OPENAI_API_KEY: "sk-..." },
+<<<<<<< HEAD
   agents: { defaults: { model: { primary: "openai/gpt-5.2" } } }
+=======
+  agents: { defaults: { model: { primary: "openai/gpt-5.2" } } },
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 }
 ```
 
@@ -50,7 +60,11 @@ openclaw models auth login --provider openai-codex
 
 ```json5
 {
+<<<<<<< HEAD
   agents: { defaults: { model: { primary: "openai-codex/gpt-5.2" } } }
+=======
+  agents: { defaults: { model: { primary: "openai-codex/gpt-5.2" } } },
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 }
 ```
 

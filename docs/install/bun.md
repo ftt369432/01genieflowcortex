@@ -3,6 +3,10 @@ summary: "Bun workflow (experimental): installs and gotchas vs pnpm"
 read_when:
   - You want the fastest local dev loop (bun + watch)
   - You hit Bun install/patch/lifecycle script issues
+<<<<<<< HEAD
+=======
+title: "Bun (Experimental)"
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ---
 
 # Bun (experimental)
@@ -26,7 +30,11 @@ Default:
 bun install
 ```
 
+<<<<<<< HEAD
 Note: `bun.lock`/`bun.lockb` are gitignored, so there’s no repo churn either way. If you want *no lockfile writes*:
+=======
+Note: `bun.lock`/`bun.lockb` are gitignored, so there’s no repo churn either way. If you want _no lockfile writes_:
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 
 ```sh
 bun install --no-save

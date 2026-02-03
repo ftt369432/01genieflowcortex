@@ -3,7 +3,13 @@ summary: "Use Xiaomi MiMo (mimo-v2-flash) with OpenClaw"
 read_when:
   - You want Xiaomi MiMo models in OpenClaw
   - You need XIAOMI_API_KEY setup
+<<<<<<< HEAD
 ---
+=======
+title: "Xiaomi MiMo"
+---
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 # Xiaomi MiMo
 
 Xiaomi MiMo is the API platform for **MiMo** models. It provides REST APIs compatible with
@@ -46,12 +52,21 @@ openclaw onboard --auth-choice xiaomi-api-key --xiaomi-api-key "$XIAOMI_API_KEY"
             input: ["text"],
             cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 },
             contextWindow: 262144,
+<<<<<<< HEAD
             maxTokens: 8192
           }
         ]
       }
     }
   }
+=======
+            maxTokens: 8192,
+          },
+        ],
+      },
+    },
+  },
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 }
 ```
 

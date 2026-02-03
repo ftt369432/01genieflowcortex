@@ -2,12 +2,28 @@
 name: local-places
 description: Search for places (restaurants, cafes, etc.) via Google Places API proxy on localhost.
 homepage: https://github.com/Hyaxia/local_places
+<<<<<<< HEAD
 metadata: {"openclaw":{"emoji":"📍","requires":{"bins":["uv"],"env":["GOOGLE_PLACES_API_KEY"]},"primaryEnv":"GOOGLE_PLACES_API_KEY"}}
+=======
+metadata:
+  {
+    "openclaw":
+      {
+        "emoji": "📍",
+        "requires": { "bins": ["uv"], "env": ["GOOGLE_PLACES_API_KEY"] },
+        "primaryEnv": "GOOGLE_PLACES_API_KEY",
+      },
+  }
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ---
 
 # 📍 Local Places
 
+<<<<<<< HEAD
 *Find places, Go fast*
+=======
+_Find places, Go fast_
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 
 Search for nearby places using a local Google Places API proxy. Two-step flow: resolve location first, then search.
 
@@ -27,6 +43,10 @@ Requires `GOOGLE_PLACES_API_KEY` in `.env` or environment.
 1. **Check server:** `curl http://127.0.0.1:8000/ping`
 
 2. **Resolve location:**
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ```bash
 curl -X POST http://127.0.0.1:8000/locations/resolve \
   -H "Content-Type: application/json" \
@@ -34,6 +54,10 @@ curl -X POST http://127.0.0.1:8000/locations/resolve \
 ```
 
 3. **Search places:**
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ```bash
 curl -X POST http://127.0.0.1:8000/places/search \
   -H "Content-Type: application/json" \
@@ -46,6 +70,10 @@ curl -X POST http://127.0.0.1:8000/places/search \
 ```
 
 4. **Get details:**
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ```bash
 curl http://127.0.0.1:8000/places/{place_id}
 ```
@@ -77,7 +105,11 @@ curl http://127.0.0.1:8000/places/{place_id}
       "place_id": "ChIJ...",
       "name": "Coffee Shop",
       "address": "123 Main St",
+<<<<<<< HEAD
       "location": {"lat": 51.5, "lng": -0.1},
+=======
+      "location": { "lat": 51.5, "lng": -0.1 },
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
       "rating": 4.6,
       "price_level": 2,
       "types": ["cafe", "food"],

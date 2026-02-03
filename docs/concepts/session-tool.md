@@ -2,6 +2,10 @@
 summary: "Agent session tools for listing sessions, fetching history, and sending cross-session messages"
 read_when:
   - Adding or modifying session tools
+<<<<<<< HEAD
+=======
+title: "Session Tools"
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ---
 
 # Session Tools
@@ -9,12 +13,20 @@ read_when:
 Goal: small, hard-to-misuse tool set so agents can list sessions, fetch history, and send to another session.
 
 ## Tool Names
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `sessions_list`
 - `sessions_history`
 - `sessions_send`
 - `sessions_spawn`
 
 ## Key Model
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - Main direct chat bucket is always the literal key `"main"` (resolved to the current agent’s main key).
 - Group chats use `agent:<agentId>:<channel>:group:<id>` or `agent:<agentId>:<channel>:channel:<id>` (pass the full key).
 - Cron jobs use `cron:<job.id>`.
@@ -24,20 +36,36 @@ Goal: small, hard-to-misuse tool set so agents can list sessions, fetch history,
 `global` and `unknown` are reserved values and are never listed. If `session.scope = "global"`, we alias it to `main` for all tools so callers never see `global`.
 
 ## sessions_list
+<<<<<<< HEAD
 List sessions as an array of rows.
 
 Parameters:
+=======
+
+List sessions as an array of rows.
+
+Parameters:
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `kinds?: string[]` filter: any of `"main" | "group" | "cron" | "hook" | "node" | "other"`
 - `limit?: number` max rows (default: server default, clamp e.g. 200)
 - `activeMinutes?: number` only sessions updated within N minutes
 - `messageLimit?: number` 0 = no messages (default 0); >0 = include last N messages
 
 Behavior:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `messageLimit > 0` fetches `chat.history` per session and includes the last N messages.
 - Tool results are filtered out in list output; use `sessions_history` for tool messages.
 - When running in a **sandboxed** agent session, session tools default to **spawned-only visibility** (see below).
 
 Row shape (JSON):
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `key`: session key (string)
 - `kind`: `main | group | cron | hook | node | other`
 - `channel`: `whatsapp | telegram | discord | signal | imessage | webchat | internal | unknown`
@@ -53,27 +81,51 @@ Row shape (JSON):
 - `messages?` (only when `messageLimit > 0`)
 
 ## sessions_history
+<<<<<<< HEAD
 Fetch transcript for one session.
 
 Parameters:
+=======
+
+Fetch transcript for one session.
+
+Parameters:
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `sessionKey` (required; accepts session key or `sessionId` from `sessions_list`)
 - `limit?: number` max messages (server clamps)
 - `includeTools?: boolean` (default false)
 
 Behavior:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `includeTools=false` filters `role: "toolResult"` messages.
 - Returns messages array in the raw transcript format.
 - When given a `sessionId`, OpenClaw resolves it to the corresponding session key (missing ids error).
 
 ## sessions_send
+<<<<<<< HEAD
 Send a message into another session.
 
 Parameters:
+=======
+
+Send a message into another session.
+
+Parameters:
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `sessionKey` (required; accepts session key or `sessionId` from `sessions_list`)
 - `message` (required)
 - `timeoutSeconds?: number` (default >0; 0 = fire-and-forget)
 
 Behavior:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `timeoutSeconds = 0`: enqueue and return `{ runId, status: "accepted" }`.
 - `timeoutSeconds > 0`: wait up to N seconds for completion, then return `{ runId, status: "ok", reply }`.
 - If wait times out: `{ runId, status: "timeout", error }`. Run continues; call `sessions_history` later.
@@ -91,12 +143,20 @@ Behavior:
   - Announce step includes the original request + round‑1 reply + latest ping‑pong reply.
 
 ## Channel Field
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - For groups, `channel` is the channel recorded on the session entry.
 - For direct chats, `channel` maps from `lastChannel`.
 - For cron/hook/node, `channel` is `internal`.
 - If missing, `channel` is `unknown`.
 
 ## Security / Send Policy
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 Policy-based blocking by channel/chat type (not per session id).
 
 ```json
@@ -116,17 +176,33 @@ Policy-based blocking by channel/chat type (not per session id).
 ```
 
 Runtime override (per session entry):
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `sendPolicy: "allow" | "deny"` (unset = inherit config)
 - Settable via `sessions.patch` or owner-only `/send on|off|inherit` (standalone message).
 
 Enforcement points:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `chat.send` / `agent` (gateway)
 - auto-reply delivery logic
 
 ## sessions_spawn
+<<<<<<< HEAD
 Spawn a sub-agent run in an isolated session and announce the result back to the requester chat channel.
 
 Parameters:
+=======
+
+Spawn a sub-agent run in an isolated session and announce the result back to the requester chat channel.
+
+Parameters:
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `task` (required)
 - `label?` (optional; used for logs/UI)
 - `agentId?` (optional; spawn under another agent id if allowed)
@@ -135,12 +211,24 @@ Parameters:
 - `cleanup?` (`delete|keep`, default `keep`)
 
 Allowlist:
+<<<<<<< HEAD
 - `agents.list[].subagents.allowAgents`: list of agent ids allowed via `agentId` (`["*"]` to allow any). Default: only the requester agent.
 
 Discovery:
 - Use `agents_list` to discover which agent ids are allowed for `sessions_spawn`.
 
 Behavior:
+=======
+
+- `agents.list[].subagents.allowAgents`: list of agent ids allowed via `agentId` (`["*"]` to allow any). Default: only the requester agent.
+
+Discovery:
+
+- Use `agents_list` to discover which agent ids are allowed for `sessions_spawn`.
+
+Behavior:
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - Starts a new `agent:<agentId>:subagent:<uuid>` session with `deliver: false`.
 - Sub-agents default to the full tool set **minus session tools** (configurable via `tools.subagents.tools`).
 - Sub-agents are not allowed to call `sessions_spawn` (no sub-agent → sub-agent spawning).
@@ -163,9 +251,16 @@ Config:
     defaults: {
       sandbox: {
         // default: "spawned"
+<<<<<<< HEAD
         sessionToolsVisibility: "spawned" // or "all"
       }
     }
   }
+=======
+        sessionToolsVisibility: "spawned", // or "all"
+      },
+    },
+  },
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 }
 ```

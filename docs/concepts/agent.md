@@ -2,7 +2,13 @@
 summary: "Agent runtime (embedded pi-mono), workspace contract, and session bootstrap"
 read_when:
   - Changing agent runtime, workspace bootstrap, or session behavior
+<<<<<<< HEAD
 ---
+=======
+title: "Agent Runtime"
+---
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 # Agent Runtime 🤖
 
 OpenClaw runs a single embedded agent runtime derived from **pi-mono**.
@@ -22,6 +28,10 @@ per-session workspaces under `agents.defaults.sandbox.workspaceRoot` (see
 ## Bootstrap files (injected)
 
 Inside `agents.defaults.workspace`, OpenClaw expects these user-editable files:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `AGENTS.md` — operating instructions + “memory”
 - `SOUL.md` — persona, boundaries, tone
 - `TOOLS.md` — user-maintained tool notes (e.g. `imsg`, `sag`, conventions)
@@ -48,11 +58,19 @@ To disable bootstrap file creation entirely (for pre-seeded workspaces), set:
 Core tools (read/exec/edit/write and related system tools) are always available,
 subject to tool policy. `apply_patch` is optional and gated by
 `tools.exec.applyPatch`. `TOOLS.md` does **not** control which tools exist; it’s
+<<<<<<< HEAD
 guidance for how *you* want them used.
+=======
+guidance for how _you_ want them used.
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 
 ## Skills
 
 OpenClaw loads skills from three locations (workspace wins on name conflict):
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - Bundled (shipped with the install)
 - Managed/local: `~/.openclaw/skills`
 - Workspace: `<workspace>/skills`
@@ -69,6 +87,10 @@ OpenClaw reuses pieces of the pi-mono codebase (models/tools), but **session man
 ## Sessions
 
 Session transcripts are stored as JSONL at:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `~/.openclaw/agents/<agentId>/sessions/<SessionId>.jsonl`
 
 The session ID is stable and chosen by OpenClaw.
@@ -109,9 +131,17 @@ Model refs in config (for example `agents.defaults.model` and `agents.defaults.m
 ## Configuration (minimal)
 
 At minimum, set:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `agents.defaults.workspace`
 - `channels.whatsapp.allowFrom` (strongly recommended)
 
 ---
 
+<<<<<<< HEAD
 *Next: [Group Chats](/concepts/group-messages)* 🦞
+=======
+_Next: [Group Chats](/concepts/group-messages)_ 🦞
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3

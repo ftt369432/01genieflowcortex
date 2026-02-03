@@ -3,6 +3,10 @@ summary: "Plan: Add OpenResponses /v1/responses endpoint and deprecate chat comp
 owner: "openclaw"
 status: "draft"
 last_updated: "2026-01-19"
+<<<<<<< HEAD
+=======
+title: "OpenResponses Gateway Plan"
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ---
 
 # OpenResponses Gateway Integration Plan

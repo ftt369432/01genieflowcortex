@@ -3,6 +3,10 @@ summary: "Run the ACP bridge for IDE integrations"
 read_when:
   - Setting up ACP-based IDE integrations
   - Debugging ACP session routing to the Gateway
+<<<<<<< HEAD
+=======
+title: "acp"
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ---
 
 # acp
@@ -110,9 +114,18 @@ To target a specific Gateway or agent:
       "command": "openclaw",
       "args": [
         "acp",
+<<<<<<< HEAD
         "--url", "wss://gateway-host:18789",
         "--token", "<token>",
         "--session", "agent:design:main"
+=======
+        "--url",
+        "wss://gateway-host:18789",
+        "--token",
+        "<token>",
+        "--session",
+        "agent:design:main"
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
       ],
       "env": {}
     }

@@ -3,6 +3,10 @@ summary: "Help hub: common fixes, install sanity, and where to look when somethi
 read_when:
   - You’re new and want the “what do I click/run” guide
   - Something broke and you want the fastest path to a fix
+<<<<<<< HEAD
+=======
+title: "Help"
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ---
 
 # Help

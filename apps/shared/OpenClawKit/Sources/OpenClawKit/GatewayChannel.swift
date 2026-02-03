@@ -416,7 +416,13 @@ public actor GatewayChannelActor {
             guard let self else { return }
             await self.watchTicks()
         }
+<<<<<<< HEAD
         await self.pushHandler?(.snapshot(ok))
+=======
+        if let pushHandler = self.pushHandler {
+            Task { await pushHandler(.snapshot(ok)) }
+        }
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
     }
 
     private func listen() {

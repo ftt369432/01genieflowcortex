@@ -2,25 +2,46 @@
 summary: "Session management rules, keys, and persistence for chats"
 read_when:
   - Modifying session handling or storage
+<<<<<<< HEAD
 ---
+=======
+title: "Session Management"
+---
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 # Session Management
 
 OpenClaw treats **one direct-chat session per agent** as primary. Direct chats collapse to `agent:<agentId>:<mainKey>` (default `main`), while group/channel chats get their own keys. `session.mainKey` is honored.
 
 Use `session.dmScope` to control how **direct messages** are grouped:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `main` (default): all DMs share the main session for continuity.
 - `per-peer`: isolate by sender id across channels.
 - `per-channel-peer`: isolate by channel + sender (recommended for multi-user inboxes).
 - `per-account-channel-peer`: isolate by account + channel + sender (recommended for multi-account inboxes).
+<<<<<<< HEAD
 Use `session.identityLinks` to map provider-prefixed peer ids to a canonical identity so the same person shares a DM session across channels when using `per-peer`, `per-channel-peer`, or `per-account-channel-peer`.
 
 ## Gateway is the source of truth
+=======
+  Use `session.identityLinks` to map provider-prefixed peer ids to a canonical identity so the same person shares a DM session across channels when using `per-peer`, `per-channel-peer`, or `per-account-channel-peer`.
+
+## Gateway is the source of truth
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 All session state is **owned by the gateway** (the “master” OpenClaw). UI clients (macOS app, WebChat, etc.) must query the gateway for session lists and token counts instead of reading local files.
 
 - In **remote mode**, the session store you care about lives on the remote gateway host, not your Mac.
 - Token counts shown in UIs come from the gateway’s store fields (`inputTokens`, `outputTokens`, `totalTokens`, `contextTokens`). Clients do not parse JSONL transcripts to “fix up” totals.
 
 ## Where state lives
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - On the **gateway host**:
   - Store file: `~/.openclaw/agents/<agentId>/sessions/sessions.json` (per agent).
 - Transcripts: `~/.openclaw/agents/<agentId>/sessions/<SessionId>.jsonl` (Telegram topic sessions use `.../<SessionId>-topic-<threadId>.jsonl`).
@@ -30,16 +51,28 @@ All session state is **owned by the gateway** (the “master” OpenClaw). UI cl
 - OpenClaw does **not** read legacy Pi/Tau session folders.
 
 ## Session pruning
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 OpenClaw trims **old tool results** from the in-memory context right before LLM calls by default.
 This does **not** rewrite JSONL history. See [/concepts/session-pruning](/concepts/session-pruning).
 
 ## Pre-compaction memory flush
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 When a session nears auto-compaction, OpenClaw can run a **silent memory flush**
 turn that reminds the model to write durable notes to disk. This only runs when
 the workspace is writable. See [Memory](/concepts/memory) and
 [Compaction](/concepts/compaction).
 
 ## Mapping transports → session keys
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - Direct chats follow `session.dmScope` (default `main`).
   - `main`: `agent:<agentId>:<mainKey>` (continuity across devices/channels).
     - Multiple phone numbers and channels can map to the same agent main key; they act as transports into one conversation.
@@ -57,6 +90,10 @@ the workspace is writable. See [Memory](/concepts/memory) and
   - Node runs: `node-<nodeId>`
 
 ## Lifecycle
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - Reset policy: sessions are reused until they expire, and expiry is evaluated on the next inbound message.
 - Daily reset: defaults to **4:00 AM local time on the gateway host**. A session is stale once its last update is earlier than the most recent daily reset time.
 - Idle reset (optional): `idleMinutes` adds a sliding idle window. When both daily and idle resets are configured, **whichever expires first** forces a new session.
@@ -68,6 +105,10 @@ the workspace is writable. See [Memory](/concepts/memory) and
 - Isolated cron jobs always mint a fresh `sessionId` per run (no idle reuse).
 
 ## Send policy (optional)
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 Block delivery for specific session types without listing individual ids.
 
 ```json5
@@ -76,53 +117,98 @@ Block delivery for specific session types without listing individual ids.
     sendPolicy: {
       rules: [
         { action: "deny", match: { channel: "discord", chatType: "group" } },
+<<<<<<< HEAD
         { action: "deny", match: { keyPrefix: "cron:" } }
       ],
       default: "allow"
     }
   }
+=======
+        { action: "deny", match: { keyPrefix: "cron:" } },
+      ],
+      default: "allow",
+    },
+  },
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 }
 ```
 
 Runtime override (owner only):
+<<<<<<< HEAD
 - `/send on` → allow for this session
 - `/send off` → deny for this session
 - `/send inherit` → clear override and use config rules
 Send these as standalone messages so they register.
 
 ## Configuration (optional rename example)
+=======
+
+- `/send on` → allow for this session
+- `/send off` → deny for this session
+- `/send inherit` → clear override and use config rules
+  Send these as standalone messages so they register.
+
+## Configuration (optional rename example)
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ```json5
 // ~/.openclaw/openclaw.json
 {
   session: {
+<<<<<<< HEAD
     scope: "per-sender",      // keep group keys separate
     dmScope: "main",          // DM continuity (set per-channel-peer/per-account-channel-peer for shared inboxes)
     identityLinks: {
       alice: ["telegram:123456789", "discord:987654321012345678"]
+=======
+    scope: "per-sender", // keep group keys separate
+    dmScope: "main", // DM continuity (set per-channel-peer/per-account-channel-peer for shared inboxes)
+    identityLinks: {
+      alice: ["telegram:123456789", "discord:987654321012345678"],
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
     },
     reset: {
       // Defaults: mode=daily, atHour=4 (gateway host local time).
       // If you also set idleMinutes, whichever expires first wins.
       mode: "daily",
       atHour: 4,
+<<<<<<< HEAD
       idleMinutes: 120
+=======
+      idleMinutes: 120,
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
     },
     resetByType: {
       thread: { mode: "daily", atHour: 4 },
       dm: { mode: "idle", idleMinutes: 240 },
+<<<<<<< HEAD
       group: { mode: "idle", idleMinutes: 120 }
     },
     resetByChannel: {
       discord: { mode: "idle", idleMinutes: 10080 }
+=======
+      group: { mode: "idle", idleMinutes: 120 },
+    },
+    resetByChannel: {
+      discord: { mode: "idle", idleMinutes: 10080 },
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
     },
     resetTriggers: ["/new", "/reset"],
     store: "~/.openclaw/agents/{agentId}/sessions/sessions.json",
     mainKey: "main",
+<<<<<<< HEAD
   }
+=======
+  },
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 }
 ```
 
 ## Inspecting
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `openclaw status` — shows store path and recent sessions.
 - `openclaw sessions --json` — dumps every entry (filter with `--active <minutes>`).
 - `openclaw gateway call sessions.list --params '{}'` — fetch sessions from the running gateway (use `--url`/`--token` for remote gateway access).
@@ -133,16 +219,27 @@ Send these as standalone messages so they register.
 - JSONL transcripts can be opened directly to review full turns.
 
 ## Tips
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - Keep the primary key dedicated to 1:1 traffic; let groups keep their own keys.
 - When automating cleanup, delete individual keys instead of the whole store to preserve context elsewhere.
 
 ## Session origin metadata
+<<<<<<< HEAD
 Each session entry records where it came from (best-effort) in `origin`:
+=======
+
+Each session entry records where it came from (best-effort) in `origin`:
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `label`: human label (resolved from conversation label + group subject/channel)
 - `provider`: normalized channel id (including extensions)
 - `from`/`to`: raw routing ids from the inbound envelope
 - `accountId`: provider account id (when multi-account)
 - `threadId`: thread/topic id when the channel supports it
+<<<<<<< HEAD
 The origin fields are populated for direct messages, channels, and groups. If a
 connector only updates delivery routing (for example, to keep a DM main session
 fresh), it should still provide inbound context so the session keeps its
@@ -150,3 +247,12 @@ explainer metadata. Extensions can do this by sending `ConversationLabel`,
 `GroupSubject`, `GroupChannel`, `GroupSpace`, and `SenderName` in the inbound
 context and calling `recordSessionMetaFromInbound` (or passing the same context
 to `updateLastRoute`).
+=======
+  The origin fields are populated for direct messages, channels, and groups. If a
+  connector only updates delivery routing (for example, to keep a DM main session
+  fresh), it should still provide inbound context so the session keeps its
+  explainer metadata. Extensions can do this by sending `ConversationLabel`,
+  `GroupSubject`, `GroupChannel`, `GroupSpace`, and `SenderName` in the inbound
+  context and calling `recordSessionMetaFromInbound` (or passing the same context
+  to `updateLastRoute`).
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3

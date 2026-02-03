@@ -4,6 +4,10 @@ read_when:
   - Implementing or updating gateway WS clients
   - Debugging protocol mismatches or connect failures
   - Regenerating protocol schema/models
+<<<<<<< HEAD
+=======
+title: "Gateway Protocol"
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ---
 
 # Gateway protocol (WebSocket)
@@ -125,8 +129,13 @@ When a device token is issued, `hello-ok` also includes:
 
 ## Framing
 
+<<<<<<< HEAD
 - **Request**: `{type:"req", id, method, params}`  
 - **Response**: `{type:"res", id, ok, payload|error}`  
+=======
+- **Request**: `{type:"req", id, method, params}`
+- **Response**: `{type:"res", id, ok, payload|error}`
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - **Event**: `{type:"event", event, payload, seq?, stateVersion?}`
 
 Side-effecting methods require **idempotency keys** (see schema).
@@ -134,11 +143,21 @@ Side-effecting methods require **idempotency keys** (see schema).
 ## Roles + scopes
 
 ### Roles
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `operator` = control plane client (CLI/UI/automation).
 - `node` = capability host (camera/screen/canvas/system.run).
 
 ### Scopes (operator)
+<<<<<<< HEAD
 Common scopes:
+=======
+
+Common scopes:
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `operator.read`
 - `operator.write`
 - `operator.admin`
@@ -146,7 +165,13 @@ Common scopes:
 - `operator.pairing`
 
 ### Caps/commands/permissions (node)
+<<<<<<< HEAD
 Nodes declare capability claims at connect time:
+=======
+
+Nodes declare capability claims at connect time:
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `caps`: high-level capability categories.
 - `commands`: command allowlist for invoke.
 - `permissions`: granular toggles (e.g. `screen.record`, `camera.capture`).

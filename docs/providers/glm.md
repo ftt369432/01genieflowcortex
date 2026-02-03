@@ -3,7 +3,13 @@ summary: "GLM model family overview + how to use it in OpenClaw"
 read_when:
   - You want GLM models in OpenClaw
   - You need the model naming convention and setup
+<<<<<<< HEAD
 ---
+=======
+title: "GLM Models"
+---
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 # GLM models
 
 GLM is a **model family** (not a company) available through the Z.AI platform. In OpenClaw, GLM
@@ -20,7 +26,11 @@ openclaw onboard --auth-choice zai-api-key
 ```json5
 {
   env: { ZAI_API_KEY: "sk-..." },
+<<<<<<< HEAD
   agents: { defaults: { model: { primary: "zai/glm-4.7" } } }
+=======
+  agents: { defaults: { model: { primary: "zai/glm-4.7" } } },
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 }
 ```
 

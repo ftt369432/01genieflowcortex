@@ -3,7 +3,13 @@ summary: "Monitor OAuth expiry for model providers"
 read_when:
   - Setting up auth expiry monitoring or alerts
   - Automating Claude Code / Codex OAuth refresh checks
+<<<<<<< HEAD
 ---
+=======
+title: "Auth Monitoring"
+---
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 # Auth monitoring
 
 OpenClaw exposes OAuth expiry health via `openclaw models status`. Use that for
@@ -16,6 +22,10 @@ openclaw models status --check
 ```
 
 Exit codes:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `0`: OK
 - `1`: expired or missing credentials
 - `2`: expiring soon (within 24h)

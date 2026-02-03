@@ -3,6 +3,10 @@ summary: "CLI reference for `openclaw security` (audit and fix common security f
 read_when:
   - You want to run a quick security audit on config/state
   - You want to apply safe “fix” suggestions (chmod, tighten defaults)
+<<<<<<< HEAD
+=======
+title: "security"
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ---
 
 # `openclaw security`
@@ -10,6 +14,10 @@ read_when:
 Security tools (audit + optional fixes).
 
 Related:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - Security guide: [Security](/gateway/security)
 
 ## Audit

@@ -3,7 +3,13 @@ summary: "Platform support overview (Gateway + companion apps)"
 read_when:
   - Looking for OS support or install paths
   - Deciding where to run the Gateway
+<<<<<<< HEAD
 ---
+=======
+title: "Platforms"
+---
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 # Platforms
 
 OpenClaw core is written in TypeScript. **Node is the recommended runtime**.
@@ -46,5 +52,9 @@ Use one of these (all supported):
 - Repair/migrate: `openclaw doctor` (offers to install or fix the service)
 
 The service target depends on OS:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - macOS: LaunchAgent (`bot.molt.gateway` or `bot.molt.<profile>`; legacy `com.openclaw.*`)
 - Linux/WSL2: systemd user service (`openclaw-gateway[-<profile>].service`)

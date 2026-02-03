@@ -3,7 +3,13 @@ summary: "Nostr DM channel via NIP-04 encrypted messages"
 read_when:
   - You want OpenClaw to receive DMs via Nostr
   - You're setting up decentralized messaging
+<<<<<<< HEAD
 ---
+=======
+title: "Nostr"
+---
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 # Nostr
 
 **Status:** Optional plugin (disabled by default).
@@ -40,14 +46,22 @@ Restart the Gateway after installing or enabling plugins.
 
 ## Quick setup
 
+<<<<<<< HEAD
 1) Generate a Nostr keypair (if needed):
+=======
+1. Generate a Nostr keypair (if needed):
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 
 ```bash
 # Using nak
 nak key generate
 ```
 
+<<<<<<< HEAD
 2) Add to config:
+=======
+2. Add to config:
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 
 ```json
 {
@@ -59,12 +73,17 @@ nak key generate
 }
 ```
 
+<<<<<<< HEAD
 3) Export the key:
+=======
+3. Export the key:
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 
 ```bash
 export NOSTR_PRIVATE_KEY="nsec1..."
 ```
 
+<<<<<<< HEAD
 4) Restart the Gateway.
 
 ## Configuration reference
@@ -78,6 +97,21 @@ export NOSTR_PRIVATE_KEY="nsec1..."
 | `enabled` | boolean | `true` | Enable/disable channel |
 | `name` | string | - | Display name |
 | `profile` | object | - | NIP-01 profile metadata |
+=======
+4. Restart the Gateway.
+
+## Configuration reference
+
+| Key          | Type     | Default                                     | Description                         |
+| ------------ | -------- | ------------------------------------------- | ----------------------------------- |
+| `privateKey` | string   | required                                    | Private key in `nsec` or hex format |
+| `relays`     | string[] | `['wss://relay.damus.io', 'wss://nos.lol']` | Relay URLs (WebSocket)              |
+| `dmPolicy`   | string   | `pairing`                                   | DM access policy                    |
+| `allowFrom`  | string[] | `[]`                                        | Allowed sender pubkeys              |
+| `enabled`    | boolean  | `true`                                      | Enable/disable channel              |
+| `name`       | string   | -                                           | Display name                        |
+| `profile`    | object   | -                                           | NIP-01 profile metadata             |
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 
 ## Profile metadata
 
@@ -149,11 +183,15 @@ Defaults: `relay.damus.io` and `nos.lol`.
   "channels": {
     "nostr": {
       "privateKey": "${NOSTR_PRIVATE_KEY}",
+<<<<<<< HEAD
       "relays": [
         "wss://relay.damus.io",
         "wss://relay.primal.net",
         "wss://nostr.wine"
       ]
+=======
+      "relays": ["wss://relay.damus.io", "wss://relay.primal.net", "wss://nostr.wine"]
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
     }
   }
 }
@@ -168,12 +206,21 @@ Tips:
 
 ## Protocol support
 
+<<<<<<< HEAD
 | NIP | Status | Description |
 | --- | --- | --- |
 | NIP-01 | Supported | Basic event format + profile metadata |
 | NIP-04 | Supported | Encrypted DMs (`kind:4`) |
 | NIP-17 | Planned | Gift-wrapped DMs |
 | NIP-44 | Planned | Versioned encryption |
+=======
+| NIP    | Status    | Description                           |
+| ------ | --------- | ------------------------------------- |
+| NIP-01 | Supported | Basic event format + profile metadata |
+| NIP-04 | Supported | Encrypted DMs (`kind:4`)              |
+| NIP-17 | Planned   | Gift-wrapped DMs                      |
+| NIP-44 | Planned   | Versioned encryption                  |
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 
 ## Testing
 
@@ -197,10 +244,17 @@ docker run -p 7777:7777 ghcr.io/hoytech/strfry
 
 ### Manual test
 
+<<<<<<< HEAD
 1) Note the bot pubkey (npub) from logs.
 2) Open a Nostr client (Damus, Amethyst, etc.).
 3) DM the bot pubkey.
 4) Verify the response.
+=======
+1. Note the bot pubkey (npub) from logs.
+2. Open a Nostr client (Damus, Amethyst, etc.).
+3. DM the bot pubkey.
+4. Verify the response.
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 
 ## Troubleshooting
 

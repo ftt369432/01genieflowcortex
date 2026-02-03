@@ -2,7 +2,13 @@
 summary: "Gateway lifecycle on macOS (launchd)"
 read_when:
   - Integrating the mac app with the gateway lifecycle
+<<<<<<< HEAD
 ---
+=======
+title: "Gateway Lifecycle"
+---
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 # Gateway lifecycle on macOS
 
 The macOS app **manages the Gateway via launchd** by default and does not spawn

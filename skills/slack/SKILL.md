@@ -1,7 +1,11 @@
 ---
 name: slack
 description: Use when you need to control Slack from OpenClaw via the slack tool, including reacting to messages or pinning/unpinning items in Slack channels or DMs.
+<<<<<<< HEAD
 metadata: {"openclaw":{"emoji":"💬","requires":{"config":["channels.slack"]}}}
+=======
+metadata: { "openclaw": { "emoji": "💬", "requires": { "config": ["channels.slack"] } } }
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ---
 
 # Slack Actions
@@ -22,6 +26,7 @@ Message context lines include `slack message id` and `channel` fields you can re
 
 ### Action groups
 
+<<<<<<< HEAD
 | Action group | Default | Notes |
 | --- | --- | --- |
 | reactions | enabled | React + list reactions |
@@ -29,6 +34,15 @@ Message context lines include `slack message id` and `channel` fields you can re
 | pins | enabled | Pin/unpin/list |
 | memberInfo | enabled | Member info |
 | emojiList | enabled | Custom emoji list |
+=======
+| Action group | Default | Notes                  |
+| ------------ | ------- | ---------------------- |
+| reactions    | enabled | React + list reactions |
+| messages     | enabled | Read/send/edit/delete  |
+| pins         | enabled | Pin/unpin/list         |
+| memberInfo   | enabled | Member info            |
+| emojiList    | enabled | Custom emoji list      |
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 
 ### React to a message
 

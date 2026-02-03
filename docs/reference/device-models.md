@@ -3,6 +3,10 @@ summary: "How OpenClaw vendors Apple device model identifiers for friendly names
 read_when:
   - Updating device model identifier mappings or NOTICE/license files
   - Changing how Instances UI displays device names
+<<<<<<< HEAD
+=======
+title: "Device Model Database"
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ---
 
 # Device model database (friendly names)

@@ -32,20 +32,36 @@ message.send.backend.auth.raw = "your-password"
 ## Password Options
 
 ### Raw password (testing only, not recommended)
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ```toml
 backend.auth.raw = "your-password"
 ```
 
 ### Password from command (recommended)
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ```toml
 backend.auth.cmd = "pass show email/imap"
 # backend.auth.cmd = "security find-generic-password -a user@example.com -s imap -w"
 ```
 
 ### System keyring (requires keyring feature)
+<<<<<<< HEAD
 ```toml
 backend.auth.keyring = "imap-example"
 ```
+=======
+
+```toml
+backend.auth.keyring = "imap-example"
+```
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 Then run `himalaya account configure <account>` to store the password.
 
 ## Gmail Configuration
@@ -104,6 +120,10 @@ message.send.backend.auth.cmd = "pass show icloud/app-password"
 ## Folder Aliases
 
 Map custom folder names:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ```toml
 [accounts.default.folder.alias]
 inbox = "INBOX"
@@ -126,6 +146,10 @@ email = "work@company.com"
 ```
 
 Switch accounts with `--account`:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ```bash
 himalaya --account work envelope list
 ```
@@ -155,6 +179,10 @@ backend.auth.token-url = "https://provider.com/oauth/token"
 ## Additional Options
 
 ### Signature
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ```toml
 [accounts.default]
 signature = "Best regards,\nYour Name"
@@ -162,13 +190,23 @@ signature-delim = "-- \n"
 ```
 
 ### Downloads directory
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ```toml
 [accounts.default]
 downloads-dir = "~/Downloads/himalaya"
 ```
 
 ### Editor for composing
+<<<<<<< HEAD
 Set via environment variable:
+=======
+
+Set via environment variable:
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ```bash
 export EDITOR="vim"
 ```

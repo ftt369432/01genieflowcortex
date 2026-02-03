@@ -4,6 +4,10 @@ read_when:
   - Adding agent-controlled browser automation
   - Debugging why openclaw is interfering with your own Chrome
   - Implementing browser settings + lifecycle in the macOS app
+<<<<<<< HEAD
+=======
+title: "Browser (OpenClaw-managed)"
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ---
 
 # Browser (openclaw-managed)
@@ -13,6 +17,10 @@ It is isolated from your personal browser and is managed through a small local
 control service inside the Gateway (loopback only).
 
 Beginner view:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - Think of it as a **separate, agent-only browser**.
 - The `openclaw` profile does **not** touch your personal browser profile.
 - The agent can **open tabs, read pages, click, and type** in a safe lane.
@@ -56,9 +64,15 @@ Browser settings live in `~/.openclaw/openclaw.json`.
 ```json5
 {
   browser: {
+<<<<<<< HEAD
     enabled: true,                    // default: true
     // cdpUrl: "http://127.0.0.1:18792", // legacy single-profile override
     remoteCdpTimeoutMs: 1500,         // remote CDP HTTP timeout (ms)
+=======
+    enabled: true, // default: true
+    // cdpUrl: "http://127.0.0.1:18792", // legacy single-profile override
+    remoteCdpTimeoutMs: 1500, // remote CDP HTTP timeout (ms)
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
     remoteCdpHandshakeTimeoutMs: 3000, // remote CDP WebSocket handshake timeout (ms)
     defaultProfile: "chrome",
     color: "#FF4500",
@@ -69,13 +83,23 @@ Browser settings live in `~/.openclaw/openclaw.json`.
     profiles: {
       openclaw: { cdpPort: 18800, color: "#FF4500" },
       work: { cdpPort: 18801, color: "#0066CC" },
+<<<<<<< HEAD
       remote: { cdpUrl: "http://10.0.0.42:9222", color: "#00AA00" }
     }
   }
+=======
+      remote: { cdpUrl: "http://10.0.0.42:9222", color: "#00AA00" },
+    },
+  },
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 }
 ```
 
 Notes:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - The browser control service binds to loopback on a port derived from `gateway.port`
   (default: `18791`, which is gateway + 2). The relay uses the next port (`18792`).
 - If you override the Gateway port (`gateway.port` or `OPENCLAW_GATEWAY_PORT`),
@@ -132,6 +156,10 @@ openclaw config set browser.executablePath "/usr/bin/google-chrome"
   attach to a remote Chromium-based browser. In this case, OpenClaw will not launch a local browser.
 
 Remote CDP URLs can include auth:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - Query tokens (e.g., `https://provider.example?token=<token>`)
 - HTTP Basic auth (e.g., `https://user:pass@provider.example`)
 
@@ -146,6 +174,10 @@ auto-route browser tool calls to that node without any extra browser config.
 This is the default path for remote gateways.
 
 Notes:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - The node host exposes its local browser control server via a **proxy command**.
 - Profiles come from the node’s own `browser.profiles` config (same as local).
 - Disable if you don’t want it:
@@ -159,6 +191,10 @@ CDP endpoints over HTTPS. You can point a OpenClaw browser profile at a
 Browserless region endpoint and authenticate with your API key.
 
 Example:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ```json5
 {
   browser: {
@@ -169,36 +205,63 @@ Example:
     profiles: {
       browserless: {
         cdpUrl: "https://production-sfo.browserless.io?token=<BROWSERLESS_API_KEY>",
+<<<<<<< HEAD
         color: "#00AA00"
       }
     }
   }
+=======
+        color: "#00AA00",
+      },
+    },
+  },
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 }
 ```
 
 Notes:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - Replace `<BROWSERLESS_API_KEY>` with your real Browserless token.
 - Choose the region endpoint that matches your Browserless account (see their docs).
 
 ## Security
 
 Key ideas:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - Browser control is loopback-only; access flows through the Gateway’s auth or node pairing.
 - Keep the Gateway and any node hosts on a private network (Tailscale); avoid public exposure.
 - Treat remote CDP URLs/tokens as secrets; prefer env vars or a secrets manager.
 
 Remote CDP tips:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - Prefer HTTPS endpoints and short-lived tokens where possible.
 - Avoid embedding long-lived tokens directly in config files.
 
 ## Profiles (multi-browser)
 
 OpenClaw supports multiple named profiles (routing configs). Profiles can be:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - **openclaw-managed**: a dedicated Chromium-based browser instance with its own user data directory + CDP port
 - **remote**: an explicit CDP URL (Chromium-based browser running elsewhere)
 - **extension relay**: your existing Chrome tab(s) via the local relay + Chrome extension
 
 Defaults:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - The `openclaw` profile is auto-created if missing.
 - The `chrome` profile is built-in for the Chrome extension relay (points at `http://127.0.0.1:18792` by default).
 - Local CDP ports allocate from **18800–18899** by default.
@@ -213,6 +276,10 @@ OpenClaw can also drive **your existing Chrome tabs** (no separate “openclaw�
 Full guide: [Chrome extension](/tools/chrome-extension)
 
 Flow:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - The Gateway runs locally (same machine) or a node host runs on the browser machine.
 - A local **relay server** listens at a loopback `cdpUrl` (default: `http://127.0.0.1:18792`).
 - You click the **OpenClaw Browser Relay** extension icon on a tab to attach (it does not auto-attach).
@@ -224,12 +291,20 @@ If the Gateway runs elsewhere, run a node host on the browser machine so the Gat
 
 If the agent session is sandboxed, the `browser` tool may default to `target="sandbox"` (sandbox browser).
 Chrome extension relay takeover requires host browser control, so either:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - run the session unsandboxed, or
 - set `agents.defaults.sandbox.browser.allowHostControl: true` and use `target="host"` when calling the tool.
 
 ### Setup
 
+<<<<<<< HEAD
 1) Load the extension (dev/unpacked):
+=======
+1. Load the extension (dev/unpacked):
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 
 ```bash
 openclaw browser extension install
@@ -239,7 +314,12 @@ openclaw browser extension install
 - “Load unpacked” → select the directory printed by `openclaw browser extension path`
 - Pin the extension, then click it on the tab you want to control (badge shows `ON`).
 
+<<<<<<< HEAD
 2) Use it:
+=======
+2. Use it:
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - CLI: `openclaw browser --browser-profile chrome tabs`
 - Agent tool: `browser` with `profile="chrome"`
 
@@ -254,6 +334,10 @@ openclaw browser create-profile \
 ```
 
 Notes:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - This mode relies on Playwright-on-CDP for most operations (screenshots/snapshots/actions).
 - Detach by clicking the extension icon again.
 
@@ -266,6 +350,10 @@ Notes:
 ## Browser selection
 
 When launching locally, OpenClaw picks the first available:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 1. Chrome
 2. Brave
 3. Edge
@@ -275,6 +363,10 @@ When launching locally, OpenClaw picks the first available:
 You can override with `browser.executablePath`.
 
 Platforms:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - macOS: checks `/Applications` and `~/Applications`.
 - Linux: looks for `google-chrome`, `brave`, `microsoft-edge`, `chromium`, etc.
 - Windows: checks common install locations.
@@ -309,9 +401,30 @@ If you see `Playwright is not available in this gateway build`, install the full
 Playwright package (not `playwright-core`) and restart the gateway, or reinstall
 OpenClaw with browser support.
 
+<<<<<<< HEAD
 ## How it works (internal)
 
 High-level flow:
+=======
+#### Docker Playwright install
+
+If your Gateway runs in Docker, avoid `npx playwright` (npm override conflicts).
+Use the bundled CLI instead:
+
+```bash
+docker compose run --rm openclaw-cli \
+  node /app/node_modules/playwright-core/cli.js install chromium
+```
+
+To persist browser downloads, set `PLAYWRIGHT_BROWSERS_PATH` (for example,
+`/home/node/.cache/ms-playwright`) and make sure `/home/node` is persisted via
+`OPENCLAW_HOME_VOLUME` or a bind mount. See [Docker](/install/docker).
+
+## How it works (internal)
+
+High-level flow:
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - A small **control server** accepts HTTP requests.
 - It connects to Chromium-based browsers (Chrome/Brave/Edge/Chromium) via **CDP**.
 - For advanced actions (click/type/snapshot/PDF), it uses **Playwright** on top
@@ -327,6 +440,10 @@ All commands accept `--browser-profile <name>` to target a specific profile.
 All commands also accept `--json` for machine-readable output (stable payloads).
 
 Basics:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `openclaw browser status`
 - `openclaw browser start`
 - `openclaw browser stop`
@@ -340,6 +457,10 @@ Basics:
 - `openclaw browser close abcd1234`
 
 Inspection:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `openclaw browser screenshot`
 - `openclaw browser screenshot --full-page`
 - `openclaw browser screenshot --ref 12`
@@ -358,6 +479,10 @@ Inspection:
 - `openclaw browser responsebody "**/api" --max-chars 5000`
 
 Actions:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `openclaw browser navigate https://example.com`
 - `openclaw browser resize 1280 720`
 - `openclaw browser click 12 --double`
@@ -381,6 +506,10 @@ Actions:
 - `openclaw browser trace stop`
 
 State:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `openclaw browser cookies`
 - `openclaw browser cookies set session abc123 --url "https://example.com"`
 - `openclaw browser cookies clear`
@@ -399,6 +528,10 @@ State:
 - `openclaw browser set device "iPhone 14"`
 
 Notes:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `upload` and `dialog` are **arming** calls; run them before the click/press
   that triggers the chooser/dialog.
 - `upload` can also set file inputs directly via `--input-ref` or `--element`.
@@ -430,6 +563,10 @@ OpenClaw supports two “snapshot” styles:
   - Add `--labels` to include a viewport screenshot with overlayed `e12` labels.
 
 Ref behavior:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - Refs are **not stable across navigations**; if something fails, re-run `snapshot` and use a fresh ref.
 - If the role snapshot was taken with `--frame`, role refs are scoped to that iframe until the next role snapshot.
 
@@ -520,9 +657,17 @@ For Linux-specific issues (especially snap Chromium), see
 ## Agent tools + how control works
 
 The agent gets **one tool** for browser automation:
+<<<<<<< HEAD
 - `browser` — status/start/stop/tabs/open/focus/close/snapshot/screenshot/navigate/act
 
 How it maps:
+=======
+
+- `browser` — status/start/stop/tabs/open/focus/close/snapshot/screenshot/navigate/act
+
+How it maps:
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `browser snapshot` returns a stable UI tree (AI or ARIA).
 - `browser act` uses the snapshot `ref` IDs to click/type/drag/select.
 - `browser screenshot` captures pixels (full page or element).

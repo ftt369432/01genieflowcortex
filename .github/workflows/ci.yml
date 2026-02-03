@@ -76,14 +76,21 @@ jobs:
             command: pnpm tsgo
           - runtime: node
             task: lint
+<<<<<<< HEAD
             command: pnpm lint
+=======
+            command: pnpm build && pnpm lint
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
           - runtime: node
             task: test
             command: pnpm canvas:a2ui:bundle && pnpm test
           - runtime: node
+<<<<<<< HEAD
             task: build
             command: pnpm build
           - runtime: node
+=======
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
             task: protocol
             command: pnpm protocol:check
           - runtime: node
@@ -94,7 +101,11 @@ jobs:
             command: pnpm canvas:a2ui:bundle && bunx vitest run
           - runtime: bun
             task: build
+<<<<<<< HEAD
             command: bunx tsdown
+=======
+            command: bunx tsc -p tsconfig.json --noEmit false
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -200,15 +211,23 @@ jobs:
       matrix:
         include:
           - runtime: node
+<<<<<<< HEAD
             task: lint
             command: pnpm lint
+=======
+            task: build & lint
+            command: pnpm build && pnpm lint
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
           - runtime: node
             task: test
             command: pnpm canvas:a2ui:bundle && pnpm test
           - runtime: node
+<<<<<<< HEAD
             task: build
             command: pnpm build
           - runtime: node
+=======
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
             task: protocol
             command: pnpm protocol:check
     steps:

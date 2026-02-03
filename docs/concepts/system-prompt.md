@@ -3,7 +3,13 @@ summary: "What the OpenClaw system prompt contains and how it is assembled"
 read_when:
   - Editing system prompt text, tools list, or time/heartbeat sections
   - Changing workspace bootstrap or skills injection behavior
+<<<<<<< HEAD
 ---
+=======
+title: "System Prompt"
+---
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 # System Prompt
 
 OpenClaw builds a custom system prompt for every agent run. The prompt is **OpenClaw-owned** and does not use the p-coding-agent default prompt.
@@ -15,6 +21,10 @@ The prompt is assembled by OpenClaw and injected into each agent run.
 The prompt is intentionally compact and uses fixed sections:
 
 - **Tooling**: current tool list + short descriptions.
+<<<<<<< HEAD
+=======
+- **Safety**: short guardrail reminder to avoid power-seeking behavior or bypassing oversight.
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - **Skills** (when available): tells the model how to load skill instructions on demand.
 - **OpenClaw Self-Update**: how to run `config.apply` and `update.run`.
 - **Workspace**: working directory (`agents.defaults.workspace`).
@@ -27,6 +37,11 @@ The prompt is intentionally compact and uses fixed sections:
 - **Runtime**: host, OS, node, model, repo root (when detected), thinking level (one line).
 - **Reasoning**: current visibility level + /reasoning toggle hint.
 
+<<<<<<< HEAD
+=======
+Safety guardrails in the system prompt are advisory. They guide model behavior but do not enforce policy. Use tool policy, exec approvals, sandboxing, and channel allowlists for hard enforcement; operators can disable these by design.
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ## Prompt modes
 
 OpenClaw can render smaller system prompts for sub-agents. The runtime sets a
@@ -35,9 +50,15 @@ OpenClaw can render smaller system prompts for sub-agents. The runtime sets a
 - `full` (default): includes all sections above.
 - `minimal`: used for sub-agents; omits **Skills**, **Memory Recall**, **OpenClaw
   Self-Update**, **Model Aliases**, **User Identity**, **Reply Tags**,
+<<<<<<< HEAD
   **Messaging**, **Silent Replies**, and **Heartbeats**. Tooling, Workspace,
   Sandbox, Current Date & Time (when known), Runtime, and injected context stay
   available.
+=======
+  **Messaging**, **Silent Replies**, and **Heartbeats**. Tooling, **Safety**,
+  Workspace, Sandbox, Current Date & Time (when known), Runtime, and injected
+  context stay available.
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `none`: returns only the base identity line.
 
 When `promptMode=minimal`, extra injected prompts are labeled **Subagent

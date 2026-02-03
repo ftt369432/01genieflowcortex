@@ -45,7 +45,11 @@ import Testing
     @Test func gatewayEntrypointPrefersDistOverBin() throws {
         let tmp = URL(fileURLWithPath: NSTemporaryDirectory(), isDirectory: true)
             .appendingPathComponent(UUID().uuidString, isDirectory: true)
+<<<<<<< HEAD
         let dist = tmp.appendingPathComponent("dist/index.mjs")
+=======
+        let dist = tmp.appendingPathComponent("dist/index.js")
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
         let bin = tmp.appendingPathComponent("bin/openclaw.js")
         try FileManager().createDirectory(at: dist.deletingLastPathComponent(), withIntermediateDirectories: true)
         try FileManager().createDirectory(at: bin.deletingLastPathComponent(), withIntermediateDirectories: true)

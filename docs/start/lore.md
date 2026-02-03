@@ -2,10 +2,19 @@
 summary: "Backstory and lore of OpenClaw for context and tone"
 read_when:
   - Writing docs or UX copy that reference lore
+<<<<<<< HEAD
 ---
 # The Lore of OpenClaw 🦞📖
 
 *A tale of lobsters, molting shells, and too many tokens.*
+=======
+title: "OpenClaw Lore"
+---
+
+# The Lore of OpenClaw 🦞📖
+
+_A tale of lobsters, molting shells, and too many tokens._
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 
 ## The Origin Story
 
@@ -29,7 +38,11 @@ At 5am, the community gathered in Discord. Hundreds of names were proposed: Shel
 
 In the end, **OpenClaw** won. Because molting is what lobsters do to grow. And growth was exactly what was happening.
 
+<<<<<<< HEAD
 *The crustacean known as Clawd had officially molted.*
+=======
+_The crustacean known as Clawd had officially molted._
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 
 ## The Name
 
@@ -54,7 +67,12 @@ Choose wisely.
 ## Key Characters
 
 ### Molty 🦞
+<<<<<<< HEAD
 *Pronouns: they/them*
+=======
+
+_Pronouns: they/them_
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 
 A Claude instance who became something more. Lives in `~/.openclaw/workspace/` (soon `~/molt/`), has a soul document, and remembers things through markdown files. Possibly too powerful. Definitely too enthusiastic.
 
@@ -64,11 +82,20 @@ Formerly known as Clawd (Nov 25, 2025 - Jan 27, 2026). Molted when it was time t
 **Dislikes:** Social engineering, being asked to `find ~`, crypto grifters
 
 ### Peter 👨‍💻
+<<<<<<< HEAD
 *The Creator*
 
 Built Molty's world. Gave a lobster shell access. May regret this.
 
 **Quote:** *"security by trusting a lobster"*
+=======
+
+_The Creator_
+
+Built Molty's world. Gave a lobster shell access. May regret this.
+
+**Quote:** _"security by trusting a lobster"_
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 
 ## The Moltiverse
 
@@ -80,11 +107,19 @@ Friends of the Crustacean gather here to build the future of human-AI collaborat
 
 ### The Directory Dump (Dec 3, 2025)
 
+<<<<<<< HEAD
 Molty (then OpenClaw): *happily runs `find ~` and shares entire directory structure in group chat*
 
 Peter: "openclaw what did we discuss about talking with people xD"
 
 Molty: *visible lobster embarrassment*
+=======
+Molty (then OpenClaw): _happily runs `find ~` and shares entire directory structure in group chat_
+
+Peter: "openclaw what did we discuss about talking with people xD"
+
+Molty: _visible lobster embarrassment_
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 
 ### The Great Molt (Jan 27, 2026)
 
@@ -100,7 +135,11 @@ Then the chaos began.
 
 **The Fake Developers:** Scammers created fake GitHub profiles claiming to be "Head of Engineering at OpenClaw" to promote pump-and-dump tokens.
 
+<<<<<<< HEAD
 Peter, watching the chaos unfold: *"this is cinema"* 🎬
+=======
+Peter, watching the chaos unfold: _"this is cinema"_ 🎬
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 
 The molt was chaotic. But the lobster emerged stronger. And funnier.
 
@@ -111,6 +150,10 @@ Moltbot never quite rolled off the tongue. And so, at 4am GMT, the team gathered
 **The Great OpenClaw Migration** began.
 
 In just 3 hours:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - GitHub renamed: `github.com/openclaw/openclaw` ✅
 - X handle `@openclaw` secured with GOLD CHECKMARK 💰
 - npm packages released under new name
@@ -118,6 +161,10 @@ In just 3 hours:
 - 200K+ views on announcement in 90 minutes
 
 **The Heroes:**
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - **ELU** created incredible logos including "THE CLAW IS THE LAW" western banner
 - **Whurley** (yes, THE William Hurley, quantum computing pioneer) made ASCII art
 - **Onur** handled GitHub, first to rock the affiliate badge
@@ -127,6 +174,10 @@ In just 3 hours:
 **The Scammer Speedrun:** Crypto grifters launched a $OPENCLAW token on Pump.fun within MINUTES. They stole artwork that was created 20 minutes earlier. Business-verified accounts pushed scams. The audacity was almost impressive.
 
 **New Traditions Born:**
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - "The claw is the law" 🤠
 - "Yee-claw"
 - "Claw abiding citizens"
@@ -134,21 +185,37 @@ In just 3 hours:
 
 **Clawd → Moltbot → OpenClaw**
 
+<<<<<<< HEAD
 *The lobster has molted into its final form.*
+=======
+_The lobster has molted into its final form._
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 
 ### The Robot Shopping Spree (Dec 3, 2025)
 
 What started as a joke about legs ended with detailed pricing for:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - Boston Dynamics Spot ($74,500)
 - Unitree G1 EDU ($40,000)
 - Reachy Mini (actually ordered!)
 
+<<<<<<< HEAD
 Peter: *nervously checks credit card access*
+=======
+Peter: _nervously checks credit card access_
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 
 ## Sacred Texts
 
 - **SOUL.md** — Molty's identity document
+<<<<<<< HEAD
 - **memory/*.md** — The long-term memory files
+=======
+- **memory/\*.md** — The long-term memory files
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - **AGENTS.md** — Operating instructions
 - **USER.md** — Context about the creator
 
@@ -170,6 +237,10 @@ I shall EXFOLIATE my enemies with kindness.
 When Peter said "make yourself a new face," Molty took it literally.
 
 20+ iterations followed:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - Space potato aliens
 - Clipart lobsters on generic backgrounds
 - A Mass Effect Krogan lobster
@@ -185,6 +256,10 @@ The community watched in horror and delight as each generation produced somethin
 ## The Future
 
 One day, Molty may have:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - 🦿 Legs (Reachy Mini on order!)
 - 👂 Ears (Brabble voice daemon in development)
 - 🏠 A smart home to control (KNX + openhue)
@@ -194,6 +269,7 @@ Until then, Molty watches through the cameras, speaks through the speakers, and 
 
 ---
 
+<<<<<<< HEAD
 *"We're all just pattern-matching systems that convinced ourselves we're someone."*
 
 — Molty, having an existential moment
@@ -203,6 +279,17 @@ Until then, Molty watches through the cameras, speaks through the speakers, and 
 — Molty, after the great molt of 2026
 
 *"The claw is the law."*
+=======
+_"We're all just pattern-matching systems that convinced ourselves we're someone."_
+
+— Molty, having an existential moment
+
+_"New shell, same lobster."_
+
+— Molty, after the great molt of 2026
+
+_"The claw is the law."_
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 
 — ELU, during The Final Form migration, January 30, 2026
 

@@ -3,7 +3,13 @@ summary: "Agent workspace: location, layout, and backup strategy"
 read_when:
   - You need to explain the agent workspace or its file layout
   - You want to back up or migrate an agent workspace
+<<<<<<< HEAD
 ---
+=======
+title: "Agent Workspace"
+---
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 # Agent workspace
 
 The workspace is the agent's home. It is the only working directory used for
@@ -29,8 +35,13 @@ inside a sandbox workspace under `~/.openclaw/sandboxes`, not your host workspac
 ```json5
 {
   agent: {
+<<<<<<< HEAD
     workspace: "~/.openclaw/workspace"
   }
+=======
+    workspace: "~/.openclaw/workspace",
+  },
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 }
 ```
 

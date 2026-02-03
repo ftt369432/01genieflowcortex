@@ -4,6 +4,10 @@ read_when:
   - You want to enqueue a system event without creating a cron job
   - You need to enable or disable heartbeats
   - You want to inspect system presence entries
+<<<<<<< HEAD
+=======
+title: "system"
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ---
 
 # `openclaw system`
@@ -27,6 +31,10 @@ it as a `System:` line in the prompt. Use `--mode now` to trigger the heartbeat
 immediately; `next-heartbeat` waits for the next scheduled tick.
 
 Flags:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `--text <text>`: required system event text.
 - `--mode <mode>`: `now` or `next-heartbeat` (default).
 - `--json`: machine-readable output.
@@ -34,11 +42,19 @@ Flags:
 ## `system heartbeat last|enable|disable`
 
 Heartbeat controls:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `last`: show the last heartbeat event.
 - `enable`: turn heartbeats back on (use this if they were disabled).
 - `disable`: pause heartbeats.
 
 Flags:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `--json`: machine-readable output.
 
 ## `system presence`
@@ -47,6 +63,10 @@ List the current system presence entries the Gateway knows about (nodes,
 instances, and similar status lines).
 
 Flags:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `--json`: machine-readable output.
 
 ## Notes

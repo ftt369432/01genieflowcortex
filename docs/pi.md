@@ -1,3 +1,10 @@
+<<<<<<< HEAD
+=======
+---
+title: "Pi Integration Architecture"
+---
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 # Pi Integration Architecture
 
 This document describes how OpenClaw integrates with [pi-coding-agent](https://github.com/badlogic/pi-mono/tree/main/packages/coding-agent) and its sibling packages (`pi-ai`, `pi-agent-core`, `pi-tui`) to power its AI agent capabilities.
@@ -24,12 +31,21 @@ OpenClaw uses the pi SDK to embed an AI coding agent into its messaging gateway 
 }
 ```
 
+<<<<<<< HEAD
 | Package | Purpose |
 |---------|---------|
 | `pi-ai` | Core LLM abstractions: `Model`, `streamSimple`, message types, provider APIs |
 | `pi-agent-core` | Agent loop, tool execution, `AgentMessage` types |
 | `pi-coding-agent` | High-level SDK: `createAgentSession`, `SessionManager`, `AuthStorage`, `ModelRegistry`, built-in tools |
 | `pi-tui` | Terminal UI components (used in OpenClaw's local TUI mode) |
+=======
+| Package           | Purpose                                                                                                |
+| ----------------- | ------------------------------------------------------------------------------------------------------ |
+| `pi-ai`           | Core LLM abstractions: `Model`, `streamSimple`, message types, provider APIs                           |
+| `pi-agent-core`   | Agent loop, tool execution, `AgentMessage` types                                                       |
+| `pi-coding-agent` | High-level SDK: `createAgentSession`, `SessionManager`, `AuthStorage`, `ModelRegistry`, built-in tools |
+| `pi-tui`          | Terminal UI components (used in OpenClaw's local TUI mode)                                             |
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 
 ## File Structure
 
@@ -155,7 +171,24 @@ const result = await runEmbeddedPiAgent({
 Inside `runEmbeddedAttempt()` (called by `runEmbeddedPiAgent()`), the pi SDK is used:
 
 ```typescript
+<<<<<<< HEAD
 import { createAgentSession, SessionManager, SettingsManager } from "@mariozechner/pi-coding-agent";
+=======
+import {
+  createAgentSession,
+  DefaultResourceLoader,
+  SessionManager,
+  SettingsManager,
+} from "@mariozechner/pi-coding-agent";
+
+const resourceLoader = new DefaultResourceLoader({
+  cwd: resolvedWorkspace,
+  agentDir,
+  settingsManager,
+  additionalExtensionPaths,
+});
+await resourceLoader.reload();
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 
 const { session } = await createAgentSession({
   cwd: resolvedWorkspace,
@@ -164,15 +197,25 @@ const { session } = await createAgentSession({
   modelRegistry: params.modelRegistry,
   model: params.model,
   thinkingLevel: mapThinkingLevel(params.thinkLevel),
+<<<<<<< HEAD
   systemPrompt: createSystemPromptOverride(appendPrompt),
+=======
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
   tools: builtInTools,
   customTools: allCustomTools,
   sessionManager,
   settingsManager,
+<<<<<<< HEAD
   skills: [],
   contextFiles: [],
   additionalExtensionPaths,
 });
+=======
+  resourceLoader,
+});
+
+applySystemPromptOverrideToSession(session, systemPromptOverride);
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ```
 
 ### 3. Event Subscription
@@ -195,6 +238,10 @@ const subscription = subscribeEmbeddedPiSession({
 ```
 
 Events handled include:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `message_start` / `message_end` / `message_update` (streaming text/thinking)
 - `tool_execution_start` / `tool_execution_update` / `tool_execution_end`
 - `turn_start` / `turn_end`
@@ -249,7 +296,11 @@ export function toToolDefinitions(tools: AnyAgentTool[]): ToolDefinition[] {
 ```typescript
 export function splitSdkTools(options: { tools: AnyAgentTool[]; sandboxEnabled: boolean }) {
   return {
+<<<<<<< HEAD
     builtInTools: [],  // Empty. We override everything
+=======
+    builtInTools: [], // Empty. We override everything
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
     customTools: toToolDefinitions(options.tools),
   };
 }
@@ -259,6 +310,7 @@ This ensures OpenClaw's policy filtering, sandbox integration, and extended tool
 
 ## System Prompt Construction
 
+<<<<<<< HEAD
 The system prompt is built in `buildAgentSystemPrompt()` (`system-prompt.ts`). It assembles a full prompt with sections including Tooling, Tool Call Style, OpenClaw CLI reference, Skills, Docs, Workspace, Sandbox, Messaging, Reply Tags, Voice, Silent Replies, Heartbeats, Runtime metadata, plus Memory and Reactions when enabled, and optional context files and extra system prompt content. Sections are trimmed for minimal prompt mode used by subagents.
 
 The prompt is passed to pi via `systemPrompt` override:
@@ -266,6 +318,15 @@ The prompt is passed to pi via `systemPrompt` override:
 ```typescript
 const systemPrompt = createSystemPromptOverride(appendPrompt);
 // Returns: (defaultPrompt: string) => trimmed custom prompt
+=======
+The system prompt is built in `buildAgentSystemPrompt()` (`system-prompt.ts`). It assembles a full prompt with sections including Tooling, Tool Call Style, Safety guardrails, OpenClaw CLI reference, Skills, Docs, Workspace, Sandbox, Messaging, Reply Tags, Voice, Silent Replies, Heartbeats, Runtime metadata, plus Memory and Reactions when enabled, and optional context files and extra system prompt content. Sections are trimmed for minimal prompt mode used by subagents.
+
+The prompt is applied after session creation via `applySystemPromptOverrideToSession()`:
+
+```typescript
+const systemPromptOverride = createSystemPromptOverride(appendPrompt);
+applySystemPromptOverrideToSession(session, systemPromptOverride);
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ```
 
 ## Session Management
@@ -328,7 +389,14 @@ const rotated = await advanceAuthProfile();
 import { resolveModel } from "./pi-embedded-runner/model.js";
 
 const { model, error, authStorage, modelRegistry } = resolveModel(
+<<<<<<< HEAD
   provider, modelId, agentDir, config
+=======
+  provider,
+  modelId,
+  agentDir,
+  config,
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 );
 
 // Uses pi's ModelRegistry and AuthStorage
@@ -343,7 +411,13 @@ authStorage.setRuntimeApiKey(model.provider, apiKeyInfo.apiKey);
 if (fallbackConfigured && isFailoverErrorMessage(errorText)) {
   throw new FailoverError(errorText, {
     reason: promptFailoverReason ?? "unknown",
+<<<<<<< HEAD
     provider, model: modelId, profileId,
+=======
+    provider,
+    model: modelId,
+    profileId,
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
     status: resolveFailoverStatus(promptFailoverReason),
   });
 }
@@ -371,7 +445,14 @@ if (resolveCompactionMode(params.cfg) === "safeguard") {
 ```typescript
 if (cfg?.agents?.defaults?.contextPruning?.mode === "cache-ttl") {
   setContextPruningRuntime(params.sessionManager, {
+<<<<<<< HEAD
     settings, contextWindowTokens, isToolPrunable, lastCacheTouchAt,
+=======
+    settings,
+    contextWindowTokens,
+    isToolPrunable,
+    lastCacheTouchAt,
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
   });
   paths.push(resolvePiExtensionPath("context-pruning"));
 }
@@ -486,6 +567,7 @@ This provides the interactive terminal experience similar to pi's native mode.
 
 ## Key Differences from Pi CLI
 
+<<<<<<< HEAD
 | Aspect | Pi CLI | OpenClaw Embedded |
 |--------|--------|-------------------|
 | Invocation | `pi` command / RPC | SDK via `createAgentSession()` |
@@ -495,6 +577,17 @@ This provides the interactive terminal experience similar to pi's native mode.
 | Auth | Single credential | Multi-profile with rotation |
 | Extensions | Loaded from disk | Programmatic + disk paths |
 | Event handling | TUI rendering | Callback-based (onBlockReply, etc.) |
+=======
+| Aspect          | Pi CLI                  | OpenClaw Embedded                                                                              |
+| --------------- | ----------------------- | ---------------------------------------------------------------------------------------------- |
+| Invocation      | `pi` command / RPC      | SDK via `createAgentSession()`                                                                 |
+| Tools           | Default coding tools    | Custom OpenClaw tool suite                                                                     |
+| System prompt   | AGENTS.md + prompts     | Dynamic per-channel/context                                                                    |
+| Session storage | `~/.pi/agent/sessions/` | `~/.openclaw/agents/<agentId>/sessions/` (or `$OPENCLAW_STATE_DIR/agents/<agentId>/sessions/`) |
+| Auth            | Single credential       | Multi-profile with rotation                                                                    |
+| Extensions      | Loaded from disk        | Programmatic + disk paths                                                                      |
+| Event handling  | TUI rendering           | Callback-based (onBlockReply, etc.)                                                            |
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 
 ## Future Considerations
 

@@ -222,9 +222,15 @@ enum WideAreaGatewayDiscovery {
         process.executableURL = URL(fileURLWithPath: path)
         process.arguments = args
         let outPipe = Pipe()
+<<<<<<< HEAD
         let errPipe = Pipe()
         process.standardOutput = outPipe
         process.standardError = errPipe
+=======
+        process.standardOutput = outPipe
+        // Avoid stderr pipe backpressure; we don't consume it.
+        process.standardError = FileHandle.nullDevice
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 
         do {
             try process.run()

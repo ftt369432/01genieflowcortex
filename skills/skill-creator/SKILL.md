@@ -349,7 +349,10 @@ scripts/package_skill.py <path/to/skill-folder> ./dist
 The packaging script will:
 
 1. **Validate** the skill automatically, checking:
+<<<<<<< HEAD
 
+=======
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
    - YAML frontmatter format and required fields
    - Skill naming conventions and directory structure
    - Description completeness and quality

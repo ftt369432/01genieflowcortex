@@ -3,6 +3,10 @@ summary: "Voice Call plugin: outbound + inbound calls via Twilio/Telnyx/Plivo (p
 read_when:
   - You want to place an outbound voice call from OpenClaw
   - You are configuring or developing the voice-call plugin
+<<<<<<< HEAD
+=======
+title: "Voice Call Plugin"
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ---
 
 # Voice Call (plugin)
@@ -11,12 +15,20 @@ Voice calls for OpenClaw via a plugin. Supports outbound notifications and
 multi-turn conversations with inbound policies.
 
 Current providers:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `twilio` (Programmable Voice + Media Streams)
 - `telnyx` (Call Control v2)
 - `plivo` (Voice API + XML transfer + GetInput speech)
 - `mock` (dev/no network)
 
 Quick mental model:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - Install plugin
 - Restart Gateway
 - Configure under `plugins.entries.voice-call.config`
@@ -64,18 +76,30 @@ Set config under `plugins.entries.voice-call.config`:
 
           twilio: {
             accountSid: "ACxxxxxxxx",
+<<<<<<< HEAD
             authToken: "..."
+=======
+            authToken: "...",
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
           },
 
           plivo: {
             authId: "MAxxxxxxxxxxxxxxxxxxxx",
+<<<<<<< HEAD
             authToken: "..."
+=======
+            authToken: "...",
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
           },
 
           // Webhook server
           serve: {
             port: 3334,
+<<<<<<< HEAD
             path: "/voice/webhook"
+=======
+            path: "/voice/webhook",
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
           },
 
           // Public exposure (pick one)
@@ -84,21 +108,38 @@ Set config under `plugins.entries.voice-call.config`:
           // tailscale: { mode: "funnel", path: "/voice/webhook" }
 
           outbound: {
+<<<<<<< HEAD
             defaultMode: "notify" // notify | conversation
+=======
+            defaultMode: "notify", // notify | conversation
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
           },
 
           streaming: {
             enabled: true,
+<<<<<<< HEAD
             streamPath: "/voice/stream"
           }
         }
       }
     }
   }
+=======
+            streamPath: "/voice/stream",
+          },
+        },
+      },
+    },
+  },
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 }
 ```
 
 Notes:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - Twilio/Telnyx require a **publicly reachable** webhook URL.
 - Plivo requires a **publicly reachable** webhook URL.
 - `mock` is a local dev provider (no network calls).
@@ -119,13 +160,23 @@ streaming speech on calls. You can override it under the plugin config with the
     provider: "elevenlabs",
     elevenlabs: {
       voiceId: "pMsXgVXv3BLzUgSXRplE",
+<<<<<<< HEAD
       modelId: "eleven_multilingual_v2"
     }
   }
+=======
+      modelId: "eleven_multilingual_v2",
+    },
+  },
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 }
 ```
 
 Notes:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - **Edge TTS is ignored for voice calls** (telephony audio needs PCM; Edge output is unreliable).
 - Core TTS is used when Twilio media streaming is enabled; otherwise calls fall back to provider native voices.
 
@@ -138,9 +189,15 @@ Use core TTS only (no override):
   messages: {
     tts: {
       provider: "openai",
+<<<<<<< HEAD
       openai: { voice: "alloy" }
     }
   }
+=======
+      openai: { voice: "alloy" },
+    },
+  },
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 }
 ```
 
@@ -157,6 +214,7 @@ Override to ElevenLabs just for calls (keep core default elsewhere):
             elevenlabs: {
               apiKey: "elevenlabs_key",
               voiceId: "pMsXgVXv3BLzUgSXRplE",
+<<<<<<< HEAD
               modelId: "eleven_multilingual_v2"
             }
           }
@@ -164,6 +222,15 @@ Override to ElevenLabs just for calls (keep core default elsewhere):
       }
     }
   }
+=======
+              modelId: "eleven_multilingual_v2",
+            },
+          },
+        },
+      },
+    },
+  },
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 }
 ```
 
@@ -178,6 +245,7 @@ Override only the OpenAI model for calls (deep‑merge example):
           tts: {
             openai: {
               model: "gpt-4o-mini-tts",
+<<<<<<< HEAD
               voice: "marin"
             }
           }
@@ -185,6 +253,15 @@ Override only the OpenAI model for calls (deep‑merge example):
       }
     }
   }
+=======
+              voice: "marin",
+            },
+          },
+        },
+      },
+    },
+  },
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 }
 ```
 
@@ -196,11 +273,19 @@ Inbound policy defaults to `disabled`. To enable inbound calls, set:
 {
   inboundPolicy: "allowlist",
   allowFrom: ["+15550001234"],
+<<<<<<< HEAD
   inboundGreeting: "Hello! How can I help?"
+=======
+  inboundGreeting: "Hello! How can I help?",
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 }
 ```
 
 Auto-responses use the agent system. Tune with:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `responseModel`
 - `responseSystemPrompt`
 - `responseTimeoutMs`
@@ -222,6 +307,10 @@ openclaw voicecall expose --mode funnel
 Tool name: `voice_call`
 
 Actions:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `initiate_call` (message, to?, mode?)
 - `continue_call` (callId, message)
 - `speak_to_user` (callId, message)

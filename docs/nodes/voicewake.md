@@ -3,7 +3,13 @@ summary: "Global voice wake words (Gateway-owned) and how they sync across nodes
 read_when:
   - Changing voice wake words behavior or defaults
   - Adding new node platforms that need wake word sync
+<<<<<<< HEAD
 ---
+=======
+title: "Voice Wake"
+---
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 # Voice Wake (Global Wake Words)
 
 OpenClaw treats **wake words as a single global list** owned by the **Gateway**.
@@ -32,6 +38,10 @@ Shape:
 - `voicewake.set` with params `{ triggers: string[] }` → `{ triggers: string[] }`
 
 Notes:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - Triggers are normalized (trimmed, empties dropped). Empty lists fall back to defaults.
 - Limits are enforced for safety (count/length caps).
 
@@ -40,6 +50,10 @@ Notes:
 - `voicewake.changed` payload `{ triggers: string[] }`
 
 Who receives it:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - All WebSocket clients (macOS app, WebChat, etc.)
 - All connected nodes (iOS/Android), and also on node connect as an initial “current state” push.
 

@@ -3,7 +3,13 @@ summary: "Hooks: event-driven automation for commands and lifecycle events"
 read_when:
   - You want event-driven automation for /new, /reset, /stop, and agent lifecycle events
   - You want to build, install, or debug hooks
+<<<<<<< HEAD
 ---
+=======
+title: "Hooks"
+---
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 # Hooks
 
 Hooks provide an extensible event-driven system for automating actions in response to agent commands and events. Hooks are automatically discovered from directories and can be managed via CLI commands, similar to how skills work in OpenClaw.
@@ -14,10 +20,18 @@ Hooks are small scripts that run when something happens. There are two kinds:
 
 - **Hooks** (this page): run inside the Gateway when agent events fire, like `/new`, `/reset`, `/stop`, or lifecycle events.
 - **Webhooks**: external HTTP webhooks that let other systems trigger work in OpenClaw. See [Webhook Hooks](/automation/webhook) or use `openclaw webhooks` for Gmail helper commands.
+<<<<<<< HEAD
   
 Hooks can also be bundled inside plugins; see [Plugins](/plugin#plugin-hooks).
 
 Common uses:
+=======
+
+Hooks can also be bundled inside plugins; see [Plugins](/plugin#plugin-hooks).
+
+Common uses:
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - Save a memory snapshot when you reset a session
 - Keep an audit trail of commands for troubleshooting or compliance
 - Trigger follow-up automation when a session starts or ends
@@ -28,6 +42,10 @@ If you can write a small TypeScript function, you can write a hook. Hooks are di
 ## Overview
 
 The hooks system allows you to:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - Save session context to memory when `/new` is issued
 - Log all commands for auditing
 - Trigger custom automations on agent lifecycle events
@@ -125,7 +143,12 @@ The `HOOK.md` file contains metadata in YAML frontmatter plus Markdown documenta
 name: my-hook
 description: "Short description of what this hook does"
 homepage: https://docs.openclaw.ai/hooks#my-hook
+<<<<<<< HEAD
 metadata: {"openclaw":{"emoji":"🔗","events":["command:new"],"requires":{"bins":["node"]}}}
+=======
+metadata:
+  { "openclaw": { "emoji": "🔗", "events": ["command:new"], "requires": { "bins": ["node"] } } }
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ---
 
 # My Hook
@@ -169,11 +192,19 @@ The `metadata.openclaw` object supports:
 The `handler.ts` file exports a `HookHandler` function:
 
 ```typescript
+<<<<<<< HEAD
 import type { HookHandler } from '../../src/hooks/hooks.js';
 
 const myHandler: HookHandler = async (event) => {
   // Only trigger on 'new' command
   if (event.type !== 'command' || event.action !== 'new') {
+=======
+import type { HookHandler } from "../../src/hooks/hooks.js";
+
+const myHandler: HookHandler = async (event) => {
+  // Only trigger on 'new' command
+  if (event.type !== "command" || event.action !== "new") {
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
     return;
   }
 
@@ -184,7 +215,11 @@ const myHandler: HookHandler = async (event) => {
   // Your custom logic here
 
   // Optionally send message to user
+<<<<<<< HEAD
   event.messages.push('✨ My hook executed!');
+=======
+  event.messages.push("✨ My hook executed!");
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 };
 
 export default myHandler;
@@ -271,7 +306,11 @@ cd ~/.openclaw/hooks/my-hook
 ---
 name: my-hook
 description: "Does something useful"
+<<<<<<< HEAD
 metadata: {"openclaw":{"emoji":"🎯","events":["command:new"]}}
+=======
+metadata: { "openclaw": { "emoji": "🎯", "events": ["command:new"] } }
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ---
 
 # My Custom Hook
@@ -282,6 +321,7 @@ This hook does something useful when you issue `/new`.
 ### 4. Create handler.ts
 
 ```typescript
+<<<<<<< HEAD
 import type { HookHandler } from '../../src/hooks/hooks.js';
 
 const handler: HookHandler = async (event) => {
@@ -290,6 +330,16 @@ const handler: HookHandler = async (event) => {
   }
 
   console.log('[my-hook] Running!');
+=======
+import type { HookHandler } from "../../src/hooks/hooks.js";
+
+const handler: HookHandler = async (event) => {
+  if (event.type !== "command" || event.action !== "new") {
+    return;
+  }
+
+  console.log("[my-hook] Running!");
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
   // Your logic here
 };
 
@@ -452,6 +502,10 @@ Saves session context to memory when you issue `/new`.
 **Output**: `<workspace>/memory/YYYY-MM-DD-slug.md` (defaults to `~/.openclaw/workspace`)
 
 **What it does**:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 1. Uses the pre-reset session entry to locate the correct transcript
 2. Extracts the last 15 lines of conversation
 3. Uses LLM to generate a descriptive filename slug
@@ -468,6 +522,10 @@ Saves session context to memory when you issue `/new`.
 ```
 
 **Filename examples**:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `2026-01-16-vendor-pitch.md`
 - `2026-01-16-api-design.md`
 - `2026-01-16-1430.md` (fallback timestamp if slug generation fails)
@@ -489,6 +547,10 @@ Logs all command events to a centralized audit file.
 **Output**: `~/.openclaw/logs/commands.log`
 
 **What it does**:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 1. Captures event details (command action, timestamp, session key, sender ID, source)
 2. Appends to log file in JSONL format
 3. Runs silently in the background
@@ -565,6 +627,10 @@ Internal hooks must be enabled for this to run.
 **Requirements**: `workspace.dir` must be configured
 
 **What it does**:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 1. Reads `BOOT.md` from your workspace
 2. Runs the instructions via the agent runner
 3. Sends any requested outbound messages via the message tool
@@ -603,7 +669,11 @@ const handler: HookHandler = async (event) => {
   try {
     await riskyOperation(event);
   } catch (err) {
+<<<<<<< HEAD
     console.error('[my-handler] Failed:', err instanceof Error ? err.message : String(err));
+=======
+    console.error("[my-handler] Failed:", err instanceof Error ? err.message : String(err));
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
     // Don't throw - let other handlers run
   }
 };
@@ -616,7 +686,11 @@ Return early if the event isn't relevant:
 ```typescript
 const handler: HookHandler = async (event) => {
   // Only handle 'new' commands
+<<<<<<< HEAD
   if (event.type !== 'command' || event.action !== 'new') {
+=======
+  if (event.type !== "command" || event.action !== "new") {
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
     return;
   }
 
@@ -629,13 +703,21 @@ const handler: HookHandler = async (event) => {
 Specify exact events in metadata when possible:
 
 ```yaml
+<<<<<<< HEAD
 metadata: {"openclaw":{"events":["command:new"]}}  # Specific
+=======
+metadata: { "openclaw": { "events": ["command:new"] } } # Specific
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ```
 
 Rather than:
 
 ```yaml
+<<<<<<< HEAD
 metadata: {"openclaw":{"events":["command"]}}      # General - more overhead
+=======
+metadata: { "openclaw": { "events": ["command"] } } # General - more overhead
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ```
 
 ## Debugging
@@ -664,7 +746,11 @@ In your handler, log when it's called:
 
 ```typescript
 const handler: HookHandler = async (event) => {
+<<<<<<< HEAD
   console.log('[my-handler] Triggered:', event.type, event.action);
+=======
+  console.log("[my-handler] Triggered:", event.type, event.action);
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
   // Your logic
 };
 ```
@@ -698,6 +784,7 @@ tail -f ~/.openclaw/gateway.log
 Test your handlers in isolation:
 
 ```typescript
+<<<<<<< HEAD
 import { test } from 'vitest';
 import { createHookEvent } from './src/hooks/hooks.js';
 import myHandler from './hooks/my-hook/handler.js';
@@ -705,6 +792,15 @@ import myHandler from './hooks/my-hook/handler.js';
 test('my handler works', async () => {
   const event = createHookEvent('command', 'new', 'test-session', {
     foo: 'bar'
+=======
+import { test } from "vitest";
+import { createHookEvent } from "./src/hooks/hooks.js";
+import myHandler from "./hooks/my-hook/handler.js";
+
+test("my handler works", async () => {
+  const event = createHookEvent("command", "new", "test-session", {
+    foo: "bar",
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
   });
 
   await myHandler(event);
@@ -764,12 +860,20 @@ Session reset
 ### Hook Not Discovered
 
 1. Check directory structure:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
    ```bash
    ls -la ~/.openclaw/hooks/my-hook/
    # Should show: HOOK.md, handler.ts
    ```
 
 2. Verify HOOK.md format:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
    ```bash
    cat ~/.openclaw/hooks/my-hook/HOOK.md
    # Should have YAML frontmatter with name and metadata
@@ -789,6 +893,10 @@ openclaw hooks info my-hook
 ```
 
 Look for missing:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - Binaries (check PATH)
 - Environment variables
 - Config values
@@ -797,6 +905,10 @@ Look for missing:
 ### Hook Not Executing
 
 1. Verify hook is enabled:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
    ```bash
    openclaw hooks list
    # Should show ✓ next to enabled hooks
@@ -843,17 +955,29 @@ node -e "import('./path/to/handler.ts').then(console.log)"
 **After**:
 
 1. Create hook directory:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
    ```bash
    mkdir -p ~/.openclaw/hooks/my-hook
    mv ./hooks/handlers/my-handler.ts ~/.openclaw/hooks/my-hook/handler.ts
    ```
 
 2. Create HOOK.md:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
    ```markdown
    ---
    name: my-hook
    description: "My custom hook"
+<<<<<<< HEAD
    metadata: {"openclaw":{"emoji":"🎯","events":["command:new"]}}
+=======
+   metadata: { "openclaw": { "emoji": "🎯", "events": ["command:new"] } }
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
    ---
 
    # My Hook
@@ -862,6 +986,10 @@ node -e "import('./path/to/handler.ts').then(console.log)"
    ```
 
 3. Update config:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
    ```json
    {
      "hooks": {
@@ -882,6 +1010,10 @@ node -e "import('./path/to/handler.ts').then(console.log)"
    ```
 
 **Benefits of migration**:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - Automatic discovery
 - CLI management
 - Eligibility checking

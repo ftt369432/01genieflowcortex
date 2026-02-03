@@ -3,6 +3,10 @@ summary: "CLI reference for `openclaw update` (safe-ish source update + gateway 
 read_when:
   - You want to update a source checkout safely
   - You need to understand `--update` shorthand behavior
+<<<<<<< HEAD
+=======
+title: "update"
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ---
 
 # `openclaw update`
@@ -46,6 +50,10 @@ openclaw update status --timeout 10
 ```
 
 Options:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `--json`: print machine-readable status JSON.
 - `--timeout <seconds>`: timeout for checks (default is 3s).
 

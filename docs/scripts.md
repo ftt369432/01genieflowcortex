@@ -3,7 +3,13 @@ summary: "Repository scripts: purpose, scope, and safety notes"
 read_when:
   - Running scripts from the repo
   - Adding or changing scripts under ./scripts
+<<<<<<< HEAD
 ---
+=======
+title: "Scripts"
+---
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 # Scripts
 
 The `scripts/` directory contains helper scripts for local workflows and ops tasks.

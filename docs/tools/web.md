@@ -4,6 +4,10 @@ read_when:
   - You want to enable web_search or web_fetch
   - You need Brave Search API key setup
   - You want to use Perplexity Sonar for web search
+<<<<<<< HEAD
+=======
+title: "Web Tools"
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ---
 
 # Web tools
@@ -28,10 +32,17 @@ These are **not** browser automation. For JS-heavy sites or logins, use the
 
 ## Choosing a search provider
 
+<<<<<<< HEAD
 | Provider | Pros | Cons | API Key |
 |----------|------|------|---------|
 | **Brave** (default) | Fast, structured results, free tier | Traditional search results | `BRAVE_API_KEY` |
 | **Perplexity** | AI-synthesized answers, citations, real-time | Requires Perplexity or OpenRouter access | `OPENROUTER_API_KEY` or `PERPLEXITY_API_KEY` |
+=======
+| Provider            | Pros                                         | Cons                                     | API Key                                      |
+| ------------------- | -------------------------------------------- | ---------------------------------------- | -------------------------------------------- |
+| **Brave** (default) | Fast, structured results, free tier          | Traditional search results               | `BRAVE_API_KEY`                              |
+| **Perplexity**      | AI-synthesized answers, citations, real-time | Requires Perplexity or OpenRouter access | `OPENROUTER_API_KEY` or `PERPLEXITY_API_KEY` |
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 
 See [Brave Search setup](/brave-search) and [Perplexity Sonar](/perplexity) for provider-specific details.
 
@@ -42,10 +53,17 @@ Set the provider in config:
   tools: {
     web: {
       search: {
+<<<<<<< HEAD
         provider: "brave"  // or "perplexity"
       }
     }
   }
+=======
+        provider: "brave", // or "perplexity"
+      },
+    },
+  },
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 }
 ```
 
@@ -60,19 +78,33 @@ Example: switch to Perplexity Sonar (direct API):
         perplexity: {
           apiKey: "pplx-...",
           baseUrl: "https://api.perplexity.ai",
+<<<<<<< HEAD
           model: "perplexity/sonar-pro"
         }
       }
     }
   }
+=======
+          model: "perplexity/sonar-pro",
+        },
+      },
+    },
+  },
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 }
 ```
 
 ## Getting a Brave API key
 
+<<<<<<< HEAD
 1) Create a Brave Search API account at https://brave.com/search/api/
 2) In the dashboard, choose the **Data for Search** plan (not “Data for AI”) and generate an API key.
 3) Run `openclaw configure --section web` to store the key in config (recommended), or set `BRAVE_API_KEY` in your environment.
+=======
+1. Create a Brave Search API account at https://brave.com/search/api/
+2. In the dashboard, choose the **Data for Search** plan (not “Data for AI”) and generate an API key.
+3. Run `openclaw configure --section web` to store the key in config (recommended), or set `BRAVE_API_KEY` in your environment.
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 
 Brave provides a free tier plus paid plans; check the Brave API portal for the
 current limits and pricing.
@@ -94,9 +126,15 @@ crypto/prepaid).
 
 ### Getting an OpenRouter API key
 
+<<<<<<< HEAD
 1) Create an account at https://openrouter.ai/
 2) Add credits (supports crypto, prepaid, or credit card)
 3) Generate an API key in your account settings
+=======
+1. Create an account at https://openrouter.ai/
+2. Add credits (supports crypto, prepaid, or credit card)
+3. Generate an API key in your account settings
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 
 ### Setting up Perplexity search
 
@@ -113,11 +151,19 @@ crypto/prepaid).
           // Base URL (key-aware default if omitted)
           baseUrl: "https://openrouter.ai/api/v1",
           // Model (defaults to perplexity/sonar-pro)
+<<<<<<< HEAD
           model: "perplexity/sonar-pro"
         }
       }
     }
   }
+=======
+          model: "perplexity/sonar-pro",
+        },
+      },
+    },
+  },
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 }
 ```
 
@@ -132,11 +178,19 @@ If no base URL is set, OpenClaw chooses a default based on the API key source:
 
 ### Available Perplexity models
 
+<<<<<<< HEAD
 | Model | Description | Best for |
 |-------|-------------|----------|
 | `perplexity/sonar` | Fast Q&A with web search | Quick lookups |
 | `perplexity/sonar-pro` (default) | Multi-step reasoning with web search | Complex questions |
 | `perplexity/sonar-reasoning-pro` | Chain-of-thought analysis | Deep research |
+=======
+| Model                            | Description                          | Best for          |
+| -------------------------------- | ------------------------------------ | ----------------- |
+| `perplexity/sonar`               | Fast Q&A with web search             | Quick lookups     |
+| `perplexity/sonar-pro` (default) | Multi-step reasoning with web search | Complex questions |
+| `perplexity/sonar-reasoning-pro` | Chain-of-thought analysis            | Deep research     |
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 
 ## web_search
 
@@ -160,10 +214,17 @@ Search the web using your configured provider.
         apiKey: "BRAVE_API_KEY_HERE", // optional if BRAVE_API_KEY is set
         maxResults: 5,
         timeoutSeconds: 30,
+<<<<<<< HEAD
         cacheTtlMinutes: 15
       }
     }
   }
+=======
+        cacheTtlMinutes: 15,
+      },
+    },
+  },
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 }
 ```
 
@@ -184,7 +245,11 @@ await web_search({
   query: "TV online schauen",
   count: 10,
   country: "DE",
+<<<<<<< HEAD
   search_lang: "de"
+=======
+  search_lang: "de",
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 });
 
 // French search with French UI
@@ -192,13 +257,21 @@ await web_search({
   query: "actualités",
   country: "FR",
   search_lang: "fr",
+<<<<<<< HEAD
   ui_lang: "fr"
+=======
+  ui_lang: "fr",
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 });
 
 // Recent results (past week)
 await web_search({
   query: "TMBG interview",
+<<<<<<< HEAD
   freshness: "pw"
+=======
+  freshness: "pw",
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 });
 ```
 
@@ -231,11 +304,19 @@ Fetch a URL and extract readable content.
           baseUrl: "https://api.firecrawl.dev",
           onlyMainContent: true,
           maxAgeMs: 86400000, // ms (1 day)
+<<<<<<< HEAD
           timeoutSeconds: 60
         }
       }
     }
   }
+=======
+          timeoutSeconds: 60,
+        },
+      },
+    },
+  },
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 }
 ```
 
@@ -246,6 +327,10 @@ Fetch a URL and extract readable content.
 - `maxChars` (truncate long pages)
 
 Notes:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `web_fetch` uses Readability (main-content extraction) first, then Firecrawl (if configured). If both fail, the tool returns an error.
 - Firecrawl requests use bot-circumvention mode and cache results by default.
 - `web_fetch` sends a Chrome-like User-Agent and `Accept-Language` by default; override `userAgent` if needed.

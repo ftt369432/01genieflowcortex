@@ -2,7 +2,13 @@
 summary: "Telegram allowlist hardening: prefix + whitespace normalization"
 read_when:
   - Reviewing historical Telegram allowlist changes
+<<<<<<< HEAD
 ---
+=======
+title: "Telegram Allowlist Hardening"
+---
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 # Telegram Allowlist Hardening
 
 **Date**: 2026-01-05  
@@ -25,7 +31,11 @@ All of these are accepted for the same ID:
 
 - `telegram:123456`
 - `TG:123456`
+<<<<<<< HEAD
 - ` tg:123456 `
+=======
+- `tg:123456`
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 
 ## Why it matters
 

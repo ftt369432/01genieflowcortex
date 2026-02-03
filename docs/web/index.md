@@ -3,7 +3,13 @@ summary: "Gateway web surfaces: Control UI, bind modes, and security"
 read_when:
   - You want to access the Gateway over Tailscale
   - You want the browser Control UI and config editing
+<<<<<<< HEAD
 ---
+=======
+title: "Web"
+---
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 # Web (Gateway)
 
 The Gateway serves a small **browser Control UI** (Vite + Lit) from the same port as the Gateway WebSocket:
@@ -27,8 +33,13 @@ You can control it via config:
 ```json5
 {
   gateway: {
+<<<<<<< HEAD
     controlUi: { enabled: true, basePath: "/openclaw" } // basePath optional
   }
+=======
+    controlUi: { enabled: true, basePath: "/openclaw" }, // basePath optional
+  },
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 }
 ```
 
@@ -42,8 +53,13 @@ Keep the Gateway on loopback and let Tailscale Serve proxy it:
 {
   gateway: {
     bind: "loopback",
+<<<<<<< HEAD
     tailscale: { mode: "serve" }
   }
+=======
+    tailscale: { mode: "serve" },
+  },
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 }
 ```
 
@@ -54,6 +70,10 @@ openclaw gateway
 ```
 
 Open:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `https://<magicdns>/` (or your configured `gateway.controlUi.basePath`)
 
 ### Tailnet bind + token
@@ -63,8 +83,13 @@ Open:
   gateway: {
     bind: "tailnet",
     controlUi: { enabled: true },
+<<<<<<< HEAD
     auth: { mode: "token", token: "your-token" }
   }
+=======
+    auth: { mode: "token", token: "your-token" },
+  },
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 }
 ```
 
@@ -75,6 +100,10 @@ openclaw gateway
 ```
 
 Open:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `http://<tailscale-ip>:18789/` (or your configured `gateway.controlUi.basePath`)
 
 ### Public internet (Funnel)
@@ -84,8 +113,13 @@ Open:
   gateway: {
     bind: "loopback",
     tailscale: { mode: "funnel" },
+<<<<<<< HEAD
     auth: { mode: "password" } // or OPENCLAW_GATEWAY_PASSWORD
   }
+=======
+    auth: { mode: "password" }, // or OPENCLAW_GATEWAY_PASSWORD
+  },
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 }
 ```
 

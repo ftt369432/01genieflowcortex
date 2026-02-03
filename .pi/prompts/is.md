@@ -1,6 +1,10 @@
 ---
 description: Analyze GitHub issues (bugs or feature requests)
 ---
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 Analyze GitHub issue(s): $ARGUMENTS
 
 For each issue:

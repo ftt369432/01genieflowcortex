@@ -2,7 +2,29 @@
 name: apple-reminders
 description: Manage Apple Reminders via the `remindctl` CLI on macOS (list, add, edit, complete, delete). Supports lists, date filters, and JSON/plain output.
 homepage: https://github.com/steipete/remindctl
+<<<<<<< HEAD
 metadata: {"openclaw":{"emoji":"⏰","os":["darwin"],"requires":{"bins":["remindctl"]},"install":[{"id":"brew","kind":"brew","formula":"steipete/tap/remindctl","bins":["remindctl"],"label":"Install remindctl via Homebrew"}]}}
+=======
+metadata:
+  {
+    "openclaw":
+      {
+        "emoji": "⏰",
+        "os": ["darwin"],
+        "requires": { "bins": ["remindctl"] },
+        "install":
+          [
+            {
+              "id": "brew",
+              "kind": "brew",
+              "formula": "steipete/tap/remindctl",
+              "bins": ["remindctl"],
+              "label": "Install remindctl via Homebrew",
+            },
+          ],
+      },
+  }
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ---
 
 # Apple Reminders CLI (remindctl)
@@ -10,15 +32,27 @@ metadata: {"openclaw":{"emoji":"⏰","os":["darwin"],"requires":{"bins":["remind
 Use `remindctl` to manage Apple Reminders directly from the terminal. It supports list filtering, date-based views, and scripting output.
 
 Setup
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - Install (Homebrew): `brew install steipete/tap/remindctl`
 - From source: `pnpm install && pnpm build` (binary at `./bin/remindctl`)
 - macOS-only; grant Reminders permission when prompted.
 
 Permissions
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - Check status: `remindctl status`
 - Request access: `remindctl authorize`
 
 View Reminders
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - Default (today): `remindctl`
 - Today: `remindctl today`
 - Tomorrow: `remindctl tomorrow`
@@ -30,6 +64,10 @@ View Reminders
 - Specific date: `remindctl 2026-01-04`
 
 Manage Lists
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - List all lists: `remindctl list`
 - Show list: `remindctl list Work`
 - Create list: `remindctl list Projects --create`
@@ -37,10 +75,15 @@ Manage Lists
 - Delete list: `remindctl list Work --delete`
 
 Create Reminders
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - Quick add: `remindctl add "Buy milk"`
 - With list + due: `remindctl add --title "Call mom" --list Personal --due tomorrow`
 
 Edit Reminders
+<<<<<<< HEAD
 - Edit title/due: `remindctl edit 1 --title "New title" --due 2026-01-04`
 
 Complete Reminders
@@ -50,18 +93,41 @@ Delete Reminders
 - Delete by id: `remindctl delete 4A83 --force`
 
 Output Formats
+=======
+
+- Edit title/due: `remindctl edit 1 --title "New title" --due 2026-01-04`
+
+Complete Reminders
+
+- Complete by id: `remindctl complete 1 2 3`
+
+Delete Reminders
+
+- Delete by id: `remindctl delete 4A83 --force`
+
+Output Formats
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - JSON (scripting): `remindctl today --json`
 - Plain TSV: `remindctl today --plain`
 - Counts only: `remindctl today --quiet`
 
 Date Formats
 Accepted by `--due` and date filters:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `today`, `tomorrow`, `yesterday`
 - `YYYY-MM-DD`
 - `YYYY-MM-DD HH:mm`
 - ISO 8601 (`2026-01-04T12:34:56Z`)
 
 Notes
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - macOS-only.
 - If access is denied, enable Terminal/remindctl in System Settings → Privacy & Security → Reminders.
 - If running over SSH, grant access on the Mac that runs the command.

@@ -3,6 +3,10 @@ summary: "CLI reference for `openclaw plugins` (list, install, enable/disable, d
 read_when:
   - You want to install or manage in-process Gateway plugins
   - You want to debug plugin load failures
+<<<<<<< HEAD
+=======
+title: "plugins"
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ---
 
 # `openclaw plugins`
@@ -10,6 +14,10 @@ read_when:
 Manage Gateway plugins/extensions (loaded in-process).
 
 Related:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - Plugin system: [Plugins](/plugin)
 - Plugin manifest + schema: [Plugin manifest](/plugins/manifest)
 - Security hardening: [Security](/gateway/security)

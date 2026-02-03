@@ -2,7 +2,13 @@
 summary: "Expose an OpenAI-compatible /v1/chat/completions HTTP endpoint from the Gateway"
 read_when:
   - Integrating tools that expect OpenAI Chat Completions
+<<<<<<< HEAD
 ---
+=======
+title: "OpenAI Chat Completions"
+---
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 # OpenAI Chat Completions (HTTP)
 
 OpenClaw’s Gateway can serve a small OpenAI-compatible Chat Completions endpoint.
@@ -21,6 +27,10 @@ Uses the Gateway auth configuration. Send a bearer token:
 - `Authorization: Bearer <token>`
 
 Notes:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - When `gateway.auth.mode="token"`, use `gateway.auth.token` (or `OPENCLAW_GATEWAY_TOKEN`).
 - When `gateway.auth.mode="password"`, use `gateway.auth.password` (or `OPENCLAW_GATEWAY_PASSWORD`).
 
@@ -36,6 +46,10 @@ Or target a specific OpenClaw agent by header:
 - `x-openclaw-agent-id: <agentId>` (default: `main`)
 
 Advanced:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `x-openclaw-session-key: <sessionKey>` to fully control session routing.
 
 ## Enabling the endpoint
@@ -47,10 +61,17 @@ Set `gateway.http.endpoints.chatCompletions.enabled` to `true`:
   gateway: {
     http: {
       endpoints: {
+<<<<<<< HEAD
         chatCompletions: { enabled: true }
       }
     }
   }
+=======
+        chatCompletions: { enabled: true },
+      },
+    },
+  },
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 }
 ```
 
@@ -63,10 +84,17 @@ Set `gateway.http.endpoints.chatCompletions.enabled` to `false`:
   gateway: {
     http: {
       endpoints: {
+<<<<<<< HEAD
         chatCompletions: { enabled: false }
       }
     }
   }
+=======
+        chatCompletions: { enabled: false },
+      },
+    },
+  },
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 }
 ```
 
@@ -87,6 +115,10 @@ Set `stream: true` to receive Server-Sent Events (SSE):
 ## Examples
 
 Non-streaming:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ```bash
 curl -sS http://127.0.0.1:18789/v1/chat/completions \
   -H 'Authorization: Bearer YOUR_TOKEN' \
@@ -99,6 +131,10 @@ curl -sS http://127.0.0.1:18789/v1/chat/completions \
 ```
 
 Streaming:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ```bash
 curl -N http://127.0.0.1:18789/v1/chat/completions \
   -H 'Authorization: Bearer YOUR_TOKEN' \

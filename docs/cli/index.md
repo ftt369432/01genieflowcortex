@@ -3,6 +3,10 @@ summary: "OpenClaw CLI reference for `openclaw` commands, subcommands, and optio
 read_when:
   - Adding or modifying CLI commands or options
   - Documenting new command surfaces
+<<<<<<< HEAD
+=======
+title: "CLI Reference"
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ---
 
 # CLI reference
@@ -269,6 +273,10 @@ Vector search over `MEMORY.md` + `memory/*.md`:
 Chat messages support `/...` commands (text and native). See [/tools/slash-commands](/tools/slash-commands).
 
 Highlights:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `/status` for quick diagnostics.
 - `/config` for persisted config changes.
 - `/debug` for runtime-only config overrides (memory, not disk; requires `commands.debug: true`).
@@ -276,9 +284,17 @@ Highlights:
 ## Setup + onboarding
 
 ### `setup`
+<<<<<<< HEAD
 Initialize config + workspace.
 
 Options:
+=======
+
+Initialize config + workspace.
+
+Options:
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `--workspace <dir>`: agent workspace path (default `~/.openclaw/workspace`).
 - `--wizard`: run the onboarding wizard.
 - `--non-interactive`: run wizard without prompts.
@@ -289,9 +305,17 @@ Options:
 Wizard auto-runs when any wizard flags are present (`--non-interactive`, `--mode`, `--remote-url`, `--remote-token`).
 
 ### `onboard`
+<<<<<<< HEAD
 Interactive wizard to set up gateway, workspace, and skills.
 
 Options:
+=======
+
+Interactive wizard to set up gateway, workspace, and skills.
+
+Options:
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `--workspace <dir>`
 - `--reset` (reset config + credentials + sessions + workspace before wizard)
 - `--non-interactive`
@@ -332,21 +356,41 @@ Options:
 - `--json`
 
 ### `configure`
+<<<<<<< HEAD
 Interactive configuration wizard (models, channels, skills, gateway).
 
 ### `config`
+=======
+
+Interactive configuration wizard (models, channels, skills, gateway).
+
+### `config`
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 Non-interactive config helpers (get/set/unset). Running `openclaw config` with no
 subcommand launches the wizard.
 
 Subcommands:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `config get <path>`: print a config value (dot/bracket path).
 - `config set <path> <value>`: set a value (JSON5 or raw string).
 - `config unset <path>`: remove a value.
 
 ### `doctor`
+<<<<<<< HEAD
 Health checks + quick fixes (config + gateway + legacy services).
 
 Options:
+=======
+
+Health checks + quick fixes (config + gateway + legacy services).
+
+Options:
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `--no-workspace-suggestions`: disable workspace memory hints.
 - `--yes`: accept defaults without prompting (headless).
 - `--non-interactive`: skip prompts; apply safe migrations only.
@@ -355,9 +399,17 @@ Options:
 ## Channel helpers
 
 ### `channels`
+<<<<<<< HEAD
 Manage chat channel accounts (WhatsApp/Telegram/Discord/Google Chat/Slack/Mattermost (plugin)/Signal/iMessage/MS Teams).
 
 Subcommands:
+=======
+
+Manage chat channel accounts (WhatsApp/Telegram/Discord/Google Chat/Slack/Mattermost (plugin)/Signal/iMessage/MS Teams).
+
+Subcommands:
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `channels list`: show configured channels and auth profiles.
 - `channels status`: check gateway reachability and channel health (`--probe` runs extra checks; use `openclaw health` or `openclaw status --deep` for gateway health probes).
 - Tip: `channels status` prints warnings with suggested fixes when it can detect common misconfigurations (then points you to `openclaw doctor`).
@@ -368,24 +420,44 @@ Subcommands:
 - `channels logout`: log out of a channel session (if supported).
 
 Common options:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `--channel <name>`: `whatsapp|telegram|discord|googlechat|slack|mattermost|signal|imessage|msteams`
 - `--account <id>`: channel account id (default `default`)
 - `--name <label>`: display name for the account
 
 `channels login` options:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `--channel <channel>` (default `whatsapp`; supports `whatsapp`/`web`)
 - `--account <id>`
 - `--verbose`
 
 `channels logout` options:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `--channel <channel>` (default `whatsapp`)
 - `--account <id>`
 
 `channels list` options:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `--no-usage`: skip model provider usage/quota snapshots (OAuth/API-backed only).
 - `--json`: output JSON (includes usage unless `--no-usage` is set).
 
 `channels logs` options:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `--channel <name|all>` (default `all`)
 - `--lines <n>` (default `200`)
 - `--json`
@@ -393,6 +465,10 @@ Common options:
 More detail: [/concepts/oauth](/concepts/oauth)
 
 Examples:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ```bash
 openclaw channels add --channel telegram --account alerts --name "Alerts Bot" --token $TELEGRAM_BOT_TOKEN
 openclaw channels add --channel discord --account work --name "Work Bot" --token $DISCORD_BOT_TOKEN
@@ -402,14 +478,26 @@ openclaw status --deep
 ```
 
 ### `skills`
+<<<<<<< HEAD
 List and inspect available skills plus readiness info.
 
 Subcommands:
+=======
+
+List and inspect available skills plus readiness info.
+
+Subcommands:
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `skills list`: list skills (default when no subcommand).
 - `skills info <name>`: show details for one skill.
 - `skills check`: summary of ready vs missing requirements.
 
 Options:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `--eligible`: show only ready skills.
 - `--json`: output JSON (no styling).
 - `-v`, `--verbose`: include missing requirements detail.
@@ -417,33 +505,65 @@ Options:
 Tip: use `npx clawhub` to search, install, and sync skills.
 
 ### `pairing`
+<<<<<<< HEAD
 Approve DM pairing requests across channels.
 
 Subcommands:
+=======
+
+Approve DM pairing requests across channels.
+
+Subcommands:
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `pairing list <channel> [--json]`
 - `pairing approve <channel> <code> [--notify]`
 
 ### `webhooks gmail`
+<<<<<<< HEAD
 Gmail Pub/Sub hook setup + runner. See [/automation/gmail-pubsub](/automation/gmail-pubsub).
 
 Subcommands:
+=======
+
+Gmail Pub/Sub hook setup + runner. See [/automation/gmail-pubsub](/automation/gmail-pubsub).
+
+Subcommands:
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `webhooks gmail setup` (requires `--account <email>`; supports `--project`, `--topic`, `--subscription`, `--label`, `--hook-url`, `--hook-token`, `--push-token`, `--bind`, `--port`, `--path`, `--include-body`, `--max-bytes`, `--renew-minutes`, `--tailscale`, `--tailscale-path`, `--tailscale-target`, `--push-endpoint`, `--json`)
 - `webhooks gmail run` (runtime overrides for the same flags)
 
 ### `dns setup`
+<<<<<<< HEAD
 Wide-area discovery DNS helper (CoreDNS + Tailscale). See [/gateway/discovery](/gateway/discovery).
 
 Options:
+=======
+
+Wide-area discovery DNS helper (CoreDNS + Tailscale). See [/gateway/discovery](/gateway/discovery).
+
+Options:
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `--apply`: install/update CoreDNS config (requires sudo; macOS only).
 
 ## Messaging + agent
 
 ### `message`
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 Unified outbound messaging + channel actions.
 
 See: [/cli/message](/cli/message)
 
 Subcommands:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `message send|poll|react|reactions|read|edit|delete|pin|unpin|pins|permissions|search|timeout|kick|ban`
 - `message thread <create|list|reply>`
 - `message emoji <list|upload>`
@@ -455,16 +575,32 @@ Subcommands:
 - `message event <list|create>`
 
 Examples:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `openclaw message send --target +15555550123 --message "Hi"`
 - `openclaw message poll --channel discord --target channel:123 --poll-question "Snack?" --poll-option Pizza --poll-option Sushi`
 
 ### `agent`
+<<<<<<< HEAD
 Run one agent turn via the Gateway (or `--local` embedded).
 
 Required:
 - `--message <text>`
 
 Options:
+=======
+
+Run one agent turn via the Gateway (or `--local` embedded).
+
+Required:
+
+- `--message <text>`
+
+Options:
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `--to <dest>` (for session key and optional delivery)
 - `--session-id <id>`
 - `--thinking <off|minimal|low|medium|high|xhigh>` (GPT-5.2 + Codex models only)
@@ -476,19 +612,39 @@ Options:
 - `--timeout <seconds>`
 
 ### `agents`
+<<<<<<< HEAD
 Manage isolated agents (workspaces + auth + routing).
 
 #### `agents list`
 List configured agents.
 
 Options:
+=======
+
+Manage isolated agents (workspaces + auth + routing).
+
+#### `agents list`
+
+List configured agents.
+
+Options:
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `--json`
 - `--bindings`
 
 #### `agents add [name]`
+<<<<<<< HEAD
 Add a new isolated agent. Runs the guided wizard unless flags (or `--non-interactive`) are passed; `--workspace` is required in non-interactive mode.
 
 Options:
+=======
+
+Add a new isolated agent. Runs the guided wizard unless flags (or `--non-interactive`) are passed; `--workspace` is required in non-interactive mode.
+
+Options:
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `--workspace <dir>`
 - `--model <id>`
 - `--agent-dir <dir>`
@@ -499,21 +655,41 @@ Options:
 Binding specs use `channel[:accountId]`. When `accountId` is omitted for WhatsApp, the default account id is used.
 
 #### `agents delete <id>`
+<<<<<<< HEAD
 Delete an agent and prune its workspace + state.
 
 Options:
+=======
+
+Delete an agent and prune its workspace + state.
+
+Options:
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `--force`
 - `--json`
 
 ### `acp`
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 Run the ACP bridge that connects IDEs to the Gateway.
 
 See [`acp`](/cli/acp) for full options and examples.
 
 ### `status`
+<<<<<<< HEAD
 Show linked session health and recent recipients.
 
 Options:
+=======
+
+Show linked session health and recent recipients.
+
+Options:
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `--json`
 - `--all` (full diagnosis; read-only, pasteable)
 - `--deep` (probe channels)
@@ -523,34 +699,66 @@ Options:
 - `--debug` (alias for `--verbose`)
 
 Notes:
+<<<<<<< HEAD
 - Overview includes Gateway + node host service status when available.
 
 ### Usage tracking
 OpenClaw can surface provider usage/quota when OAuth/API creds are available.
 
 Surfaces:
+=======
+
+- Overview includes Gateway + node host service status when available.
+
+### Usage tracking
+
+OpenClaw can surface provider usage/quota when OAuth/API creds are available.
+
+Surfaces:
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `/status` (adds a short provider usage line when available)
 - `openclaw status --usage` (prints full provider breakdown)
 - macOS menu bar (Usage section under Context)
 
 Notes:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - Data comes directly from provider usage endpoints (no estimates).
 - Providers: Anthropic, GitHub Copilot, OpenAI Codex OAuth, plus Gemini CLI/Antigravity when those provider plugins are enabled.
 - If no matching credentials exist, usage is hidden.
 - Details: see [Usage tracking](/concepts/usage-tracking).
 
 ### `health`
+<<<<<<< HEAD
 Fetch health from the running Gateway.
 
 Options:
+=======
+
+Fetch health from the running Gateway.
+
+Options:
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `--json`
 - `--timeout <ms>`
 - `--verbose`
 
 ### `sessions`
+<<<<<<< HEAD
 List stored conversation sessions.
 
 Options:
+=======
+
+List stored conversation sessions.
+
+Options:
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `--json`
 - `--verbose`
 - `--store <path>`
@@ -559,21 +767,41 @@ Options:
 ## Reset / Uninstall
 
 ### `reset`
+<<<<<<< HEAD
 Reset local config/state (keeps the CLI installed).
 
 Options:
+=======
+
+Reset local config/state (keeps the CLI installed).
+
+Options:
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `--scope <config|config+creds+sessions|full>`
 - `--yes`
 - `--non-interactive`
 - `--dry-run`
 
 Notes:
+<<<<<<< HEAD
 - `--non-interactive` requires `--scope` and `--yes`.
 
 ### `uninstall`
 Uninstall the gateway service + local data (CLI remains).
 
 Options:
+=======
+
+- `--non-interactive` requires `--scope` and `--yes`.
+
+### `uninstall`
+
+Uninstall the gateway service + local data (CLI remains).
+
+Options:
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `--service`
 - `--state`
 - `--workspace`
@@ -584,14 +812,26 @@ Options:
 - `--dry-run`
 
 Notes:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `--non-interactive` requires `--yes` and explicit scopes (or `--all`).
 
 ## Gateway
 
 ### `gateway`
+<<<<<<< HEAD
 Run the WebSocket Gateway.
 
 Options:
+=======
+
+Run the WebSocket Gateway.
+
+Options:
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `--port <port>`
 - `--bind <loopback|tailnet|lan|auto|custom>`
 - `--token <token>`
@@ -611,9 +851,17 @@ Options:
 - `--raw-stream-path <path>`
 
 ### `gateway service`
+<<<<<<< HEAD
 Manage the Gateway service (launchd/systemd/schtasks).
 
 Subcommands:
+=======
+
+Manage the Gateway service (launchd/systemd/schtasks).
+
+Subcommands:
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `gateway status` (probes the Gateway RPC by default)
 - `gateway install` (service install)
 - `gateway uninstall`
@@ -622,6 +870,10 @@ Subcommands:
 - `gateway restart`
 
 Notes:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `gateway status` probes the Gateway RPC by default using the service’s resolved port/config (override with `--url/--token/--password`).
 - `gateway status` supports `--no-probe`, `--deep`, and `--json` for scripting.
 - `gateway status` also surfaces legacy or extra gateway services when it can detect them (`--deep` adds system-level scans). Profile-named OpenClaw services are treated as first-class and aren't flagged as "extra".
@@ -631,13 +883,25 @@ Notes:
 - `gateway install` options: `--port`, `--runtime`, `--token`, `--force`, `--json`.
 
 ### `logs`
+<<<<<<< HEAD
 Tail Gateway file logs via RPC.
 
 Notes:
+=======
+
+Tail Gateway file logs via RPC.
+
+Notes:
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - TTY sessions render a colorized, structured view; non-TTY falls back to plain text.
 - `--json` emits line-delimited JSON (one log event per line).
 
 Examples:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ```bash
 openclaw logs --follow
 openclaw logs --limit 200
@@ -647,9 +911,17 @@ openclaw logs --no-color
 ```
 
 ### `gateway <subcommand>`
+<<<<<<< HEAD
 Gateway CLI helpers (use `--url`, `--token`, `--password`, `--timeout`, `--expect-final` for RPC subcommands).
 
 Subcommands:
+=======
+
+Gateway CLI helpers (use `--url`, `--token`, `--password`, `--timeout`, `--expect-final` for RPC subcommands).
+
+Subcommands:
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `gateway call <method> [--params <json>]`
 - `gateway health`
 - `gateway status`
@@ -659,6 +931,10 @@ Subcommands:
 - `gateway run`
 
 Common RPCs:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `config.apply` (validate + write config + restart + wake)
 - `config.patch` (merge a partial update + restart + wake)
 - `update.run` (run update + restart + wake)
@@ -679,14 +955,28 @@ openclaw models status
 ```
 
 ### `models` (root)
+<<<<<<< HEAD
 `openclaw models` is an alias for `models status`.
 
 Root options:
+=======
+
+`openclaw models` is an alias for `models status`.
+
+Root options:
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `--status-json` (alias for `models status --json`)
 - `--status-plain` (alias for `models status --plain`)
 
 ### `models list`
+<<<<<<< HEAD
 Options:
+=======
+
+Options:
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `--all`
 - `--local`
 - `--provider <name>`
@@ -694,7 +984,13 @@ Options:
 - `--plain`
 
 ### `models status`
+<<<<<<< HEAD
 Options:
+=======
+
+Options:
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `--json`
 - `--plain`
 - `--check` (exit 1=expired/missing, 2=expiring)
@@ -709,6 +1005,7 @@ Always includes the auth overview and OAuth expiry status for profiles in the au
 `--probe` runs live requests (may consume tokens and trigger rate limits).
 
 ### `models set <model>`
+<<<<<<< HEAD
 Set `agents.defaults.model.primary`.
 
 ### `models set-image <model>`
@@ -716,26 +1013,57 @@ Set `agents.defaults.imageModel.primary`.
 
 ### `models aliases list|add|remove`
 Options:
+=======
+
+Set `agents.defaults.model.primary`.
+
+### `models set-image <model>`
+
+Set `agents.defaults.imageModel.primary`.
+
+### `models aliases list|add|remove`
+
+Options:
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `list`: `--json`, `--plain`
 - `add <alias> <model>`
 - `remove <alias>`
 
 ### `models fallbacks list|add|remove|clear`
+<<<<<<< HEAD
 Options:
+=======
+
+Options:
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `list`: `--json`, `--plain`
 - `add <model>`
 - `remove <model>`
 - `clear`
 
 ### `models image-fallbacks list|add|remove|clear`
+<<<<<<< HEAD
 Options:
+=======
+
+Options:
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `list`: `--json`, `--plain`
 - `add <model>`
 - `remove <model>`
 - `clear`
 
 ### `models scan`
+<<<<<<< HEAD
 Options:
+=======
+
+Options:
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `--min-params <b>`
 - `--max-age-days <days>`
 - `--provider <name>`
@@ -750,13 +1078,25 @@ Options:
 - `--json`
 
 ### `models auth add|setup-token|paste-token`
+<<<<<<< HEAD
 Options:
+=======
+
+Options:
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `add`: interactive auth helper
 - `setup-token`: `--provider <name>` (default `anthropic`), `--yes`
 - `paste-token`: `--provider <name>`, `--profile-id <id>`, `--expires-in <duration>`
 
 ### `models auth order get|set|clear`
+<<<<<<< HEAD
 Options:
+=======
+
+Options:
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `get`: `--provider <name>`, `--agent <id>`, `--json`
 - `set`: `--provider <name>`, `--agent <id>`, `<profileIds...>`
 - `clear`: `--provider <name>`, `--agent <id>`
@@ -764,34 +1104,70 @@ Options:
 ## System
 
 ### `system event`
+<<<<<<< HEAD
 Enqueue a system event and optionally trigger a heartbeat (Gateway RPC).
 
 Required:
 - `--text <text>`
 
 Options:
+=======
+
+Enqueue a system event and optionally trigger a heartbeat (Gateway RPC).
+
+Required:
+
+- `--text <text>`
+
+Options:
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `--mode <now|next-heartbeat>`
 - `--json`
 - `--url`, `--token`, `--timeout`, `--expect-final`
 
 ### `system heartbeat last|enable|disable`
+<<<<<<< HEAD
 Heartbeat controls (Gateway RPC).
 
 Options:
+=======
+
+Heartbeat controls (Gateway RPC).
+
+Options:
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `--json`
 - `--url`, `--token`, `--timeout`, `--expect-final`
 
 ### `system presence`
+<<<<<<< HEAD
 List system presence entries (Gateway RPC).
 
 Options:
+=======
+
+List system presence entries (Gateway RPC).
+
+Options:
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `--json`
 - `--url`, `--token`, `--timeout`, `--expect-final`
 
 ## Cron
+<<<<<<< HEAD
 Manage scheduled jobs (Gateway RPC). See [/automation/cron-jobs](/automation/cron-jobs).
 
 Subcommands:
+=======
+
+Manage scheduled jobs (Gateway RPC). See [/automation/cron-jobs](/automation/cron-jobs).
+
+Subcommands:
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `cron status [--json]`
 - `cron list [--all] [--json]` (table output by default; use `--json` for raw)
 - `cron add` (alias: `create`; requires `--name` and exactly one of `--at` | `--every` | `--cron`, and exactly one payload of `--system-event` | `--message`)
@@ -810,6 +1186,10 @@ All `cron` commands accept `--url`, `--token`, `--timeout`, `--expect-final`.
 [`openclaw node`](/cli/node).
 
 Subcommands:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `node run --host <gateway-host> --port 18789`
 - `node status`
 - `node install [--host <gateway-host>] [--port <port>] [--tls] [--tls-fingerprint <sha256>] [--node-id <id>] [--display-name <name>] [--runtime <node|bun>] [--force]`
@@ -822,9 +1202,17 @@ Subcommands:
 `nodes` talks to the Gateway and targets paired nodes. See [/nodes](/nodes).
 
 Common options:
+<<<<<<< HEAD
 - `--url`, `--token`, `--timeout`, `--json`
 
 Subcommands:
+=======
+
+- `--url`, `--token`, `--timeout`, `--json`
+
+Subcommands:
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `nodes status [--connected] [--last-connected <duration>]`
 - `nodes describe --node <id|name|ip>`
 - `nodes list [--connected] [--last-connected <duration>]`
@@ -837,11 +1225,19 @@ Subcommands:
 - `nodes notify --node <id|name|ip> [--title <text>] [--body <text>] [--sound <name>] [--priority <passive|active|timeSensitive>] [--delivery <system|overlay|auto>] [--invoke-timeout <ms>]` (mac only)
 
 Camera:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `nodes camera list --node <id|name|ip>`
 - `nodes camera snap --node <id|name|ip> [--facing front|back|both] [--device-id <id>] [--max-width <px>] [--quality <0-1>] [--delay-ms <ms>] [--invoke-timeout <ms>]`
 - `nodes camera clip --node <id|name|ip> [--facing front|back] [--device-id <id>] [--duration <ms|10s|1m>] [--no-audio] [--invoke-timeout <ms>]`
 
 Canvas + screen:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `nodes canvas snapshot --node <id|name|ip> [--format png|jpg|jpeg] [--max-width <px>] [--quality <0-1>] [--invoke-timeout <ms>]`
 - `nodes canvas present --node <id|name|ip> [--target <urlOrPath>] [--x <px>] [--y <px>] [--width <px>] [--height <px>] [--invoke-timeout <ms>]`
 - `nodes canvas hide --node <id|name|ip> [--invoke-timeout <ms>]`
@@ -852,6 +1248,10 @@ Canvas + screen:
 - `nodes screen record --node <id|name|ip> [--screen <index>] [--duration <ms|10s>] [--fps <n>] [--no-audio] [--out <path>] [--invoke-timeout <ms>]`
 
 Location:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `nodes location get --node <id|name|ip> [--max-age <ms>] [--accuracy <coarse|balanced|precise>] [--location-timeout <ms>] [--invoke-timeout <ms>]`
 
 ## Browser
@@ -859,10 +1259,18 @@ Location:
 Browser control CLI (dedicated Chrome/Brave/Edge/Chromium). See [`openclaw browser`](/cli/browser) and the [Browser tool](/tools/browser).
 
 Common options:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `--url`, `--token`, `--timeout`, `--json`
 - `--browser-profile <name>`
 
 Manage:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `browser status`
 - `browser start`
 - `browser stop`
@@ -876,10 +1284,18 @@ Manage:
 - `browser delete-profile --name <name>`
 
 Inspect:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `browser screenshot [targetId] [--full-page] [--ref <ref>] [--element <selector>] [--type png|jpeg]`
 - `browser snapshot [--format aria|ai] [--target-id <id>] [--limit <n>] [--interactive] [--compact] [--depth <n>] [--selector <sel>] [--out <path>]`
 
 Actions:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `browser navigate <url> [--target-id <id>]`
 - `browser resize <width> <height> [--target-id <id>]`
 - `browser click <ref> [--double] [--button <left|right|middle>] [--modifiers <csv>] [--target-id <id>]`
@@ -899,14 +1315,26 @@ Actions:
 ## Docs search
 
 ### `docs [query...]`
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 Search the live docs index.
 
 ## TUI
 
 ### `tui`
+<<<<<<< HEAD
 Open the terminal UI connected to the Gateway.
 
 Options:
+=======
+
+Open the terminal UI connected to the Gateway.
+
+Options:
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `--url <url>`
 - `--token <token>`
 - `--password <password>`

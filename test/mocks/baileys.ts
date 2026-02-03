@@ -1,5 +1,8 @@
 import { EventEmitter } from "node:events";
+<<<<<<< HEAD
 
+=======
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 import { vi } from "vitest";
 
 export type MockBaileysSocket = {

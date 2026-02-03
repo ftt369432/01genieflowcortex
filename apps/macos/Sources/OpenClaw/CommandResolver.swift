@@ -5,7 +5,11 @@ enum CommandResolver {
     private static let helperName = "openclaw"
 
     static func gatewayEntrypoint(in root: URL) -> String? {
+<<<<<<< HEAD
         let distEntry = root.appendingPathComponent("dist/index.mjs").path
+=======
+        let distEntry = root.appendingPathComponent("dist/index.js").path
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
         if FileManager().isReadableFile(atPath: distEntry) { return distEntry }
         let openclawEntry = root.appendingPathComponent("openclaw.mjs").path
         if FileManager().isReadableFile(atPath: openclawEntry) { return openclawEntry }
@@ -271,7 +275,11 @@ enum CommandResolver {
             }
 
             let missingEntry = """
+<<<<<<< HEAD
             openclaw entrypoint missing (looked for dist/index.mjs or openclaw.mjs); run pnpm build.
+=======
+            openclaw entrypoint missing (looked for dist/index.js or openclaw.mjs); run pnpm build.
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
             """
             return self.errorCommand(with: missingEntry)
 
@@ -360,10 +368,17 @@ enum CommandResolver {
         if command -v openclaw >/dev/null 2>&1; then
           CLI="$(command -v openclaw)"
           openclaw \(quotedArgs);
+<<<<<<< HEAD
         elif [ -n "${PRJ:-}" ] && [ -f "$PRJ/dist/index.mjs" ]; then
           if command -v node >/dev/null 2>&1; then
             CLI="node $PRJ/dist/index.mjs"
             node "$PRJ/dist/index.mjs" \(quotedArgs);
+=======
+        elif [ -n "${PRJ:-}" ] && [ -f "$PRJ/dist/index.js" ]; then
+          if command -v node >/dev/null 2>&1; then
+            CLI="node $PRJ/dist/index.js"
+            node "$PRJ/dist/index.js" \(quotedArgs);
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
           else
             echo "Node >=22 required on remote host"; exit 127;
           fi

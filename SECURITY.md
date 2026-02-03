@@ -16,6 +16,10 @@ The best way to help the project right now is by sending PRs.
 
 - Public Internet Exposure
 - Using OpenClaw in ways that the docs recommend not to
+<<<<<<< HEAD
+=======
+- Prompt injection attacks
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 
 ## Operational Guidance
 

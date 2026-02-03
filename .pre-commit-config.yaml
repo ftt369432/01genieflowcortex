@@ -51,9 +51,15 @@ repos:
     rev: v0.11.0
     hooks:
       - id: shellcheck
+<<<<<<< HEAD
         args: [--severity=error]  # Only fail on errors, not warnings/info
         # Exclude vendor and scripts with embedded code or known issues
         exclude: '^(vendor/|scripts/e2e/)'
+=======
+        args: [--severity=error] # Only fail on errors, not warnings/info
+        # Exclude vendor and scripts with embedded code or known issues
+        exclude: "^(vendor/|scripts/e2e/)"
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 
   # GitHub Actions linting
   - repo: https://github.com/rhysd/actionlint
@@ -67,7 +73,11 @@ repos:
     hooks:
       - id: zizmor
         args: [--persona=regular, --min-severity=medium, --min-confidence=medium]
+<<<<<<< HEAD
         exclude: '^(vendor/|Swabble/)'
+=======
+        exclude: "^(vendor/|Swabble/)"
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 
   # Project checks (same commands as CI)
   - repo: local

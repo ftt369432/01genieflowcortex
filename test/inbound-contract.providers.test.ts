@@ -1,5 +1,8 @@
 import { describe, it } from "vitest";
+<<<<<<< HEAD
 
+=======
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 import type { MsgContext } from "../src/auto-reply/templating.js";
 import { finalizeInboundContext } from "../src/auto-reply/reply/inbound-context.js";
 import { expectInboundContextContract } from "./helpers/inbound-contract.js";

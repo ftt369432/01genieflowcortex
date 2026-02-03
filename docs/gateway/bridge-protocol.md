@@ -4,6 +4,10 @@ read_when:
   - Building or debugging node clients (iOS/Android/macOS node mode)
   - Investigating pairing or bridge auth failures
   - Auditing the node surface exposed by the gateway
+<<<<<<< HEAD
+=======
+title: "Bridge Protocol"
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ---
 
 # Bridge protocol (legacy node transport)
@@ -38,20 +42,35 @@ When TLS is enabled, discovery TXT records include `bridgeTls=1` plus
 
 ## Handshake + pairing
 
+<<<<<<< HEAD
 1) Client sends `hello` with node metadata + token (if already paired).  
 2) If not paired, gateway replies `error` (`NOT_PAIRED`/`UNAUTHORIZED`).  
 3) Client sends `pair-request`.  
 4) Gateway waits for approval, then sends `pair-ok` and `hello-ok`.
+=======
+1. Client sends `hello` with node metadata + token (if already paired).
+2. If not paired, gateway replies `error` (`NOT_PAIRED`/`UNAUTHORIZED`).
+3. Client sends `pair-request`.
+4. Gateway waits for approval, then sends `pair-ok` and `hello-ok`.
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 
 `hello-ok` returns `serverName` and may include `canvasHostUrl`.
 
 ## Frames
 
 Client → Gateway:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `req` / `res`: scoped gateway RPC (chat, sessions, config, health, voicewake, skills.bins)
 - `event`: node signals (voice transcript, agent request, chat subscribe, exec lifecycle)
 
 Gateway → Client:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `invoke` / `invoke-res`: node commands (`canvas.*`, `camera.*`, `screen.record`,
   `location.get`, `sms.send`)
 - `event`: chat updates for subscribed sessions
@@ -65,6 +84,10 @@ Nodes can emit `exec.finished` or `exec.denied` events to surface system.run act
 These are mapped to system events in the gateway. (Legacy nodes may still emit `exec.started`.)
 
 Payload fields (all optional unless noted):
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `sessionKey` (required): agent session to receive the system event.
 - `runId`: unique exec id for grouping.
 - `command`: raw or formatted command string.

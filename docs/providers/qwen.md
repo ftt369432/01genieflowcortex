@@ -3,7 +3,13 @@ summary: "Use Qwen OAuth (free tier) in OpenClaw"
 read_when:
   - You want to use Qwen with OpenClaw
   - You want free-tier OAuth access to Qwen Coder
+<<<<<<< HEAD
 ---
+=======
+title: "Qwen"
+---
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 # Qwen
 
 Qwen provides a free-tier OAuth flow for Qwen Coder and Qwen Vision models

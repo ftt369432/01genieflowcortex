@@ -1,17 +1,24 @@
 import OpenClawKit
+<<<<<<< HEAD
 import AVFoundation
 import CoreLocation
+=======
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 import Darwin
 import Foundation
 import Network
 import Observation
+<<<<<<< HEAD
 import ReplayKit
+=======
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 import SwiftUI
 import UIKit
 
 @MainActor
 @Observable
 final class GatewayConnectionController {
+<<<<<<< HEAD
     struct PermissionStatusProvider: Sendable {
         var cameraStatus: @Sendable () -> AVAuthorizationStatus
         var microphoneStatus: @Sendable () -> AVAuthorizationStatus
@@ -34,6 +41,8 @@ final class GatewayConnectionController {
         }
     }
 
+=======
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
     private(set) var gateways: [GatewayDiscoveryModel.DiscoveredGateway] = []
     private(set) var discoveryStatusText: String = "Idle"
     private(set) var discoveryDebugLog: [GatewayDiscoveryModel.DebugLogEntry] = []
@@ -41,6 +50,7 @@ final class GatewayConnectionController {
     private let discovery = GatewayDiscoveryModel()
     private weak var appModel: NodeAppModel?
     private var didAutoConnect = false
+<<<<<<< HEAD
     private let permissionProvider: PermissionStatusProvider
 
     init(
@@ -50,6 +60,11 @@ final class GatewayConnectionController {
     {
         self.appModel = appModel
         self.permissionProvider = permissionProvider
+=======
+
+    init(appModel: NodeAppModel, startDiscovery: Bool = true) {
+        self.appModel = appModel
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 
         GatewaySettingsStore.bootstrapPersistence()
         let defaults = UserDefaults.standard
@@ -313,7 +328,11 @@ final class GatewayConnectionController {
             scopes: [],
             caps: self.currentCaps(),
             commands: self.currentCommands(),
+<<<<<<< HEAD
             permissions: self.currentPermissions(),
+=======
+            permissions: [:],
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
             clientId: "openclaw-ios",
             clientMode: "node",
             clientDisplayName: displayName)
@@ -366,6 +385,13 @@ final class GatewayConnectionController {
             OpenClawCanvasA2UICommand.reset.rawValue,
             OpenClawScreenCommand.record.rawValue,
             OpenClawSystemCommand.notify.rawValue,
+<<<<<<< HEAD
+=======
+            OpenClawSystemCommand.which.rawValue,
+            OpenClawSystemCommand.run.rawValue,
+            OpenClawSystemCommand.execApprovalsGet.rawValue,
+            OpenClawSystemCommand.execApprovalsSet.rawValue,
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
         ]
 
         let caps = Set(self.currentCaps())
@@ -381,6 +407,7 @@ final class GatewayConnectionController {
         return commands
     }
 
+<<<<<<< HEAD
     private func currentPermissions() -> [String: Bool] {
         let camera = self.permissionProvider.cameraStatus()
         let microphone = self.permissionProvider.microphoneStatus()
@@ -407,6 +434,8 @@ final class GatewayConnectionController {
         }
     }
 
+=======
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
     private func platformString() -> String {
         let v = ProcessInfo.processInfo.operatingSystemVersion
         let name = switch UIDevice.current.userInterfaceIdiom {
@@ -460,10 +489,13 @@ extension GatewayConnectionController {
         self.currentCommands()
     }
 
+<<<<<<< HEAD
     func _test_currentPermissions() -> [String: Bool] {
         self.currentPermissions()
     }
 
+=======
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
     func _test_platformString() -> String {
         self.platformString()
     }

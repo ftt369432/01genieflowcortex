@@ -4,7 +4,13 @@ read_when:
   - You want to serve models from your own GPU box
   - You are wiring LM Studio or an OpenAI-compatible proxy
   - You need the safest local model guidance
+<<<<<<< HEAD
 ---
+=======
+title: "Local Models"
+---
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 # Local models
 
 Local is doable, but OpenClaw expects large context + strong defenses against prompt injection. Small cards truncate context and leak safety. Aim high: **≥2 maxed-out Mac Studios or equivalent GPU rig (~$30k+)**. A single **24 GB** GPU works only for lighter prompts with higher latency. Use the **largest / full-size model variant you can run**; aggressively quantized or “small” checkpoints raise prompt-injection risk (see [Security](/gateway/security)).
@@ -20,9 +26,15 @@ Best current local stack. Load MiniMax M2.1 in LM Studio, enable the local serve
       model: { primary: "lmstudio/minimax-m2.1-gs32" },
       models: {
         "anthropic/claude-opus-4-5": { alias: "Opus" },
+<<<<<<< HEAD
         "lmstudio/minimax-m2.1-gs32": { alias: "Minimax" }
       }
     }
+=======
+        "lmstudio/minimax-m2.1-gs32": { alias: "Minimax" },
+      },
+    },
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
   },
   models: {
     mode: "merge",
@@ -39,16 +51,29 @@ Best current local stack. Load MiniMax M2.1 in LM Studio, enable the local serve
             input: ["text"],
             cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 },
             contextWindow: 196608,
+<<<<<<< HEAD
             maxTokens: 8192
           }
         ]
       }
     }
   }
+=======
+            maxTokens: 8192,
+          },
+        ],
+      },
+    },
+  },
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 }
 ```
 
 **Setup checklist**
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - Install LM Studio: https://lmstudio.ai
 - In LM Studio, download the **largest MiniMax M2.1 build available** (avoid “small”/heavily quantized variants), start the server, confirm `http://127.0.0.1:1234/v1/models` lists it.
 - Keep the model loaded; cold-load adds startup latency.
@@ -65,14 +90,24 @@ Keep hosted models configured even when running local; use `models.mode: "merge"
     defaults: {
       model: {
         primary: "anthropic/claude-sonnet-4-5",
+<<<<<<< HEAD
         fallbacks: ["lmstudio/minimax-m2.1-gs32", "anthropic/claude-opus-4-5"]
+=======
+        fallbacks: ["lmstudio/minimax-m2.1-gs32", "anthropic/claude-opus-4-5"],
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
       },
       models: {
         "anthropic/claude-sonnet-4-5": { alias: "Sonnet" },
         "lmstudio/minimax-m2.1-gs32": { alias: "MiniMax Local" },
+<<<<<<< HEAD
         "anthropic/claude-opus-4-5": { alias: "Opus" }
       }
     }
+=======
+        "anthropic/claude-opus-4-5": { alias: "Opus" },
+      },
+    },
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
   },
   models: {
     mode: "merge",
@@ -89,12 +124,21 @@ Keep hosted models configured even when running local; use `models.mode: "merge"
             input: ["text"],
             cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 },
             contextWindow: 196608,
+<<<<<<< HEAD
             maxTokens: 8192
           }
         ]
       }
     }
   }
+=======
+            maxTokens: 8192,
+          },
+        ],
+      },
+    },
+  },
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 }
 ```
 
@@ -128,18 +172,31 @@ vLLM, LiteLLM, OAI-proxy, or custom gateways work if they expose an OpenAI-style
             input: ["text"],
             cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 },
             contextWindow: 120000,
+<<<<<<< HEAD
             maxTokens: 8192
           }
         ]
       }
     }
   }
+=======
+            maxTokens: 8192,
+          },
+        ],
+      },
+    },
+  },
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 }
 ```
 
 Keep `models.mode: "merge"` so hosted models stay available as fallbacks.
 
 ## Troubleshooting
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - Gateway can reach the proxy? `curl http://127.0.0.1:1234/v1/models`.
 - LM Studio model unloaded? Reload; cold start is a common “hanging” cause.
 - Context errors? Lower `contextWindow` or raise your server limit.

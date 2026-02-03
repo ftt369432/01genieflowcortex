@@ -3,6 +3,10 @@ summary: "Timezone handling for agents, envelopes, and prompts"
 read_when:
   - You need to understand how timestamps are normalized for the model
   - Configuring the user timezone for system prompts
+<<<<<<< HEAD
+=======
+title: "Timezones"
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ---
 
 # Timezones
@@ -27,9 +31,15 @@ You can override this with:
     defaults: {
       envelopeTimezone: "local", // "utc" | "local" | "user" | IANA timezone
       envelopeTimestamp: "on", // "on" | "off"
+<<<<<<< HEAD
       envelopeElapsed: "on" // "on" | "off"
     }
   }
+=======
+      envelopeElapsed: "on", // "on" | "off"
+    },
+  },
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 }
 ```
 
@@ -76,11 +86,19 @@ unset, OpenClaw resolves the **host timezone at runtime** (no config write).
 
 ```json5
 {
+<<<<<<< HEAD
   agents: { defaults: { userTimezone: "America/Chicago" } }
+=======
+  agents: { defaults: { userTimezone: "America/Chicago" } },
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 }
 ```
 
 The system prompt includes:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `Current Date & Time` section with local time and timezone
 - `Time format: 12-hour` or `24-hour`
 

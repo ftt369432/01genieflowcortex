@@ -2,7 +2,13 @@
 summary: "Direct `openclaw agent` CLI runs (with optional delivery)"
 read_when:
   - Adding or modifying the agent CLI entrypoint
+<<<<<<< HEAD
 ---
+=======
+title: "Agent Send"
+---
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 # `openclaw agent` (direct agent runs)
 
 `openclaw agent` runs a single agent turn without needing an inbound chat message.

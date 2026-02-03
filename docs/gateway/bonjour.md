@@ -3,7 +3,13 @@ summary: "Bonjour/mDNS discovery + debugging (Gateway beacons, clients, and comm
 read_when:
   - Debugging Bonjour discovery issues on macOS/iOS
   - Changing mDNS service types, TXT records, or discovery UX
+<<<<<<< HEAD
 ---
+=======
+title: "Bonjour Discovery"
+---
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 # Bonjour / mDNS discovery
 
 OpenClaw uses Bonjour (mDNS / DNS‑SD) as a **LAN‑only convenience** to discover
@@ -18,10 +24,17 @@ boundary. You can keep the same discovery UX by switching to **unicast DNS‑SD*
 
 High‑level steps:
 
+<<<<<<< HEAD
 1) Run a DNS server on the gateway host (reachable over Tailnet).
 2) Publish DNS‑SD records for `_openclaw-gw._tcp` under a dedicated zone
    (example: `openclaw.internal.`).
 3) Configure Tailscale **split DNS** so your chosen domain resolves via that
+=======
+1. Run a DNS server on the gateway host (reachable over Tailnet).
+2. Publish DNS‑SD records for `_openclaw-gw._tcp` under a dedicated zone
+   (example: `openclaw.internal.`).
+3. Configure Tailscale **split DNS** so your chosen domain resolves via that
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
    DNS server for clients (including iOS).
 
 OpenClaw supports any discovery domain; `openclaw.internal.` is just an example.
@@ -32,7 +45,11 @@ iOS/Android nodes browse both `local.` and your configured wide‑area domain.
 ```json5
 {
   gateway: { bind: "tailnet" }, // tailnet-only (recommended)
+<<<<<<< HEAD
   discovery: { wideArea: { enabled: true } } // enables wide-area DNS-SD publishing
+=======
+  discovery: { wideArea: { enabled: true } }, // enables wide-area DNS-SD publishing
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 }
 ```
 
@@ -43,6 +60,10 @@ openclaw dns setup --apply
 ```
 
 This installs CoreDNS and configures it to:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - listen on port 53 only on the gateway’s Tailscale interfaces
 - serve your chosen domain (example: `openclaw.internal.`) from `~/.openclaw/dns/<domain>.db`
 
@@ -69,6 +90,10 @@ The Gateway WS port (default `18789`) binds to loopback by default. For LAN/tail
 access, bind explicitly and keep auth enabled.
 
 For tailnet‑only setups:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - Set `gateway.bind: "tailnet"` in `~/.openclaw/openclaw.json`.
 - Restart the Gateway (or restart the macOS menubar app).
 
@@ -126,6 +151,10 @@ The Gateway writes a rolling log file (printed on startup as
 The iOS node uses `NWBrowser` to discover `_openclaw-gw._tcp`.
 
 To capture logs:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - Settings → Gateway → Advanced → **Discovery Debug Logs**
 - Settings → Gateway → Advanced → **Discovery Logs** → reproduce → **Copy**
 

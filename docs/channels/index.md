@@ -3,7 +3,13 @@ summary: "Messaging platforms OpenClaw can connect to"
 read_when:
   - You want to choose a chat channel for OpenClaw
   - You need a quick overview of supported messaging platforms
+<<<<<<< HEAD
 ---
+=======
+title: "Chat Channels"
+---
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 # Chat Channels
 
 OpenClaw can talk to you on any chat app you already use. Each channel connects via the Gateway.

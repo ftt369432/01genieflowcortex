@@ -9,9 +9,15 @@ vi.mock("../src/web/media.js", () => ({
   })),
 }));
 
+<<<<<<< HEAD
 import { defaultRuntime } from "../src/runtime.js";
 import { deliverWebReply } from "../src/web/auto-reply.js";
 import type { WebInboundMessage } from "../src/web/inbound.js";
+=======
+import type { WebInboundMessage } from "../src/web/inbound.js";
+import { defaultRuntime } from "../src/runtime.js";
+import { deliverWebReply } from "../src/web/auto-reply.js";
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 
 const noopLogger = {
   info: vi.fn(),

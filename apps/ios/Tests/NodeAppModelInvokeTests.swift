@@ -124,11 +124,14 @@ private func withUserDefaults<T>(_ updates: [String: Any?], _ body: () throws ->
         let payloadData = try #require(evalRes.payloadJSON?.data(using: .utf8))
         let payload = try JSONSerialization.jsonObject(with: payloadData) as? [String: Any]
         #expect(payload?["result"] as? String == "2")
+<<<<<<< HEAD
 
         let hide = BridgeInvokeRequest(id: "hide", command: OpenClawCanvasCommand.hide.rawValue)
         let hideRes = await appModel._test_handleInvoke(hide)
         #expect(hideRes.ok == true)
         #expect(appModel.screen.urlString.isEmpty)
+=======
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
     }
 
     @Test @MainActor func handleInvokeA2UICommandsFailWhenHostMissing() async throws {

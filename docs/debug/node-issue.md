@@ -3,11 +3,21 @@ summary: Node + tsx "__name is not a function" crash notes and workarounds
 read_when:
   - Debugging Node-only dev scripts or watch mode failures
   - Investigating tsx/esbuild loader crashes in OpenClaw
+<<<<<<< HEAD
 ---
 
 # Node + tsx "__name is not a function" crash
 
 ## Summary
+=======
+title: "Node + tsx Crash"
+---
+
+# Node + tsx "\_\_name is not a function" crash
+
+## Summary
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 Running OpenClaw via Node with `tsx` fails at startup with:
 
 ```
@@ -19,11 +29,19 @@ Running OpenClaw via Node with `tsx` fails at startup with:
 This began after switching dev scripts from Bun to `tsx` (commit `2871657e`, 2026-01-06). The same runtime path worked with Bun.
 
 ## Environment
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - Node: v25.x (observed on v25.3.0)
 - tsx: 4.21.0
 - OS: macOS (repro also likely on other platforms that run Node 25)
 
 ## Repro (Node-only)
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ```bash
 # in repo root
 node --version
@@ -32,25 +50,45 @@ node --import tsx src/entry.ts status
 ```
 
 ## Minimal repro in repo
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ```bash
 node --import tsx scripts/repro/tsx-name-repro.ts
 ```
 
 ## Node version check
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - Node 25.3.0: fails
 - Node 22.22.0 (Homebrew `node@22`): fails
 - Node 24: not installed here yet; needs verification
 
 ## Notes / hypothesis
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `tsx` uses esbuild to transform TS/ESM. esbuild’s `keepNames` emits a `__name` helper and wraps function definitions with `__name(...)`.
 - The crash indicates `__name` exists but is not a function at runtime, which implies the helper is missing or overwritten for this module in the Node 25 loader path.
 - Similar `__name` helper issues have been reported in other esbuild consumers when the helper is missing or rewritten.
 
 ## Regression history
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `2871657e` (2026-01-06): scripts changed from Bun to tsx to make Bun optional.
 - Before that (Bun path), `openclaw status` and `gateway:watch` worked.
 
 ## Workarounds
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - Use Bun for dev scripts (current temporary revert).
 - Use Node + tsc watch, then run compiled output:
   ```bash
@@ -62,11 +100,19 @@ node --import tsx scripts/repro/tsx-name-repro.ts
 - Test Node LTS (22/24) with `tsx` to see if the issue is Node 25–specific.
 
 ## References
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - https://opennext.js.org/cloudflare/howtos/keep_names
 - https://esbuild.github.io/api/#keep-names
 - https://github.com/evanw/esbuild/issues/1031
 
 ## Next steps
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - Repro on Node 22/24 to confirm Node 25 regression.
 - Test `tsx` nightly or pin to earlier version if a known regression exists.
 - If reproduces on Node LTS, file a minimal repro upstream with the `__name` stack trace.

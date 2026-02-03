@@ -1,11 +1,17 @@
 import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
+<<<<<<< HEAD
 
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import type { OpenClawConfig } from "../src/config/config.js";
 import type { MsgContext } from "../src/auto-reply/templating.js";
+=======
+import { afterEach, describe, expect, it, vi } from "vitest";
+import type { MsgContext } from "../src/auto-reply/templating.js";
+import type { OpenClawConfig } from "../src/config/config.js";
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 
 const makeTempDir = async (prefix: string) => await fs.mkdtemp(path.join(os.tmpdir(), prefix));
 

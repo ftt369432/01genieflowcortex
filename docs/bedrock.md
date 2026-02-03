@@ -3,7 +3,13 @@ summary: "Use Amazon Bedrock (Converse API) models with OpenClaw"
 read_when:
   - You want to use Amazon Bedrock models with OpenClaw
   - You need AWS credential/region setup for model calls
+<<<<<<< HEAD
 ---
+=======
+title: "Amazon Bedrock"
+---
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 # Amazon Bedrock
 
 OpenClaw can use **Amazon Bedrock** models via pi‑ai’s **Bedrock Converse**
@@ -34,13 +40,23 @@ Config options live under `models.bedrockDiscovery`:
       providerFilter: ["anthropic", "amazon"],
       refreshInterval: 3600,
       defaultContextWindow: 32000,
+<<<<<<< HEAD
       defaultMaxTokens: 4096
     }
   }
+=======
+      defaultMaxTokens: 4096,
+    },
+  },
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 }
 ```
 
 Notes:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `enabled` defaults to `true` when AWS credentials are present.
 - `region` defaults to `AWS_REGION` or `AWS_DEFAULT_REGION`, then `us-east-1`.
 - `providerFilter` matches Bedrock provider names (for example `anthropic`).
@@ -50,7 +66,11 @@ Notes:
 
 ## Setup (manual)
 
+<<<<<<< HEAD
 1) Ensure AWS credentials are available on the **gateway host**:
+=======
+1. Ensure AWS credentials are available on the **gateway host**:
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 
 ```bash
 export AWS_ACCESS_KEY_ID="AKIA..."
@@ -63,7 +83,11 @@ export AWS_PROFILE="your-profile"
 export AWS_BEARER_TOKEN_BEDROCK="..."
 ```
 
+<<<<<<< HEAD
 2) Add a Bedrock provider and model to your config (no `apiKey` required):
+=======
+2. Add a Bedrock provider and model to your config (no `apiKey` required):
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 
 ```json5
 {
@@ -81,6 +105,7 @@ export AWS_BEARER_TOKEN_BEDROCK="..."
             input: ["text", "image"],
             cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 },
             contextWindow: 200000,
+<<<<<<< HEAD
             maxTokens: 8192
           }
         ]
@@ -92,6 +117,19 @@ export AWS_BEARER_TOKEN_BEDROCK="..."
       model: { primary: "amazon-bedrock/anthropic.claude-opus-4-5-20251101-v1:0" }
     }
   }
+=======
+            maxTokens: 8192,
+          },
+        ],
+      },
+    },
+  },
+  agents: {
+    defaults: {
+      model: { primary: "amazon-bedrock/anthropic.claude-opus-4-5-20251101-v1:0" },
+    },
+  },
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 }
 ```
 
@@ -112,6 +150,10 @@ export AWS_REGION=us-east-1
 ```
 
 **Required IAM permissions** for the EC2 instance role:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `bedrock:InvokeModel`
 - `bedrock:InvokeModelWithResponseStream`
 - `bedrock:ListFoundationModels` (for automatic discovery)

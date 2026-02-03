@@ -2,9 +2,13 @@ import { randomUUID } from "node:crypto";
 import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
+<<<<<<< HEAD
 
 import { describe, expect, it } from "vitest";
 
+=======
+import { describe, expect, it } from "vitest";
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 import { GatewayClient } from "../src/gateway/client.js";
 import { startGatewayServer } from "../src/gateway/server.js";
 import { getDeterministicFreePortBlock } from "../src/test-utils/ports.js";

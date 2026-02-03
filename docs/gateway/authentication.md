@@ -3,7 +3,13 @@ summary: "Model authentication: OAuth, API keys, and setup-token"
 read_when:
   - Debugging model auth or OAuth expiry
   - Documenting authentication or credential storage
+<<<<<<< HEAD
 ---
+=======
+title: "Authentication"
+---
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 # Authentication
 
 OpenClaw supports OAuth and API keys for model providers. For Anthropic
@@ -17,16 +23,26 @@ layout.
 
 If you’re using Anthropic directly, use an API key.
 
+<<<<<<< HEAD
 1) Create an API key in the Anthropic Console.
 2) Put it on the **gateway host** (the machine running `openclaw gateway`).
+=======
+1. Create an API key in the Anthropic Console.
+2. Put it on the **gateway host** (the machine running `openclaw gateway`).
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 
 ```bash
 export ANTHROPIC_API_KEY="..."
 openclaw models status
 ```
 
+<<<<<<< HEAD
 3) If the Gateway runs under systemd/launchd, prefer putting the key in
 `~/.openclaw/.env` so the daemon can read it:
+=======
+3. If the Gateway runs under systemd/launchd, prefer putting the key in
+   `~/.openclaw/.env` so the daemon can read it:
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 
 ```bash
 cat >> ~/.openclaw/.env <<'EOF'

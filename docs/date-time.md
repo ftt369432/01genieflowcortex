@@ -3,6 +3,10 @@ summary: "Date and time handling across envelopes, prompts, tools, and connector
 read_when:
   - You are changing how timestamps are shown to the model or users
   - You are debugging time formatting in messages or system prompt output
+<<<<<<< HEAD
+=======
+title: "Date and Time"
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ---
 
 # Date & Time
@@ -28,9 +32,15 @@ You can override this behavior:
     defaults: {
       envelopeTimezone: "local", // "utc" | "local" | "user" | IANA timezone
       envelopeTimestamp: "on", // "on" | "off"
+<<<<<<< HEAD
       envelopeElapsed: "on" // "on" | "off"
     }
   }
+=======
+      envelopeElapsed: "on", // "on" | "off"
+    },
+  },
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 }
 ```
 
@@ -90,9 +100,15 @@ System: [2026-01-12 12:19:17 PST] Model switched.
   agents: {
     defaults: {
       userTimezone: "America/Chicago",
+<<<<<<< HEAD
       timeFormat: "auto" // auto | 12 | 24
     }
   }
+=======
+      timeFormat: "auto", // auto | 12 | 24
+    },
+  },
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 }
 ```
 

@@ -3,6 +3,7 @@ import Network
 import Observation
 import SwiftUI
 import UIKit
+<<<<<<< HEAD
 import UserNotifications
 
 enum NotificationAuthorizationStatus: Sendable {
@@ -60,6 +61,8 @@ struct LiveNotificationCenter: NotificationCentering, @unchecked Sendable {
         }
     }
 }
+=======
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 
 @MainActor
 @Observable
@@ -85,7 +88,10 @@ final class NodeAppModel {
     private let gateway = GatewayNodeSession()
     private var gatewayTask: Task<Void, Never>?
     private var voiceWakeSyncTask: Task<Void, Never>?
+<<<<<<< HEAD
     private let notificationCenter: NotificationCentering
+=======
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
     @ObservationIgnored private var cameraHUDDismissTask: Task<Void, Never>?
     let voiceWake = VoiceWakeManager()
     let talkMode = TalkModeManager()
@@ -100,8 +106,12 @@ final class NodeAppModel {
     var cameraFlashNonce: Int = 0
     var screenRecordActive: Bool = false
 
+<<<<<<< HEAD
     init(notificationCenter: NotificationCentering = LiveNotificationCenter()) {
         self.notificationCenter = notificationCenter
+=======
+    init() {
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
         self.voiceWake.configure { [weak self] cmd in
             guard let self else { return }
             let sessionKey = await MainActor.run { self.mainSessionKey }
@@ -601,14 +611,21 @@ final class NodeAppModel {
                 return try await self.handleCameraInvoke(req)
             case OpenClawScreenCommand.record.rawValue:
                 return try await self.handleScreenRecordInvoke(req)
+<<<<<<< HEAD
             case OpenClawSystemCommand.notify.rawValue:
                 return try await self.handleSystemNotify(req)
+=======
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
             default:
                 return BridgeInvokeResponse(
                     id: req.id,
                     ok: false,
                     error: OpenClawNodeError(code: .invalidRequest, message: "INVALID_REQUEST: unknown command"))
+<<<<<<< HEAD
         }
+=======
+            }
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
         } catch {
             if command.hasPrefix("camera.") {
                 let text = (error as? LocalizedError)?.errorDescription ?? error.localizedDescription
@@ -689,7 +706,10 @@ final class NodeAppModel {
         case OpenClawCanvasCommand.present.rawValue:
             let params = (try? Self.decodeParams(OpenClawCanvasPresentParams.self, from: req.paramsJSON)) ??
                 OpenClawCanvasPresentParams()
+<<<<<<< HEAD
             // iOS ignores placement params (canvas presents full-screen).
+=======
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
             let url = params.url?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
             if url.isEmpty {
                 self.screen.showDefaultCanvas()
@@ -698,7 +718,10 @@ final class NodeAppModel {
             }
             return BridgeInvokeResponse(id: req.id, ok: true)
         case OpenClawCanvasCommand.hide.rawValue:
+<<<<<<< HEAD
             self.showLocalCanvasOnDisconnect()
+=======
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
             return BridgeInvokeResponse(id: req.id, ok: true)
         case OpenClawCanvasCommand.navigate.rawValue:
             let params = try Self.decodeParams(OpenClawCanvasNavigateParams.self, from: req.paramsJSON)
@@ -922,6 +945,7 @@ final class NodeAppModel {
         return BridgeInvokeResponse(id: req.id, ok: true, payloadJSON: payload)
     }
 
+<<<<<<< HEAD
     private func handleSystemNotify(_ req: BridgeInvokeRequest) async throws -> BridgeInvokeResponse {
         let params = try Self.decodeParams(OpenClawSystemNotifyParams.self, from: req.paramsJSON)
         let status = await self.notificationCenter.authorizationStatus()
@@ -974,6 +998,8 @@ final class NodeAppModel {
         return BridgeInvokeResponse(id: req.id, ok: true)
     }
 
+=======
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 }
 
 private extension NodeAppModel {

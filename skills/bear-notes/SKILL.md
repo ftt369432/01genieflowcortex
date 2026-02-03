@@ -2,7 +2,29 @@
 name: bear-notes
 description: Create, search, and manage Bear notes via grizzly CLI.
 homepage: https://bear.app
+<<<<<<< HEAD
 metadata: {"openclaw":{"emoji":"🐻","os":["darwin"],"requires":{"bins":["grizzly"]},"install":[{"id":"go","kind":"go","module":"github.com/tylerwince/grizzly/cmd/grizzly@latest","bins":["grizzly"],"label":"Install grizzly (go)"}]}}
+=======
+metadata:
+  {
+    "openclaw":
+      {
+        "emoji": "🐻",
+        "os": ["darwin"],
+        "requires": { "bins": ["grizzly"] },
+        "install":
+          [
+            {
+              "id": "go",
+              "kind": "go",
+              "module": "github.com/tylerwince/grizzly/cmd/grizzly@latest",
+              "bins": ["grizzly"],
+              "label": "Install grizzly (go)",
+            },
+          ],
+      },
+  }
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ---
 
 # Bear Notes
@@ -10,39 +32,67 @@ metadata: {"openclaw":{"emoji":"🐻","os":["darwin"],"requires":{"bins":["grizz
 Use `grizzly` to create, read, and manage notes in Bear on macOS.
 
 Requirements
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - Bear app installed and running
 - For some operations (add-text, tags, open-note --selected), a Bear app token (stored in `~/.config/grizzly/token`)
 
 ## Getting a Bear Token
 
 For operations that require a token (add-text, tags, open-note --selected), you need an authentication token:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 1. Open Bear → Help → API Token → Copy Token
 2. Save it: `echo "YOUR_TOKEN" > ~/.config/grizzly/token`
 
 ## Common Commands
 
 Create a note
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ```bash
 echo "Note content here" | grizzly create --title "My Note" --tag work
 grizzly create --title "Quick Note" --tag inbox < /dev/null
 ```
 
 Open/read a note by ID
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ```bash
 grizzly open-note --id "NOTE_ID" --enable-callback --json
 ```
 
 Append text to a note
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ```bash
 echo "Additional content" | grizzly add-text --id "NOTE_ID" --mode append --token-file ~/.config/grizzly/token
 ```
 
 List all tags
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ```bash
 grizzly tags --enable-callback --json --token-file ~/.config/grizzly/token
 ```
 
 Search notes (via open-tag)
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ```bash
 grizzly open-tag --name "work" --enable-callback --json
 ```
@@ -50,6 +100,10 @@ grizzly open-tag --name "work" --enable-callback --json
 ## Options
 
 Common flags:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `--dry-run` — Preview the URL without executing
 - `--print-url` — Show the x-callback-url
 - `--enable-callback` — Wait for Bear's response (needed for reading data)
@@ -59,12 +113,20 @@ Common flags:
 ## Configuration
 
 Grizzly reads config from (in priority order):
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 1. CLI flags
 2. Environment variables (`GRIZZLY_TOKEN_FILE`, `GRIZZLY_CALLBACK_URL`, `GRIZZLY_TIMEOUT`)
 3. `.grizzly.toml` in current directory
 4. `~/.config/grizzly/config.toml`
 
 Example `~/.config/grizzly/config.toml`:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ```toml
 token_file = "~/.config/grizzly/token"
 callback_url = "http://127.0.0.1:42123/success"

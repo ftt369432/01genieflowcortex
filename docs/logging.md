@@ -4,6 +4,10 @@ read_when:
   - You need a beginner-friendly overview of logging
   - You want to configure log levels or formats
   - You are troubleshooting and need to find logs quickly
+<<<<<<< HEAD
+=======
+title: "Logging"
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ---
 
 # Logging
@@ -107,9 +111,13 @@ All logging configuration lives under `logging` in `~/.openclaw/openclaw.json`.
     "consoleLevel": "info",
     "consoleStyle": "pretty",
     "redactSensitive": "tools",
+<<<<<<< HEAD
     "redactPatterns": [
       "sk-.*"
     ]
+=======
+    "redactPatterns": ["sk-.*"]
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
   }
 }
 ```
@@ -163,9 +171,17 @@ diagnostics + the exporter plugin are enabled.
 ### Diagnostic event catalog
 
 Model usage:
+<<<<<<< HEAD
 - `model.usage`: tokens, cost, duration, context, provider/model/channel, session ids.
 
 Message flow:
+=======
+
+- `model.usage`: tokens, cost, duration, context, provider/model/channel, session ids.
+
+Message flow:
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `webhook.received`: webhook ingress per channel.
 - `webhook.processed`: webhook handled + duration.
 - `webhook.error`: webhook handler errors.
@@ -173,6 +189,10 @@ Message flow:
 - `message.processed`: outcome + duration + optional error.
 
 Queue + session:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `queue.lane.enqueue`: command queue lane enqueue + depth.
 - `queue.lane.dequeue`: command queue lane dequeue + wait time.
 - `session.state`: session state transition + reason.
@@ -212,6 +232,10 @@ OPENCLAW_DIAGNOSTICS=telegram.http,telegram.payload
 ```
 
 Notes:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - Flag logs go to the standard log file (same as `logging.file`).
 - Output is still redacted according to `logging.redactSensitive`.
 - Full guide: [/diagnostics/flags](/diagnostics/flags).
@@ -249,6 +273,10 @@ works with any OpenTelemetry collector/backend that accepts OTLP/HTTP.
 ```
 
 Notes:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - You can also enable the plugin with `openclaw plugins enable diagnostics-otel`.
 - `protocol` currently supports `http/protobuf` only. `grpc` is ignored.
 - Metrics include token usage, cost, context size, run duration, and message-flow
@@ -262,6 +290,10 @@ Notes:
 ### Exported metrics (names + types)
 
 Model usage:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `openclaw.tokens` (counter, attrs: `openclaw.token`, `openclaw.channel`,
   `openclaw.provider`, `openclaw.model`)
 - `openclaw.cost.usd` (counter, attrs: `openclaw.channel`, `openclaw.provider`,
@@ -272,6 +304,10 @@ Model usage:
   `openclaw.channel`, `openclaw.provider`, `openclaw.model`)
 
 Message flow:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `openclaw.webhook.received` (counter, attrs: `openclaw.channel`,
   `openclaw.webhook`)
 - `openclaw.webhook.error` (counter, attrs: `openclaw.channel`,
@@ -286,6 +322,10 @@ Message flow:
   `openclaw.outcome`)
 
 Queues + sessions:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `openclaw.queue.lane.enqueue` (counter, attrs: `openclaw.lane`)
 - `openclaw.queue.lane.dequeue` (counter, attrs: `openclaw.lane`)
 - `openclaw.queue.depth` (histogram, attrs: `openclaw.lane` or

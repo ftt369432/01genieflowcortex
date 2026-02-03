@@ -2,6 +2,10 @@
 summary: "CLI reference for `openclaw agents` (list/add/delete/set identity)"
 read_when:
   - You want multiple isolated agents (workspaces + routing + auth)
+<<<<<<< HEAD
+=======
+title: "agents"
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ---
 
 # `openclaw agents`
@@ -9,6 +13,10 @@ read_when:
 Manage isolated agents (workspaces + auth + routing).
 
 Related:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - Multi-agent routing: [Multi-Agent Routing](/concepts/multi-agent)
 - Agent workspace: [Agent workspace](/concepts/agent-workspace)
 
@@ -25,6 +33,10 @@ openclaw agents delete work
 ## Identity files
 
 Each agent workspace can include an `IDENTITY.md` at the workspace root:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - Example path: `~/.openclaw/workspace/IDENTITY.md`
 - `set-identity --from-identity` reads from the workspace root (or an explicit `--identity-file`)
 
@@ -33,6 +45,10 @@ Avatar paths resolve relative to the workspace root.
 ## Set identity
 
 `set-identity` writes fields into `agents.list[].identity`:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `name`
 - `theme`
 - `emoji`
@@ -62,10 +78,18 @@ Config sample:
           name: "OpenClaw",
           theme: "space lobster",
           emoji: "🦞",
+<<<<<<< HEAD
           avatar: "avatars/openclaw.png"
         }
       }
     ]
   }
+=======
+          avatar: "avatars/openclaw.png",
+        },
+      },
+    ],
+  },
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 }
 ```

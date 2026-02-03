@@ -3,6 +3,10 @@ summary: "Apply multi-file patches with the apply_patch tool"
 read_when:
   - You need structured file edits across multiple files
   - You want to document or debug patch-based edits
+<<<<<<< HEAD
+=======
+title: "apply_patch Tool"
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ---
 
 # apply_patch tool

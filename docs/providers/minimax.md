@@ -3,7 +3,13 @@ summary: "Use MiniMax M2.1 in OpenClaw"
 read_when:
   - You want MiniMax models in OpenClaw
   - You need MiniMax setup guidance
+<<<<<<< HEAD
 ---
+=======
+title: "MiniMax"
+---
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 # MiniMax
 
 MiniMax is an AI company that builds the **M2/M2.1** model family. The current
@@ -35,11 +41,38 @@ MiniMax highlights these improvements in M2.1:
 
 ## Choose a setup
 
+<<<<<<< HEAD
 ### MiniMax M2.1 — recommended
+=======
+### MiniMax OAuth (Coding Plan) — recommended
+
+**Best for:** quick setup with MiniMax Coding Plan via OAuth, no API key required.
+
+Enable the bundled OAuth plugin and authenticate:
+
+```bash
+openclaw plugins enable minimax-portal-auth  # skip if already loaded.
+openclaw gateway restart  # restart if gateway is already running
+openclaw onboard --auth-choice minimax-portal
+```
+
+You will be prompted to select an endpoint:
+
+- **Global** - International users (`api.minimax.io`)
+- **CN** - Users in China (`api.minimaxi.com`)
+
+See [MiniMax OAuth plugin README](https://github.com/openclaw/openclaw/tree/main/extensions/minimax-portal-auth) for details.
+
+### MiniMax M2.1 (API key)
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 
 **Best for:** hosted MiniMax with Anthropic-compatible API.
 
 Configure via CLI:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - Run `openclaw configure`
 - Select **Model/auth**
 - Choose **MiniMax M2.1**
@@ -63,12 +96,21 @@ Configure via CLI:
             input: ["text"],
             cost: { input: 15, output: 60, cacheRead: 2, cacheWrite: 10 },
             contextWindow: 200000,
+<<<<<<< HEAD
             maxTokens: 8192
           }
         ]
       }
     }
   }
+=======
+            maxTokens: 8192,
+          },
+        ],
+      },
+    },
+  },
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 }
 ```
 
@@ -83,6 +125,7 @@ Configure via CLI:
     defaults: {
       models: {
         "anthropic/claude-opus-4-5": { alias: "opus" },
+<<<<<<< HEAD
         "minimax/MiniMax-M2.1": { alias: "minimax" }
       },
       model: {
@@ -91,6 +134,16 @@ Configure via CLI:
       }
     }
   }
+=======
+        "minimax/MiniMax-M2.1": { alias: "minimax" },
+      },
+      model: {
+        primary: "anthropic/claude-opus-4-5",
+        fallbacks: ["minimax/MiniMax-M2.1"],
+      },
+    },
+  },
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 }
 ```
 
@@ -107,8 +160,13 @@ Configure manually via `openclaw.json`:
   agents: {
     defaults: {
       model: { primary: "lmstudio/minimax-m2.1-gs32" },
+<<<<<<< HEAD
       models: { "lmstudio/minimax-m2.1-gs32": { alias: "Minimax" } }
     }
+=======
+      models: { "lmstudio/minimax-m2.1-gs32": { alias: "Minimax" } },
+    },
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
   },
   models: {
     mode: "merge",
@@ -125,12 +183,21 @@ Configure manually via `openclaw.json`:
             input: ["text"],
             cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 },
             contextWindow: 196608,
+<<<<<<< HEAD
             maxTokens: 8192
           }
         ]
       }
     }
   }
+=======
+            maxTokens: 8192,
+          },
+        ],
+      },
+    },
+  },
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 }
 ```
 
@@ -138,10 +205,17 @@ Configure manually via `openclaw.json`:
 
 Use the interactive config wizard to set MiniMax without editing JSON:
 
+<<<<<<< HEAD
 1) Run `openclaw configure`.
 2) Select **Model/auth**.
 3) Choose **MiniMax M2.1**.
 4) Pick your default model when prompted.
+=======
+1. Run `openclaw configure`.
+2. Select **Model/auth**.
+3. Choose **MiniMax M2.1**.
+4. Pick your default model when prompted.
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 
 ## Configuration options
 
@@ -168,16 +242,28 @@ Use the interactive config wizard to set MiniMax without editing JSON:
 This usually means the **MiniMax provider isn’t configured** (no provider entry
 and no MiniMax auth profile/env key found). A fix for this detection is in
 **2026.1.12** (unreleased at the time of writing). Fix by:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - Upgrading to **2026.1.12** (or run from source `main`), then restarting the gateway.
 - Running `openclaw configure` and selecting **MiniMax M2.1**, or
 - Adding the `models.providers.minimax` block manually, or
 - Setting `MINIMAX_API_KEY` (or a MiniMax auth profile) so the provider can be injected.
 
 Make sure the model id is **case‑sensitive**:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `minimax/MiniMax-M2.1`
 - `minimax/MiniMax-M2.1-lightning`
 
 Then recheck with:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ```bash
 openclaw models list
 ```

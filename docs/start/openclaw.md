@@ -3,7 +3,13 @@ summary: "End-to-end guide for running OpenClaw as a personal assistant with saf
 read_when:
   - Onboarding a new assistant instance
   - Reviewing safety/permission implications
+<<<<<<< HEAD
 ---
+=======
+title: "Personal Assistant Setup"
+---
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 # Building a personal assistant with OpenClaw
 
 OpenClaw is a WhatsApp + Telegram + Discord + iMessage gateway for **Pi** agents. Plugins add Mattermost. This guide is the "personal assistant" setup: one dedicated WhatsApp number that behaves like your always-on agent.
@@ -11,11 +17,19 @@ OpenClaw is a WhatsApp + Telegram + Discord + iMessage gateway for **Pi** agents
 ## ⚠️ Safety first
 
 You’re putting an agent in a position to:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - run commands on your machine (depending on your Pi tool setup)
 - read/write files in your workspace
 - send messages back out via WhatsApp/Telegram/Discord/Mattermost (plugin)
 
 Start conservative:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - Always set `channels.whatsapp.allowFrom` (never run open-to-the-world on your personal Mac).
 - Use a dedicated WhatsApp number for the assistant.
 - Heartbeats now default to every 30 minutes. Disable until you trust the setup by setting `agents.defaults.heartbeat.every: "0m"`.
@@ -65,23 +79,39 @@ If you link your personal WhatsApp to OpenClaw, every message to you becomes “
 
 ## 5-minute quick start
 
+<<<<<<< HEAD
 1) Pair WhatsApp Web (shows QR; scan with the assistant phone):
+=======
+1. Pair WhatsApp Web (shows QR; scan with the assistant phone):
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 
 ```bash
 openclaw channels login
 ```
 
+<<<<<<< HEAD
 2) Start the Gateway (leave it running):
+=======
+2. Start the Gateway (leave it running):
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 
 ```bash
 openclaw gateway --port 18789
 ```
 
+<<<<<<< HEAD
 3) Put a minimal config in `~/.openclaw/openclaw.json`:
 
 ```json5
 {
   channels: { whatsapp: { allowFrom: ["+15555550123"] } }
+=======
+3. Put a minimal config in `~/.openclaw/openclaw.json`:
+
+```json5
+{
+  channels: { whatsapp: { allowFrom: ["+15555550123"] } },
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 }
 ```
 
@@ -109,8 +139,13 @@ Optional: choose a different workspace with `agents.defaults.workspace` (support
 ```json5
 {
   agent: {
+<<<<<<< HEAD
     workspace: "~/.openclaw/workspace"
   }
+=======
+    workspace: "~/.openclaw/workspace",
+  },
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 }
 ```
 
@@ -119,14 +154,23 @@ If you already ship your own workspace files from a repo, you can disable bootst
 ```json5
 {
   agent: {
+<<<<<<< HEAD
     skipBootstrap: true
   }
+=======
+    skipBootstrap: true,
+  },
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 }
 ```
 
 ## The config that turns it into “an assistant”
 
 OpenClaw defaults to a good assistant setup, but you’ll usually want to tune:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - persona/instructions in `SOUL.md`
 - thinking defaults (if desired)
 - heartbeats (once you trust it)
@@ -142,12 +186,17 @@ Example:
     thinkingDefault: "high",
     timeoutSeconds: 1800,
     // Start with 0; enable later.
+<<<<<<< HEAD
     heartbeat: { every: "0m" }
+=======
+    heartbeat: { every: "0m" },
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
   },
   channels: {
     whatsapp: {
       allowFrom: ["+15555550123"],
       groups: {
+<<<<<<< HEAD
         "*": { requireMention: true }
       }
     }
@@ -156,6 +205,16 @@ Example:
     groupChat: {
       mentionPatterns: ["@openclaw", "openclaw"]
     }
+=======
+        "*": { requireMention: true },
+      },
+    },
+  },
+  routing: {
+    groupChat: {
+      mentionPatterns: ["@openclaw", "openclaw"],
+    },
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
   },
   session: {
     scope: "per-sender",
@@ -163,9 +222,15 @@ Example:
     reset: {
       mode: "daily",
       atHour: 4,
+<<<<<<< HEAD
       idleMinutes: 10080
     }
   }
+=======
+      idleMinutes: 10080,
+    },
+  },
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 }
 ```
 
@@ -190,14 +255,23 @@ Set `agents.defaults.heartbeat.every: "0m"` to disable.
 ```json5
 {
   agent: {
+<<<<<<< HEAD
     heartbeat: { every: "30m" }
   }
+=======
+    heartbeat: { every: "30m" },
+  },
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 }
 ```
 
 ## Media in and out
 
 Inbound attachments (images/audio/docs) can be surfaced to your command via templates:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `{{MediaPath}}` (local temp file path)
 - `{{MediaUrl}}` (pseudo-URL)
 - `{{Transcript}}` (if audio transcription is enabled)
@@ -206,7 +280,11 @@ Outbound attachments from the agent: include `MEDIA:<path-or-url>` on its own li
 
 ```
 Here’s the screenshot.
+<<<<<<< HEAD
 MEDIA:/tmp/screenshot.png
+=======
+MEDIA:https://example.com/screenshot.png
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ```
 
 OpenClaw extracts these and sends them as media alongside the text.

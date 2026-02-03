@@ -31,9 +31,25 @@ RUN pnpm ui:build
 
 ENV NODE_ENV=production
 
+<<<<<<< HEAD
+=======
+# Allow non-root user to write temp files during runtime/tests.
+RUN chown -R node:node /app
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 # Security hardening: Run as non-root user
 # The node:22-bookworm image includes a 'node' user (uid 1000)
 # This reduces the attack surface by preventing container escape via root privileges
 USER node
 
+<<<<<<< HEAD
 CMD ["node", "dist/index.mjs"]
+=======
+# Start gateway server with default config.
+# Binds to loopback (127.0.0.1) by default for security.
+#
+# For container platforms requiring external health checks:
+#   1. Set OPENCLAW_GATEWAY_TOKEN or OPENCLAW_GATEWAY_PASSWORD env var
+#   2. Override CMD: ["node","dist/index.js","gateway","--allow-unconfigured","--bind","lan"]
+CMD ["node", "dist/index.js", "gateway", "--allow-unconfigured"]
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3

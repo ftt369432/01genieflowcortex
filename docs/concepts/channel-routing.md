@@ -2,9 +2,16 @@
 summary: "Routing rules per channel (WhatsApp, Telegram, Discord, Slack) and shared context"
 read_when:
   - Changing channel routing or inbox behavior
+<<<<<<< HEAD
 ---
 # Channels & routing
 
+=======
+title: "Channel Routing"
+---
+
+# Channels & routing
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 
 OpenClaw routes replies **back to the channel where a message came from**. The
 model does not choose a channel; routing is deterministic and controlled by the
@@ -62,8 +69,13 @@ Config:
   broadcast: {
     strategy: "parallel",
     "120363403215116621@g.us": ["alfred", "baerbel"],
+<<<<<<< HEAD
     "+15555550123": ["support", "logger"]
   }
+=======
+    "+15555550123": ["support", "logger"],
+  },
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 }
 ```
 
@@ -79,6 +91,7 @@ Example:
 ```json5
 {
   agents: {
+<<<<<<< HEAD
     list: [
       { id: "support", name: "Support", workspace: "~/.openclaw/workspace-support" }
     ]
@@ -87,6 +100,14 @@ Example:
     { match: { channel: "slack", teamId: "T123" }, agentId: "support" },
     { match: { channel: "telegram", peer: { kind: "group", id: "-100123" } }, agentId: "support" }
   ]
+=======
+    list: [{ id: "support", name: "Support", workspace: "~/.openclaw/workspace-support" }],
+  },
+  bindings: [
+    { match: { channel: "slack", teamId: "T123" }, agentId: "support" },
+    { match: { channel: "telegram", peer: { kind: "group", id: "-100123" } }, agentId: "support" },
+  ],
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 }
 ```
 
@@ -108,6 +129,10 @@ agent in one place.
 ## Reply context
 
 Inbound replies include:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `ReplyToId`, `ReplyToBody`, and `ReplyToSender` when available.
 - Quoted context is appended to `Body` as a `[Replying to ...]` block.
 

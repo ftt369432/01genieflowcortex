@@ -17,6 +17,10 @@ This is not a perfect security boundary, but it materially limits filesystem
 and process access when the model does something dumb.
 
 ## What gets sandboxed
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - Tool execution (`exec`, `read`, `write`, `edit`, `apply_patch`, `process`, etc.).
 - Optional sandboxed browser (`agents.defaults.sandbox.browser`).
   - By default, the sandbox browser auto-starts (ensures CDP is reachable) when the browser tool needs it.
@@ -25,12 +29,17 @@ and process access when the model does something dumb.
   - Optional allowlists gate `target: "custom"`: `allowedControlUrls`, `allowedControlHosts`, `allowedControlPorts`.
 
 Not sandboxed:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - The Gateway process itself.
 - Any tool explicitly allowed to run on the host (e.g. `tools.elevated`).
   - **Elevated exec runs on the host and bypasses sandboxing.**
   - If sandboxing is off, `tools.elevated` does not change execution (already on host). See [Elevated Mode](/tools/elevated).
 
 ## Modes
+<<<<<<< HEAD
 `agents.defaults.sandbox.mode` controls **when** sandboxing is used:
 - `"off"`: no sandboxing.
 - `"non-main"`: sandbox only **non-main** sessions (default if you want normal chats on host).
@@ -40,12 +49,33 @@ Group/channel sessions use their own keys, so they count as non-main and will be
 
 ## Scope
 `agents.defaults.sandbox.scope` controls **how many containers** are created:
+=======
+
+`agents.defaults.sandbox.mode` controls **when** sandboxing is used:
+
+- `"off"`: no sandboxing.
+- `"non-main"`: sandbox only **non-main** sessions (default if you want normal chats on host).
+- `"all"`: every session runs in a sandbox.
+  Note: `"non-main"` is based on `session.mainKey` (default `"main"`), not agent id.
+  Group/channel sessions use their own keys, so they count as non-main and will be sandboxed.
+
+## Scope
+
+`agents.defaults.sandbox.scope` controls **how many containers** are created:
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `"session"` (default): one container per session.
 - `"agent"`: one container per agent.
 - `"shared"`: one container shared by all sandboxed sessions.
 
 ## Workspace access
+<<<<<<< HEAD
 `agents.defaults.sandbox.workspaceAccess` controls **what the sandbox can see**:
+=======
+
+`agents.defaults.sandbox.workspaceAccess` controls **what the sandbox can see**:
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `"none"` (default): tools see a sandbox workspace under `~/.openclaw/sandboxes`.
 - `"ro"`: mounts the agent workspace read-only at `/agent` (disables `write`/`edit`/`apply_patch`).
 - `"rw"`: mounts the agent workspace read/write at `/workspace`.
@@ -57,6 +87,10 @@ they can be read. With `"rw"`, workspace skills are readable from
 `/workspace/skills`.
 
 ## Custom bind mounts
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 `agents.defaults.sandbox.docker.binds` mounts additional host directories into the container.
 Format: `host:container:mode` (e.g., `"/home/user/source:/source:rw"`).
 
@@ -70,37 +104,64 @@ Example (read-only source + docker socket):
     defaults: {
       sandbox: {
         docker: {
+<<<<<<< HEAD
           binds: [
             "/home/user/source:/source:ro",
             "/var/run/docker.sock:/var/run/docker.sock"
           ]
         }
       }
+=======
+          binds: ["/home/user/source:/source:ro", "/var/run/docker.sock:/var/run/docker.sock"],
+        },
+      },
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
     },
     list: [
       {
         id: "build",
         sandbox: {
           docker: {
+<<<<<<< HEAD
             binds: ["/mnt/cache:/cache:rw"]
           }
         }
       }
     ]
   }
+=======
+            binds: ["/mnt/cache:/cache:rw"],
+          },
+        },
+      },
+    ],
+  },
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 }
 ```
 
 Security notes:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - Binds bypass the sandbox filesystem: they expose host paths with whatever mode you set (`:ro` or `:rw`).
 - Sensitive mounts (e.g., `docker.sock`, secrets, SSH keys) should be `:ro` unless absolutely required.
 - Combine with `workspaceAccess: "ro"` if you only need read access to the workspace; bind modes stay independent.
 - See [Sandbox vs Tool Policy vs Elevated](/gateway/sandbox-vs-tool-policy-vs-elevated) for how binds interact with tool policy and elevated exec.
 
 ## Images + setup
+<<<<<<< HEAD
 Default image: `openclaw-sandbox:bookworm-slim`
 
 Build it once:
+=======
+
+Default image: `openclaw-sandbox:bookworm-slim`
+
+Build it once:
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ```bash
 scripts/sandbox-setup.sh
 ```
@@ -111,6 +172,10 @@ other runtimes), either bake a custom image or install via
 root user).
 
 Sandboxed browser image:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ```bash
 scripts/sandbox-browser-setup.sh
 ```
@@ -122,15 +187,28 @@ Docker installs and the containerized gateway live here:
 [Docker](/install/docker)
 
 ## setupCommand (one-time container setup)
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 `setupCommand` runs **once** after the sandbox container is created (not on every run).
 It executes inside the container via `sh -lc`.
 
 Paths:
+<<<<<<< HEAD
 - Global: `agents.defaults.sandbox.docker.setupCommand`
 - Per-agent: `agents.list[].sandbox.docker.setupCommand`
 
 
 Common pitfalls:
+=======
+
+- Global: `agents.defaults.sandbox.docker.setupCommand`
+- Per-agent: `agents.list[].sandbox.docker.setupCommand`
+
+Common pitfalls:
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - Default `docker.network` is `"none"` (no egress), so package installs will fail.
 - `readOnlyRoot: true` prevents writes; set `readOnlyRoot: false` or bake a custom image.
 - `user` must be root for package installs (omit `user` or set `user: "0:0"`).
@@ -138,6 +216,10 @@ Common pitfalls:
   `agents.defaults.sandbox.docker.env` (or a custom image) for skill API keys.
 
 ## Tool policy + escape hatches
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 Tool allow/deny policies still apply before sandbox rules. If a tool is denied
 globally or per-agent, sandboxing doesn’t bring it back.
 
@@ -146,16 +228,30 @@ globally or per-agent, sandboxing doesn’t bring it back.
 `exec`, use tool policy deny (see [Sandbox vs Tool Policy vs Elevated](/gateway/sandbox-vs-tool-policy-vs-elevated)).
 
 Debugging:
+<<<<<<< HEAD
 - Use `openclaw sandbox explain` to inspect effective sandbox mode, tool policy, and fix-it config keys.
 - See [Sandbox vs Tool Policy vs Elevated](/gateway/sandbox-vs-tool-policy-vs-elevated) for the “why is this blocked?” mental model.
 Keep it locked down.
 
 ## Multi-agent overrides
+=======
+
+- Use `openclaw sandbox explain` to inspect effective sandbox mode, tool policy, and fix-it config keys.
+- See [Sandbox vs Tool Policy vs Elevated](/gateway/sandbox-vs-tool-policy-vs-elevated) for the “why is this blocked?” mental model.
+  Keep it locked down.
+
+## Multi-agent overrides
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 Each agent can override sandbox + tools:
 `agents.list[].sandbox` and `agents.list[].tools` (plus `agents.list[].tools.sandbox.tools` for sandbox tool policy).
 See [Multi-Agent Sandbox & Tools](/multi-agent-sandbox-tools) for precedence.
 
 ## Minimal enable example
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ```json5
 {
   agents: {
@@ -163,14 +259,25 @@ See [Multi-Agent Sandbox & Tools](/multi-agent-sandbox-tools) for precedence.
       sandbox: {
         mode: "non-main",
         scope: "session",
+<<<<<<< HEAD
         workspaceAccess: "none"
       }
     }
   }
+=======
+        workspaceAccess: "none",
+      },
+    },
+  },
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 }
 ```
 
 ## Related docs
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - [Sandbox Configuration](/gateway/configuration#agentsdefaults-sandbox)
 - [Multi-Agent Sandbox & Tools](/multi-agent-sandbox-tools)
 - [Security](/gateway/security)

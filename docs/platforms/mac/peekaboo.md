@@ -4,7 +4,13 @@ read_when:
   - Hosting PeekabooBridge in OpenClaw.app
   - Integrating Peekaboo via Swift Package Manager
   - Changing PeekabooBridge protocol/paths
+<<<<<<< HEAD
 ---
+=======
+title: "Peekaboo Bridge"
+---
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 # Peekaboo Bridge (macOS UI automation)
 
 OpenClaw can host **PeekabooBridge** as a local, permission‑aware UI automation
@@ -20,6 +26,10 @@ macOS app’s TCC permissions.
 ## Enable the bridge
 
 In the macOS app:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - Settings → **Enable Peekaboo Bridge**
 
 When enabled, OpenClaw starts a local UNIX socket server. If disabled, the host

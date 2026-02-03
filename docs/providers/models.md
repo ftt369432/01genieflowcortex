@@ -3,15 +3,27 @@ summary: "Model providers (LLMs) supported by OpenClaw"
 read_when:
   - You want to choose a model provider
   - You want quick setup examples for LLM auth + model selection
+<<<<<<< HEAD
 ---
+=======
+title: "Model Provider Quickstart"
+---
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 # Model Providers
 
 OpenClaw can use many LLM providers. Pick one, authenticate, then set the default
 model as `provider/model`.
 
+<<<<<<< HEAD
 ## Highlight: Venius (Venice AI)
 
 Venius is our recommended Venice AI setup for privacy-first inference with an option to use Opus for the hardest tasks.
+=======
+## Highlight: Venice (Venice AI)
+
+Venice is our recommended Venice AI setup for privacy-first inference with an option to use Opus for the hardest tasks.
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 
 - Default: `venice/llama-3.3-70b`
 - Best overall: `venice/claude-opus-45` (Opus remains the strongest)
@@ -20,12 +32,21 @@ See [Venice AI](/providers/venice).
 
 ## Quick start (two steps)
 
+<<<<<<< HEAD
 1) Authenticate with the provider (usually via `openclaw onboard`).
 2) Set the default model:
 
 ```json5
 {
   agents: { defaults: { model: { primary: "anthropic/claude-opus-4-5" } } }
+=======
+1. Authenticate with the provider (usually via `openclaw onboard`).
+2. Set the default model:
+
+```json5
+{
+  agents: { defaults: { model: { primary: "anthropic/claude-opus-4-5" } } },
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 }
 ```
 
@@ -41,7 +62,11 @@ See [Venice AI](/providers/venice).
 - [Z.AI](/providers/zai)
 - [GLM models](/providers/glm)
 - [MiniMax](/providers/minimax)
+<<<<<<< HEAD
 - [Venius (Venice AI)](/providers/venice)
+=======
+- [Venice (Venice AI)](/providers/venice)
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - [Amazon Bedrock](/bedrock)
 
 For the full provider catalog (xAI, Groq, Mistral, etc.) and advanced configuration,

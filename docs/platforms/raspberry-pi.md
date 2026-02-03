@@ -4,6 +4,10 @@ read_when:
   - Setting up OpenClaw on a Raspberry Pi
   - Running OpenClaw on ARM devices
   - Building a cheap always-on personal AI
+<<<<<<< HEAD
+=======
+title: "Raspberry Pi"
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ---
 
 # OpenClaw on Raspberry Pi
@@ -13,12 +17,17 @@ read_when:
 Run a persistent, always-on OpenClaw Gateway on a Raspberry Pi for **~$35-80** one-time cost (no monthly fees).
 
 Perfect for:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - 24/7 personal AI assistant
 - Home automation hub
 - Low-power, always-available Telegram/WhatsApp bot
 
 ## Hardware Requirements
 
+<<<<<<< HEAD
 | Pi Model | RAM | Works? | Notes |
 |----------|-----|--------|-------|
 | **Pi 5** | 4GB/8GB | ✅ Best | Fastest, recommended |
@@ -27,6 +36,16 @@ Perfect for:
 | **Pi 4** | 1GB | ⚠️ Tight | Possible with swap, minimal config |
 | **Pi 3B+** | 1GB | ⚠️ Slow | Works but sluggish |
 | **Pi Zero 2 W** | 512MB | ❌ | Not recommended |
+=======
+| Pi Model        | RAM     | Works?   | Notes                              |
+| --------------- | ------- | -------- | ---------------------------------- |
+| **Pi 5**        | 4GB/8GB | ✅ Best  | Fastest, recommended               |
+| **Pi 4**        | 4GB     | ✅ Good  | Sweet spot for most users          |
+| **Pi 4**        | 2GB     | ✅ OK    | Works, add swap                    |
+| **Pi 4**        | 1GB     | ⚠️ Tight | Possible with swap, minimal config |
+| **Pi 3B+**      | 1GB     | ⚠️ Slow  | Works but sluggish                 |
+| **Pi Zero 2 W** | 512MB   | ❌       | Not recommended                    |
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 
 **Minimum specs:** 1GB RAM, 1 core, 500MB disk  
 **Recommended:** 2GB+ RAM, 64-bit OS, 16GB+ SD card (or USB SSD)
@@ -110,7 +129,11 @@ sudo sysctl -p
 ### Option A: Standard Install (Recommended)
 
 ```bash
+<<<<<<< HEAD
 curl -fsSL https://openclaw.bot/install.sh | bash
+=======
+curl -fsSL https://openclaw.ai/install.sh | bash
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ```
 
 ### Option B: Hackable Install (For tinkering)
@@ -132,6 +155,10 @@ openclaw onboard --install-daemon
 ```
 
 Follow the wizard:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 1. **Gateway mode:** Local
 2. **Auth:** API keys recommended (OAuth can be finicky on headless Pi)
 3. **Channels:** Telegram is easiest to start with
@@ -220,6 +247,7 @@ htop
 
 Most OpenClaw features work on ARM64, but some external binaries may need ARM builds:
 
+<<<<<<< HEAD
 | Tool | ARM64 Status | Notes |
 |------|--------------|-------|
 | Node.js | ✅ | Works great |
@@ -227,6 +255,15 @@ Most OpenClaw features work on ARM64, but some external binaries may need ARM bu
 | Telegram | ✅ | Pure JS, no issues |
 | gog (Gmail CLI) | ⚠️ | Check for ARM release |
 | Chromium (browser) | ✅ | `sudo apt install chromium-browser` |
+=======
+| Tool               | ARM64 Status | Notes                               |
+| ------------------ | ------------ | ----------------------------------- |
+| Node.js            | ✅           | Works great                         |
+| WhatsApp (Baileys) | ✅           | Pure JS, no issues                  |
+| Telegram           | ✅           | Pure JS, no issues                  |
+| gog (Gmail CLI)    | ⚠️           | Check for ARM release               |
+| Chromium (browser) | ✅           | `sudo apt install chromium-browser` |
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 
 If a skill fails, check if its binary has an ARM build. Many Go/Rust tools do; some don't.
 
@@ -312,6 +349,10 @@ sudo systemctl restart openclaw
 ### ARM Binary Issues
 
 If a skill fails with "exec format error":
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 1. Check if the binary has an ARM64 build
 2. Try building from source
 3. Or use a Docker container with ARM support
@@ -332,6 +373,7 @@ echo 'wireless-power off' | sudo tee -a /etc/network/interfaces
 
 ## Cost Comparison
 
+<<<<<<< HEAD
 | Setup | One-Time Cost | Monthly Cost | Notes |
 |-------|---------------|--------------|-------|
 | **Pi 4 (2GB)** | ~$45 | $0 | + power (~$5/yr) |
@@ -340,6 +382,16 @@ echo 'wireless-power off' | sudo tee -a /etc/network/interfaces
 | **Pi 5 (8GB)** | ~$80 | $0 | Overkill but future-proof |
 | DigitalOcean | $0 | $6/mo | $72/year |
 | Hetzner | $0 | €3.79/mo | ~$50/year |
+=======
+| Setup          | One-Time Cost | Monthly Cost | Notes                     |
+| -------------- | ------------- | ------------ | ------------------------- |
+| **Pi 4 (2GB)** | ~$45          | $0           | + power (~$5/yr)          |
+| **Pi 4 (4GB)** | ~$55          | $0           | Recommended               |
+| **Pi 5 (4GB)** | ~$60          | $0           | Best performance          |
+| **Pi 5 (8GB)** | ~$80          | $0           | Overkill but future-proof |
+| DigitalOcean   | $0            | $6/mo        | $72/year                  |
+| Hetzner        | $0            | €3.79/mo     | ~$50/year                 |
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 
 **Break-even:** A Pi pays for itself in ~6-12 months vs cloud VPS.
 

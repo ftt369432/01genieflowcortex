@@ -3,6 +3,10 @@ summary: "SOUL Evil hook (swap SOUL.md with SOUL_EVIL.md)"
 read_when:
   - You want to enable or tune the SOUL Evil hook
   - You want a purge window or random-chance persona swap
+<<<<<<< HEAD
+=======
+title: "SOUL Evil Hook"
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ---
 
 # SOUL Evil Hook

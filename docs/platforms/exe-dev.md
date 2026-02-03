@@ -3,6 +3,10 @@ summary: "Run OpenClaw Gateway on exe.dev (VM + HTTPS proxy) for remote access"
 read_when:
   - You want a cheap always-on Linux host for the Gateway
   - You want remote Control UI access without running your own VPS
+<<<<<<< HEAD
+=======
+title: "exe.dev"
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ---
 
 # exe.dev
@@ -13,18 +17,29 @@ This page assumes exe.dev's default **exeuntu** image. If you picked a different
 
 ## Beginner quick path
 
+<<<<<<< HEAD
 1) [https://exe.new/openclaw](https://exe.new/openclaw)
 2) Fill in your auth key/token as needed
 3) Click on "Agent" next to your VM, and wait...
 4) ???
 5) Profit
+=======
+1. [https://exe.new/openclaw](https://exe.new/openclaw)
+2. Fill in your auth key/token as needed
+3. Click on "Agent" next to your VM, and wait...
+4. ???
+5. Profit
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 
 ## What you need
 
 - exe.dev account
 - `ssh exe.dev` access to [exe.dev](https://exe.dev) virtual machines (optional)
 
+<<<<<<< HEAD
 
+=======
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ## Automated Install with Shelley
 
 Shelley, [exe.dev](https://exe.dev)'s agent, can install OpenClaw instantly with our
@@ -41,7 +56,11 @@ Set up OpenClaw (https://docs.openclaw.ai/install) on this VM. Use the non-inter
 From your device:
 
 ```bash
+<<<<<<< HEAD
 ssh exe.dev new 
+=======
+ssh exe.dev new
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ```
 
 Then connect:
@@ -64,7 +83,11 @@ sudo apt-get install -y git curl jq ca-certificates openssl
 Run the OpenClaw install script:
 
 ```bash
+<<<<<<< HEAD
 curl -fsSL https://openclaw.bot/install.sh | bash
+=======
+curl -fsSL https://openclaw.ai/install.sh | bash
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ```
 
 ## 4) Setup nginx to proxy OpenClaw to port 8000
@@ -103,15 +126,24 @@ server {
 
 ## 5) Access OpenClaw and grant privileges
 
+<<<<<<< HEAD
 Access `https://<vm-name>.exe.xyz/?token=YOUR-TOKEN-FROM-TERMINAL`. Approve
 devices with `openclaw devices list` and `openclaw device approve`. When in doubt,
+=======
+Access `https://<vm-name>.exe.xyz/?token=YOUR-TOKEN-FROM-TERMINAL` (see the Control UI output from onboarding). Approve
+devices with `openclaw devices list` and `openclaw devices approve <requestId>`. When in doubt,
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 use Shelley from your browser!
 
 ## Remote Access
 
 Remote access is handled by [exe.dev](https://exe.dev)'s authentication. By
 default, HTTP traffic from port 8000 is forwarded to `https://<vm-name>.exe.xyz`
+<<<<<<< HEAD
 with email auth. 
+=======
+with email auth.
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 
 ## Updating
 

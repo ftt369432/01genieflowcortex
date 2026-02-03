@@ -2,11 +2,21 @@
 summary: "Exploration: model config, auth profiles, and fallback behavior"
 read_when:
   - Exploring future model selection + auth profile ideas
+<<<<<<< HEAD
 ---
+=======
+title: "Model Config Exploration"
+---
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 # Model Config (Exploration)
 
 This document captures **ideas** for future model configuration. It is not a
 shipping spec. For current behavior, see:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - [Models](/concepts/models)
 - [Model failover](/concepts/model-failover)
 - [OAuth + profiles](/concepts/oauth)
@@ -14,6 +24,10 @@ shipping spec. For current behavior, see:
 ## Motivation
 
 Operators want:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - Multiple auth profiles per provider (personal vs work).
 - Simple `/model` selection with predictable fallbacks.
 - Clear separation between text models and image-capable models.

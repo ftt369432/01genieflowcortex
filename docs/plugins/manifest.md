@@ -3,7 +3,13 @@ summary: "Plugin manifest + JSON schema requirements (strict config validation)"
 read_when:
   - You are building a OpenClaw plugin
   - You need to ship a plugin config schema or debug plugin validation errors
+<<<<<<< HEAD
 ---
+=======
+title: "Plugin Manifest"
+---
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 # Plugin manifest (openclaw.plugin.json)
 
 Every plugin **must** ship a `openclaw.plugin.json` file in the **plugin root**.
@@ -27,10 +33,18 @@ See the full plugin system guide: [Plugins](/plugin).
 ```
 
 Required keys:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `id` (string): canonical plugin id.
 - `configSchema` (object): JSON Schema for plugin config (inline).
 
 Optional keys:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `kind` (string): plugin kind (example: `"memory"`).
 - `channels` (array): channel ids registered by this plugin (example: `["matrix"]`).
 - `providers` (array): provider ids registered by this plugin.
@@ -64,4 +78,8 @@ Optional keys:
   discovery + validation.
 - If your plugin depends on native modules, document the build steps and any
   package-manager allowlist requirements (for example, pnpm `allow-build-scripts`
+<<<<<<< HEAD
   + `pnpm rebuild <package>`).
+=======
+  - `pnpm rebuild <package>`).
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3

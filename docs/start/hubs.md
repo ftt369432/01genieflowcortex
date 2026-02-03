@@ -2,7 +2,13 @@
 summary: "Hubs that link to every OpenClaw doc"
 read_when:
   - You want a complete map of the documentation
+<<<<<<< HEAD
 ---
+=======
+title: "Docs Hubs"
+---
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 # Docs hubs
 
 Use these hubs to discover every page, including deep dives and reference docs that don’t appear in the left nav.

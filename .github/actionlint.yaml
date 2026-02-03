@@ -12,6 +12,10 @@ paths:
   .github/workflows/**/*.yml:
     ignore:
       # Ignore shellcheck warnings (we run shellcheck separately)
+<<<<<<< HEAD
       - 'shellcheck reported issue.+'
+=======
+      - "shellcheck reported issue.+"
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
       # Ignore intentional if: false for disabled jobs
       - 'constant expression "false" in condition'

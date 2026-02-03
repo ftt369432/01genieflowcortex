@@ -57,7 +57,11 @@ primary_region = "iad"
   NODE_OPTIONS = "--max-old-space-size=1536"
 
 [processes]
+<<<<<<< HEAD
   app = "node dist/index.mjs gateway --allow-unconfigured --port 3000 --bind lan"
+=======
+  app = "node dist/index.js gateway --allow-unconfigured --port 3000 --bind lan"
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 
 [http_service]
   internal_port = 3000
@@ -78,6 +82,7 @@ primary_region = "iad"
 
 **Key settings:**
 
+<<<<<<< HEAD
 | Setting | Why |
 |---------|-----|
 | `--bind lan` | Binds to `0.0.0.0` so Fly's proxy can reach the gateway |
@@ -85,6 +90,15 @@ primary_region = "iad"
 | `internal_port = 3000` | Must match `--port 3000` (or `OPENCLAW_GATEWAY_PORT`) for Fly health checks |
 | `memory = "2048mb"` | 512MB is too small; 2GB recommended |
 | `OPENCLAW_STATE_DIR = "/data"` | Persists state on the volume |
+=======
+| Setting                        | Why                                                                         |
+| ------------------------------ | --------------------------------------------------------------------------- |
+| `--bind lan`                   | Binds to `0.0.0.0` so Fly's proxy can reach the gateway                     |
+| `--allow-unconfigured`         | Starts without a config file (you'll create one after)                      |
+| `internal_port = 3000`         | Must match `--port 3000` (or `OPENCLAW_GATEWAY_PORT`) for Fly health checks |
+| `memory = "2048mb"`            | 512MB is too small; 2GB recommended                                         |
+| `OPENCLAW_STATE_DIR = "/data"` | Persists state on the volume                                                |
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 
 ## 3) Set secrets
 
@@ -104,6 +118,10 @@ fly secrets set DISCORD_BOT_TOKEN=MTQ...
 ```
 
 **Notes:**
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - Non-loopback binds (`--bind lan`) require `OPENCLAW_GATEWAY_TOKEN` for security.
 - Treat these tokens like passwords.
 - **Prefer env vars over config file** for all API keys and tokens. This keeps secrets out of `openclaw.json` where they could be accidentally exposed or logged.
@@ -117,12 +135,20 @@ fly deploy
 First deploy builds the Docker image (~2-3 minutes). Subsequent deploys are faster.
 
 After deployment, verify:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ```bash
 fly status
 fly logs
 ```
 
 You should see:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ```
 [gateway] listening on ws://0.0.0.0:3000 (PID xxx)
 [discord] logged in to discord as xxx
@@ -137,6 +163,10 @@ fly ssh console
 ```
 
 Create the config directory and file:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ```bash
 mkdir -p /data
 cat > /data/openclaw.json << 'EOF'
@@ -194,12 +224,20 @@ EOF
 **Note:** With `OPENCLAW_STATE_DIR=/data`, the config path is `/data/openclaw.json`.
 
 **Note:** The Discord token can come from either:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - Environment variable: `DISCORD_BOT_TOKEN` (recommended for secrets)
 - Config file: `channels.discord.token`
 
 If using env var, no need to add token to config. The gateway reads `DISCORD_BOT_TOKEN` automatically.
 
 Restart to apply:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ```bash
 exit
 fly machine restart <machine-id>
@@ -210,6 +248,10 @@ fly machine restart <machine-id>
 ### Control UI
 
 Open in browser:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ```bash
 fly open
 ```
@@ -250,12 +292,20 @@ Fly can't reach the gateway on the configured port.
 Container keeps restarting or getting killed. Signs: `SIGABRT`, `v8::internal::Runtime_AllocateInYoungGeneration`, or silent restarts.
 
 **Fix:** Increase memory in `fly.toml`:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ```toml
 [[vm]]
   memory = "2048mb"
 ```
 
 Or update an existing machine:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ```bash
 fly machine update <machine-id> --vm-memory 2048 -y
 ```
@@ -269,6 +319,10 @@ Gateway refuses to start with "already running" errors.
 This happens when the container restarts but the PID lock file persists on the volume.
 
 **Fix:** Delete the lock file:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ```bash
 fly ssh console --command "rm -f /data/gateway.*.lock"
 fly machine restart <machine-id>
@@ -281,6 +335,10 @@ The lock file is at `/data/gateway.*.lock` (not in a subdirectory).
 If using `--allow-unconfigured`, the gateway creates a minimal config. Your custom config at `/data/openclaw.json` should be read on restart.
 
 Verify the config exists:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ```bash
 fly ssh console --command "cat /data/openclaw.json"
 ```
@@ -299,6 +357,10 @@ fly sftp shell
 ```
 
 **Note:** `fly sftp` may fail if the file already exists. Delete first:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ```bash
 fly ssh console --command "rm /data/openclaw.json"
 ```
@@ -332,10 +394,17 @@ If you need to change the startup command without a full redeploy:
 fly machines list
 
 # Update command
+<<<<<<< HEAD
 fly machine update <machine-id> --command "node dist/index.mjs gateway --port 3000 --bind lan" -y
 
 # Or with memory increase
 fly machine update <machine-id> --vm-memory 2048 --command "node dist/index.mjs gateway --port 3000 --bind lan" -y
+=======
+fly machine update <machine-id> --command "node dist/index.js gateway --port 3000 --bind lan" -y
+
+# Or with memory increase
+fly machine update <machine-id> --vm-memory 2048 --command "node dist/index.js gateway --port 3000 --bind lan" -y
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ```
 
 **Note:** After `fly deploy`, the machine command may reset to what's in `fly.toml`. If you made manual changes, re-apply them after deploy.
@@ -381,6 +450,10 @@ fly ips allocate-v6 --private -a my-openclaw
 ```
 
 After this, `fly ips list` should show only a `private` type IP:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ```
 VERSION  IP                   TYPE             REGION
 v6       fdaa:x:x:x:x::x      private          global
@@ -391,6 +464,10 @@ v6       fdaa:x:x:x:x::x      private          global
 Since there's no public URL, use one of these methods:
 
 **Option 1: Local proxy (simplest)**
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ```bash
 # Forward local port 3000 to the app
 fly proxy 3000:3000 -a my-openclaw
@@ -399,6 +476,10 @@ fly proxy 3000:3000 -a my-openclaw
 ```
 
 **Option 2: WireGuard VPN**
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ```bash
 # Create WireGuard config (one-time)
 fly wireguard create
@@ -408,6 +489,10 @@ fly wireguard create
 ```
 
 **Option 3: SSH only**
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ```bash
 fly ssh console -a my-openclaw
 ```
@@ -421,6 +506,10 @@ If you need webhook callbacks (Twilio, Telnyx, etc.) without public exposure:
 3. **Outbound-only** - Some providers (Twilio) work fine for outbound calls without webhooks
 
 Example voice-call config with ngrok:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ```json
 {
   "plugins": {
@@ -441,12 +530,21 @@ The ngrok tunnel runs inside the container and provides a public webhook URL wit
 
 ### Security benefits
 
+<<<<<<< HEAD
 | Aspect | Public | Private |
 |--------|--------|---------|
 | Internet scanners | Discoverable | Hidden |
 | Direct attacks | Possible | Blocked |
 | Control UI access | Browser | Proxy/VPN |
 | Webhook delivery | Direct | Via tunnel |
+=======
+| Aspect            | Public       | Private    |
+| ----------------- | ------------ | ---------- |
+| Internet scanners | Discoverable | Hidden     |
+| Direct attacks    | Possible     | Blocked    |
+| Control UI access | Browser      | Proxy/VPN  |
+| Webhook delivery  | Direct       | Via tunnel |
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 
 ## Notes
 
@@ -459,6 +557,10 @@ The ngrok tunnel runs inside the container and provides a public webhook URL wit
 ## Cost
 
 With the recommended config (`shared-cpu-2x`, 2GB RAM):
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - ~$10-15/month depending on usage
 - Free tier includes some allowance
 

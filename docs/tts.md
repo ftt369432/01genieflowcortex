@@ -4,6 +4,10 @@ read_when:
   - Enabling text-to-speech for replies
   - Configuring TTS providers or limits
   - Using /tts commands
+<<<<<<< HEAD
+=======
+title: "Text-to-Speech"
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ---
 
 # Text-to-speech (TTS)
@@ -32,6 +36,10 @@ does not publish limits, so assume similar or lower limits. citeturn0searc
 ## Optional keys
 
 If you want OpenAI or ElevenLabs:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `ELEVENLABS_API_KEY` (or `XI_API_KEY`)
 - `OPENAI_API_KEY`
 
@@ -71,9 +79,15 @@ Full schema is in [Gateway configuration](/gateway/configuration).
   messages: {
     tts: {
       auto: "always",
+<<<<<<< HEAD
       provider: "elevenlabs"
     }
   }
+=======
+      provider: "elevenlabs",
+    },
+  },
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 }
 ```
 
@@ -87,12 +101,20 @@ Full schema is in [Gateway configuration](/gateway/configuration).
       provider: "openai",
       summaryModel: "openai/gpt-4.1-mini",
       modelOverrides: {
+<<<<<<< HEAD
         enabled: true
+=======
+        enabled: true,
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
       },
       openai: {
         apiKey: "openai_api_key",
         model: "gpt-4o-mini-tts",
+<<<<<<< HEAD
         voice: "alloy"
+=======
+        voice: "alloy",
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
       },
       elevenlabs: {
         apiKey: "elevenlabs_api_key",
@@ -107,11 +129,19 @@ Full schema is in [Gateway configuration](/gateway/configuration).
           similarityBoost: 0.75,
           style: 0.0,
           useSpeakerBoost: true,
+<<<<<<< HEAD
           speed: 1.0
         }
       }
     }
   }
+=======
+          speed: 1.0,
+        },
+      },
+    },
+  },
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 }
 ```
 
@@ -129,10 +159,17 @@ Full schema is in [Gateway configuration](/gateway/configuration).
         lang: "en-US",
         outputFormat: "audio-24khz-48kbitrate-mono-mp3",
         rate: "+10%",
+<<<<<<< HEAD
         pitch: "-5%"
       }
     }
   }
+=======
+        pitch: "-5%",
+      },
+    },
+  },
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 }
 ```
 
@@ -143,10 +180,17 @@ Full schema is in [Gateway configuration](/gateway/configuration).
   messages: {
     tts: {
       edge: {
+<<<<<<< HEAD
         enabled: false
       }
     }
   }
+=======
+        enabled: false,
+      },
+    },
+  },
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 }
 ```
 
@@ -159,9 +203,15 @@ Full schema is in [Gateway configuration](/gateway/configuration).
       auto: "always",
       maxTextLength: 4000,
       timeoutMs: 30000,
+<<<<<<< HEAD
       prefsPath: "~/.openclaw/settings/tts.json"
     }
   }
+=======
+      prefsPath: "~/.openclaw/settings/tts.json",
+    },
+  },
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 }
 ```
 
@@ -171,9 +221,15 @@ Full schema is in [Gateway configuration](/gateway/configuration).
 {
   messages: {
     tts: {
+<<<<<<< HEAD
       auto: "inbound"
     }
   }
+=======
+      auto: "inbound",
+    },
+  },
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 }
 ```
 
@@ -183,9 +239,15 @@ Full schema is in [Gateway configuration](/gateway/configuration).
 {
   messages: {
     tts: {
+<<<<<<< HEAD
       auto: "always"
     }
   }
+=======
+      auto: "always",
+    },
+  },
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 }
 ```
 
@@ -250,6 +312,10 @@ Here you go.
 ```
 
 Available directive keys (when enabled):
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `provider` (`openai` | `elevenlabs` | `edge`)
 - `voice` (OpenAI voice) or `voiceId` (ElevenLabs)
 - `model` (OpenAI TTS model or ElevenLabs model id)
@@ -265,10 +331,17 @@ Disable all model overrides:
   messages: {
     tts: {
       modelOverrides: {
+<<<<<<< HEAD
         enabled: false
       }
     }
   }
+=======
+        enabled: false,
+      },
+    },
+  },
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 }
 ```
 
@@ -281,10 +354,17 @@ Optional allowlist (disable specific overrides while keeping tags enabled):
       modelOverrides: {
         enabled: true,
         allowProvider: false,
+<<<<<<< HEAD
         allowSeed: false
       }
     }
   }
+=======
+        allowSeed: false,
+      },
+    },
+  },
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 }
 ```
 
@@ -295,6 +375,10 @@ Slash commands write local overrides to `prefsPath` (default:
 `messages.tts.prefsPath`).
 
 Stored fields:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `enabled`
 - `provider`
 - `maxLength` (summary threshold; default 1500 chars)
@@ -321,6 +405,10 @@ OpenAI/ElevenLabs formats are fixed; Telegram expects Opus for voice-note UX.
 ## Auto-TTS behavior
 
 When enabled, OpenClaw:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - skips TTS if the reply already contains media or a `MEDIA:` directive.
 - skips very short replies (< 10 chars).
 - summarizes long replies when enabled using `agents.defaults.model.primary` (or `summaryModel`).
@@ -366,6 +454,10 @@ Discord note: `/tts` is a built-in Discord command, so OpenClaw registers
 ```
 
 Notes:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - Commands require an authorized sender (allowlist/owner rules still apply).
 - `commands.text` or native command registration must be enabled.
 - `off|always|inbound|tagged` are per‑session toggles (`/tts on` is an alias for `/tts always`).
@@ -381,6 +473,10 @@ Telegram sends a voice bubble.
 ## Gateway RPC
 
 Gateway methods:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `tts.status`
 - `tts.enable`
 - `tts.disable`

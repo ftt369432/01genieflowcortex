@@ -19,12 +19,20 @@ services:
     command:
       [
         "node",
+<<<<<<< HEAD
         "dist/index.mjs",
+=======
+        "dist/index.js",
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
         "gateway",
         "--bind",
         "${OPENCLAW_GATEWAY_BIND:-lan}",
         "--port",
+<<<<<<< HEAD
         "${OPENCLAW_GATEWAY_PORT:-18789}"
+=======
+        "18789",
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
       ]
 
   openclaw-cli:
@@ -32,6 +40,10 @@ services:
     environment:
       HOME: /home/node
       TERM: xterm-256color
+<<<<<<< HEAD
+=======
+      OPENCLAW_GATEWAY_TOKEN: ${OPENCLAW_GATEWAY_TOKEN}
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
       BROWSER: echo
       CLAUDE_AI_SESSION_KEY: ${CLAUDE_AI_SESSION_KEY}
       CLAUDE_WEB_SESSION_KEY: ${CLAUDE_WEB_SESSION_KEY}
@@ -42,4 +54,8 @@ services:
     stdin_open: true
     tty: true
     init: true
+<<<<<<< HEAD
     entrypoint: ["node", "dist/index.mjs"]
+=======
+    entrypoint: ["node", "dist/index.js"]
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3

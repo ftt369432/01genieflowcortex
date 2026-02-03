@@ -3,6 +3,10 @@ summary: "Beginner guide: from zero to first message (wizard, auth, channels, pa
 read_when:
   - First time setup from zero
   - You want the fastest path from install → onboarding → first message
+<<<<<<< HEAD
+=======
+title: "Getting Started"
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ---
 
 # Getting Started
@@ -14,6 +18,10 @@ and chat in the browser, or open `http://127.0.0.1:18789/` on the gateway host.
 Docs: [Dashboard](/web/dashboard) and [Control UI](/web/control-ui).
 
 Recommended path: use the **CLI onboarding wizard** (`openclaw onboard`). It sets up:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - model/auth (OAuth recommended)
 - gateway settings
 - channels (WhatsApp/Telegram/Discord/Mattermost (plugin)/...)
@@ -54,7 +62,11 @@ Windows: use **WSL2** (Ubuntu recommended). WSL2 is strongly recommended; native
 ## 1) Install the CLI (recommended)
 
 ```bash
+<<<<<<< HEAD
 curl -fsSL https://openclaw.bot/install.sh | bash
+=======
+curl -fsSL https://openclaw.ai/install.sh | bash
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ```
 
 Installer options (install method, non-interactive, from GitHub): [Install](/install).
@@ -82,6 +94,10 @@ openclaw onboard --install-daemon
 ```
 
 What you’ll choose:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - **Local vs Remote** gateway
 - **Auth**: OpenAI Code (Codex) subscription (OAuth) or API keys. For Anthropic we recommend an API key; `claude setup-token` is also supported.
 - **Providers**: WhatsApp QR login, Telegram/Discord bot tokens, Mattermost plugin tokens, etc.
@@ -143,6 +159,10 @@ WhatsApp doc: [WhatsApp](/channels/whatsapp)
 ### Telegram / Discord / others
 
 The wizard can write tokens/config for you. If you prefer manual config, start with:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - Telegram: [Telegram](/channels/telegram)
 - Discord: [Discord](/channels/discord)
 - Mattermost (plugin): [Mattermost](/channels/mattermost)

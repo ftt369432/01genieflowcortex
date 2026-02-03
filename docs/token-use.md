@@ -3,7 +3,13 @@ summary: "How OpenClaw builds prompt context and reports token usage + costs"
 read_when:
   - Explaining token usage, costs, or context windows
   - Debugging context growth or compaction behavior
+<<<<<<< HEAD
 ---
+=======
+title: "Token Use and Costs"
+---
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 # Token use & costs
 
 OpenClaw tracks **tokens**, not characters. Tokens are model-specific, but most
@@ -95,7 +101,11 @@ agents:
     models:
       "anthropic/claude-opus-4-5":
         params:
+<<<<<<< HEAD
           cacheControlTtl: "1h"
+=======
+          cacheRetention: "long"
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
     heartbeat:
       every: "55m"
 ```

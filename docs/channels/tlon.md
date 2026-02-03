@@ -2,7 +2,13 @@
 summary: "Tlon/Urbit support status, capabilities, and configuration"
 read_when:
   - Working on Tlon/Urbit channel features
+<<<<<<< HEAD
 ---
+=======
+title: "Tlon"
+---
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 # Tlon (plugin)
 
 Tlon is a decentralized messenger built on Urbit. OpenClaw connects to your Urbit ship and can
@@ -32,11 +38,19 @@ Details: [Plugins](/plugin)
 
 ## Setup
 
+<<<<<<< HEAD
 1) Install the Tlon plugin.
 2) Gather your ship URL and login code.
 3) Configure `channels.tlon`.
 4) Restart the gateway.
 5) DM the bot or mention it in a group channel.
+=======
+1. Install the Tlon plugin.
+2. Gather your ship URL and login code.
+3. Configure `channels.tlon`.
+4. Restart the gateway.
+5. DM the bot or mention it in a group channel.
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 
 Minimal config (single account):
 
@@ -47,9 +61,15 @@ Minimal config (single account):
       enabled: true,
       ship: "~sampel-palnet",
       url: "https://your-ship-host",
+<<<<<<< HEAD
       code: "lidlut-tabwed-pillex-ridrup"
     }
   }
+=======
+      code: "lidlut-tabwed-pillex-ridrup",
+    },
+  },
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 }
 ```
 
@@ -61,12 +81,18 @@ Auto-discovery is enabled by default. You can also pin channels manually:
 {
   channels: {
     tlon: {
+<<<<<<< HEAD
       groupChannels: [
         "chat/~host-ship/general",
         "chat/~host-ship/support"
       ]
     }
   }
+=======
+      groupChannels: ["chat/~host-ship/general", "chat/~host-ship/support"],
+    },
+  },
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 }
 ```
 
@@ -76,9 +102,15 @@ Disable auto-discovery:
 {
   channels: {
     tlon: {
+<<<<<<< HEAD
       autoDiscoverChannels: false
     }
   }
+=======
+      autoDiscoverChannels: false,
+    },
+  },
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 }
 ```
 
@@ -90,9 +122,15 @@ DM allowlist (empty = allow all):
 {
   channels: {
     tlon: {
+<<<<<<< HEAD
       dmAllowlist: ["~zod", "~nec"]
     }
   }
+=======
+      dmAllowlist: ["~zod", "~nec"],
+    },
+  },
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 }
 ```
 
@@ -107,6 +145,7 @@ Group authorization (restricted by default):
         channelRules: {
           "chat/~host-ship/general": {
             mode: "restricted",
+<<<<<<< HEAD
             allowedShips: ["~zod", "~nec"]
           },
           "chat/~host-ship/announcements": {
@@ -116,6 +155,17 @@ Group authorization (restricted by default):
       }
     }
   }
+=======
+            allowedShips: ["~zod", "~nec"],
+          },
+          "chat/~host-ship/announcements": {
+            mode: "open",
+          },
+        },
+      },
+    },
+  },
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 }
 ```
 

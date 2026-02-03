@@ -4,6 +4,7 @@ version = "0.1.0"
 description = "FastAPI server"
 readme = "README.md"
 requires-python = ">=3.11"
+<<<<<<< HEAD
 dependencies = [
   "fastapi>=0.110.0",
   "httpx>=0.27.0",
@@ -14,6 +15,12 @@ dependencies = [
 dev = [
   "pytest>=8.0.0",
 ]
+=======
+dependencies = ["fastapi>=0.110.0", "httpx>=0.27.0", "uvicorn[standard]>=0.29.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0.0"]
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 
 [build-system]
 requires = ["hatchling"]

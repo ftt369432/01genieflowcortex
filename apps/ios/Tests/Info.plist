@@ -17,8 +17,14 @@
 	<key>CFBundlePackageType</key>
 	<string>BNDL</string>
 	<key>CFBundleShortVersionString</key>
+<<<<<<< HEAD
 	<string>2026.1.29</string>
 	<key>CFBundleVersion</key>
 	<string>20260129</string>
+=======
+	<string>2026.2.1</string>
+	<key>CFBundleVersion</key>
+	<string>20260201</string>
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 </dict>
 </plist>

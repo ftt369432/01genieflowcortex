@@ -2,7 +2,15 @@
 name: notion
 description: Notion API for creating and managing pages, databases, and blocks.
 homepage: https://developers.notion.com
+<<<<<<< HEAD
 metadata: {"openclaw":{"emoji":"📝","requires":{"env":["NOTION_API_KEY"]},"primaryEnv":"NOTION_API_KEY"}}
+=======
+metadata:
+  {
+    "openclaw":
+      { "emoji": "📝", "requires": { "env": ["NOTION_API_KEY"] }, "primaryEnv": "NOTION_API_KEY" },
+  }
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ---
 
 # notion
@@ -14,15 +22,27 @@ Use the Notion API to create/read/update pages, data sources (databases), and bl
 1. Create an integration at https://notion.so/my-integrations
 2. Copy the API key (starts with `ntn_` or `secret_`)
 3. Store it:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ```bash
 mkdir -p ~/.config/notion
 echo "ntn_your_key_here" > ~/.config/notion/api_key
 ```
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 4. Share target pages/databases with your integration (click "..." → "Connect to" → your integration name)
 
 ## API Basics
 
 All requests need:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ```bash
 NOTION_KEY=$(cat ~/.config/notion/api_key)
 curl -X GET "https://api.notion.com/v1/..." \
@@ -36,6 +56,10 @@ curl -X GET "https://api.notion.com/v1/..." \
 ## Common Operations
 
 **Search for pages and data sources:**
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ```bash
 curl -X POST "https://api.notion.com/v1/search" \
   -H "Authorization: Bearer $NOTION_KEY" \
@@ -45,6 +69,10 @@ curl -X POST "https://api.notion.com/v1/search" \
 ```
 
 **Get page:**
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ```bash
 curl "https://api.notion.com/v1/pages/{page_id}" \
   -H "Authorization: Bearer $NOTION_KEY" \
@@ -52,6 +80,10 @@ curl "https://api.notion.com/v1/pages/{page_id}" \
 ```
 
 **Get page content (blocks):**
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ```bash
 curl "https://api.notion.com/v1/blocks/{page_id}/children" \
   -H "Authorization: Bearer $NOTION_KEY" \
@@ -59,6 +91,10 @@ curl "https://api.notion.com/v1/blocks/{page_id}/children" \
 ```
 
 **Create page in a data source:**
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ```bash
 curl -X POST "https://api.notion.com/v1/pages" \
   -H "Authorization: Bearer $NOTION_KEY" \
@@ -74,6 +110,10 @@ curl -X POST "https://api.notion.com/v1/pages" \
 ```
 
 **Query a data source (database):**
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ```bash
 curl -X POST "https://api.notion.com/v1/data_sources/{data_source_id}/query" \
   -H "Authorization: Bearer $NOTION_KEY" \
@@ -86,6 +126,10 @@ curl -X POST "https://api.notion.com/v1/data_sources/{data_source_id}/query" \
 ```
 
 **Create a data source (database):**
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ```bash
 curl -X POST "https://api.notion.com/v1/data_sources" \
   -H "Authorization: Bearer $NOTION_KEY" \
@@ -103,6 +147,10 @@ curl -X POST "https://api.notion.com/v1/data_sources" \
 ```
 
 **Update page properties:**
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ```bash
 curl -X PATCH "https://api.notion.com/v1/pages/{page_id}" \
   -H "Authorization: Bearer $NOTION_KEY" \
@@ -112,6 +160,10 @@ curl -X PATCH "https://api.notion.com/v1/pages/{page_id}" \
 ```
 
 **Add blocks to page:**
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ```bash
 curl -X PATCH "https://api.notion.com/v1/blocks/{page_id}/children" \
   -H "Authorization: Bearer $NOTION_KEY" \
@@ -127,6 +179,10 @@ curl -X PATCH "https://api.notion.com/v1/blocks/{page_id}/children" \
 ## Property Types
 
 Common property formats for database items:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - **Title:** `{"title": [{"text": {"content": "..."}}]}`
 - **Rich text:** `{"rich_text": [{"text": {"content": "..."}}]}`
 - **Select:** `{"select": {"name": "Option"}}`

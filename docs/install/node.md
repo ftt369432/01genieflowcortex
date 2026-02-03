@@ -28,13 +28,21 @@ If `$(npm prefix -g)/bin` (macOS/Linux) or `$(npm prefix -g)` (Windows) is **not
 
 ## Fix: put npm’s global bin dir on PATH
 
+<<<<<<< HEAD
 1) Find your global npm prefix:
+=======
+1. Find your global npm prefix:
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 
 ```bash
 npm prefix -g
 ```
 
+<<<<<<< HEAD
 2) Add the global npm bin directory to your shell startup file:
+=======
+2. Add the global npm bin directory to your shell startup file:
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 
 - zsh: `~/.zshrc`
 - bash: `~/.bashrc`

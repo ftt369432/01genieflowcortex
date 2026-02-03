@@ -3,22 +3,40 @@ summary: "Plan: one clean plugin SDK + runtime for all messaging connectors"
 read_when:
   - Defining or refactoring the plugin architecture
   - Migrating channel connectors to the plugin SDK/runtime
+<<<<<<< HEAD
 ---
+=======
+title: "Plugin SDK Refactor"
+---
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 # Plugin SDK + Runtime Refactor Plan
 
 Goal: every messaging connector is a plugin (bundled or external) using one stable API.
 No plugin imports from `src/**` directly. All dependencies go through the SDK or runtime.
 
 ## Why now
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - Current connectors mix patterns: direct core imports, dist-only bridges, and custom helpers.
 - This makes upgrades brittle and blocks a clean external plugin surface.
 
 ## Target architecture (two layers)
 
 ### 1) Plugin SDK (compile-time, stable, publishable)
+<<<<<<< HEAD
 Scope: types, helpers, and config utilities. No runtime state, no side effects.
 
 Contents (examples):
+=======
+
+Scope: types, helpers, and config utilities. No runtime state, no side effects.
+
+Contents (examples):
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - Types: `ChannelPlugin`, adapters, `ChannelMeta`, `ChannelCapabilities`, `ChannelDirectoryEntry`.
 - Config helpers: `buildChannelConfigSchema`, `setAccountEnabledInConfigSection`, `deleteAccountFromConfigSection`,
   `applyAccountNameToChannelSection`.
@@ -28,14 +46,26 @@ Contents (examples):
 - Docs link helper: `formatDocsLink`.
 
 Delivery:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - Publish as `openclaw/plugin-sdk` (or export from core under `openclaw/plugin-sdk`).
 - Semver with explicit stability guarantees.
 
 ### 2) Plugin Runtime (execution surface, injected)
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 Scope: everything that touches core runtime behavior.
 Accessed via `OpenClawPluginApi.runtime` so plugins never import `src/**`.
 
 Proposed surface (minimal but complete):
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ```ts
 export type PluginRuntime = {
   channel: {
@@ -49,8 +79,16 @@ export type PluginRuntime = {
         ctx: unknown;
         cfg: unknown;
         dispatcherOptions: {
+<<<<<<< HEAD
           deliver: (payload: { text?: string; mediaUrls?: string[]; mediaUrl?: string }) =>
             void | Promise<void>;
+=======
+          deliver: (payload: {
+            text?: string;
+            mediaUrls?: string[];
+            mediaUrl?: string;
+          }) => void | Promise<void>;
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
           onError?: (err: unknown, info: { kind: string }) => void;
         };
       }): Promise<void>;
@@ -87,7 +125,16 @@ export type PluginRuntime = {
       matchesMentionPatterns(text: string, regexes: RegExp[]): boolean;
     };
     groups: {
+<<<<<<< HEAD
       resolveGroupPolicy(cfg: OpenClawConfig, channel: string, accountId: string, groupId: string): {
+=======
+      resolveGroupPolicy(
+        cfg: OpenClawConfig,
+        channel: string,
+        accountId: string,
+        groupId: string,
+      ): {
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
         allowlistEnabled: boolean;
         allowed: boolean;
         groupConfig?: unknown;
@@ -129,6 +176,10 @@ export type PluginRuntime = {
 ```
 
 Notes:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - Runtime is the only way to access core behavior.
 - SDK is intentionally small and stable.
 - Each runtime method maps to an existing core implementation (no duplication).
@@ -136,49 +187,89 @@ Notes:
 ## Migration plan (phased, safe)
 
 ### Phase 0: scaffolding
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - Introduce `openclaw/plugin-sdk`.
 - Add `api.runtime` to `OpenClawPluginApi` with the surface above.
 - Maintain existing imports during a transition window (deprecation warnings).
 
 ### Phase 1: bridge cleanup (low risk)
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - Replace per-extension `core-bridge.ts` with `api.runtime`.
 - Migrate BlueBubbles, Zalo, Zalo Personal first (already close).
 - Remove duplicated bridge code.
 
 ### Phase 2: light direct-import plugins
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - Migrate Matrix to SDK + runtime.
 - Validate onboarding, directory, group mention logic.
 
 ### Phase 3: heavy direct-import plugins
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - Migrate MS Teams (largest set of runtime helpers).
 - Ensure reply/typing semantics match current behavior.
 
 ### Phase 4: iMessage pluginization
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - Move iMessage into `extensions/imessage`.
 - Replace direct core calls with `api.runtime`.
 - Keep config keys, CLI behavior, and docs intact.
 
 ### Phase 5: enforcement
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - Add lint rule / CI check: no `extensions/**` imports from `src/**`.
 - Add plugin SDK/version compatibility checks (runtime + SDK semver).
 
 ## Compatibility and versioning
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - SDK: semver, published, documented changes.
 - Runtime: versioned per core release. Add `api.runtime.version`.
 - Plugins declare a required runtime range (e.g., `openclawRuntime: ">=2026.2.0"`).
 
 ## Testing strategy
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - Adapter-level unit tests (runtime functions exercised with real core implementation).
 - Golden tests per plugin: ensure no behavior drift (routing, pairing, allowlist, mention gating).
 - A single end-to-end plugin sample used in CI (install + run + smoke).
 
 ## Open questions
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - Where to host SDK types: separate package or core export?
 - Runtime type distribution: in SDK (types only) or in core?
 - How to expose docs links for bundled vs external plugins?
 - Do we allow limited direct core imports for in-repo plugins during transition?
 
 ## Success criteria
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - All channel connectors are plugins using SDK + runtime.
 - No `extensions/**` imports from `src/**`.
 - New connector templates depend only on SDK + runtime.

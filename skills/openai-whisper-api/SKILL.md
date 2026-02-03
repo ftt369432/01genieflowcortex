@@ -2,7 +2,19 @@
 name: openai-whisper-api
 description: Transcribe audio via OpenAI Audio Transcriptions API (Whisper).
 homepage: https://platform.openai.com/docs/guides/speech-to-text
+<<<<<<< HEAD
 metadata: {"openclaw":{"emoji":"☁️","requires":{"bins":["curl"],"env":["OPENAI_API_KEY"]},"primaryEnv":"OPENAI_API_KEY"}}
+=======
+metadata:
+  {
+    "openclaw":
+      {
+        "emoji": "☁️",
+        "requires": { "bins": ["curl"], "env": ["OPENAI_API_KEY"] },
+        "primaryEnv": "OPENAI_API_KEY",
+      },
+  }
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ---
 
 # OpenAI Whisper API (curl)
@@ -16,6 +28,10 @@ Transcribe an audio file via OpenAI’s `/v1/audio/transcriptions` endpoint.
 ```
 
 Defaults:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - Model: `whisper-1`
 - Output: `<input>.txt`
 
@@ -36,8 +52,14 @@ Set `OPENAI_API_KEY`, or configure it in `~/.openclaw/openclaw.json`:
 {
   skills: {
     "openai-whisper-api": {
+<<<<<<< HEAD
       apiKey: "OPENAI_KEY_HERE"
     }
   }
+=======
+      apiKey: "OPENAI_KEY_HERE",
+    },
+  },
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 }
 ```

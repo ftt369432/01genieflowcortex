@@ -4,6 +4,10 @@ read_when:
   - You want reproducible, rollback-able installs
   - You're already using Nix/NixOS/Home Manager
   - You want everything pinned and managed declaratively
+<<<<<<< HEAD
+=======
+title: "Nix"
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ---
 
 # Nix Installation

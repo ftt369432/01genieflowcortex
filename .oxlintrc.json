@@ -14,11 +14,32 @@
     "oxc/no-accumulating-spread": "off",
     "oxc/no-async-endpoint-handlers": "off",
     "oxc/no-map-spread": "off",
+<<<<<<< HEAD
     "typescript/no-extraneous-class": "off",
     "typescript/no-unnecessary-template-expression": "off",
+=======
+    "typescript/no-explicit-any": "error",
+    "typescript/no-extraneous-class": "off",
+    "typescript/no-redundant-type-constituents": "off",
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
     "typescript/no-unsafe-type-assertion": "off",
     "unicorn/consistent-function-scoping": "off",
     "unicorn/require-post-message-target-origin": "off"
   },
+<<<<<<< HEAD
   "ignorePatterns": ["src/canvas-host/a2ui/a2ui.bundle.js"]
+=======
+  "ignorePatterns": [
+    "assets/",
+    "dist/",
+    "docs/_layouts/",
+    "node_modules/",
+    "patches/",
+    "pnpm-lock.yaml/",
+    "skills/",
+    "src/canvas-host/a2ui/a2ui.bundle.js",
+    "Swabble/",
+    "vendor/"
+  ]
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 }

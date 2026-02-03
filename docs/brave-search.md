@@ -3,6 +3,10 @@ summary: "Brave Search API setup for web_search"
 read_when:
   - You want to use Brave Search for web_search
   - You need a BRAVE_API_KEY or plan details
+<<<<<<< HEAD
+=======
+title: "Brave Search"
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ---
 
 # Brave Search API
@@ -11,9 +15,15 @@ OpenClaw uses Brave Search as the default provider for `web_search`.
 
 ## Get an API key
 
+<<<<<<< HEAD
 1) Create a Brave Search API account at https://brave.com/search/api/
 2) In the dashboard, choose the **Data for Search** plan and generate an API key.
 3) Store the key in config (recommended) or set `BRAVE_API_KEY` in the Gateway environment.
+=======
+1. Create a Brave Search API account at https://brave.com/search/api/
+2. In the dashboard, choose the **Data for Search** plan and generate an API key.
+3. Store the key in config (recommended) or set `BRAVE_API_KEY` in the Gateway environment.
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 
 ## Config example
 
@@ -25,10 +35,17 @@ OpenClaw uses Brave Search as the default provider for `web_search`.
         provider: "brave",
         apiKey: "BRAVE_API_KEY_HERE",
         maxResults: 5,
+<<<<<<< HEAD
         timeoutSeconds: 30
       }
     }
   }
+=======
+        timeoutSeconds: 30,
+      },
+    },
+  },
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 }
 ```
 

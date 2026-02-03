@@ -37,6 +37,10 @@ openclaw sandbox list --json     # JSON output
 ```
 
 **Output includes:**
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - Container name and status (running/stopped)
 - Docker image and whether it matches config
 - Age (time since creation)
@@ -56,6 +60,10 @@ openclaw sandbox recreate --all --force        # Skip confirmation
 ```
 
 **Options:**
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `--all`: Recreate all sandbox containers
 - `--session <key>`: Recreate container for specific session
 - `--agent <id>`: Recreate containers for specific agent
@@ -97,7 +105,10 @@ openclaw sandbox recreate --all
 openclaw sandbox recreate --agent family
 ```
 
+<<<<<<< HEAD
 
+=======
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ### For a specific agent only
 
 ```bash
@@ -108,6 +119,10 @@ openclaw sandbox recreate --agent alfred
 ## Why is this needed?
 
 **Problem:** When you update sandbox Docker images or configuration:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - Existing containers continue running with old settings
 - Containers are only pruned after 24h of inactivity
 - Regularly-used agents keep old containers running indefinitely
@@ -126,6 +141,7 @@ Sandbox settings live in `~/.openclaw/openclaw.json` under `agents.defaults.sand
   "agents": {
     "defaults": {
       "sandbox": {
+<<<<<<< HEAD
         "mode": "all",                    // off, non-main, all
         "scope": "agent",                 // session, agent, shared
         "docker": {
@@ -140,6 +156,22 @@ Sandbox settings live in `~/.openclaw/openclaw.json` under `agents.defaults.sand
       }
     }
   }
+=======
+        "mode": "all", // off, non-main, all
+        "scope": "agent", // session, agent, shared
+        "docker": {
+          "image": "openclaw-sandbox:bookworm-slim",
+          "containerPrefix": "openclaw-sbx-",
+          // ... more Docker options
+        },
+        "prune": {
+          "idleHours": 24, // Auto-prune after 24h idle
+          "maxAgeDays": 7, // Auto-prune after 7 days
+        },
+      },
+    },
+  },
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 }
 ```
 

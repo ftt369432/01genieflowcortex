@@ -20,11 +20,15 @@ export default defineConfig({
     hookTimeout: isWindows ? 180_000 : 120_000,
     pool: "forks",
     maxWorkers: isCI ? ciWorkers : localWorkers,
+<<<<<<< HEAD
     include: [
       "src/**/*.test.ts",
       "extensions/**/*.test.ts",
       "test/format-error.test.ts",
     ],
+=======
+    include: ["src/**/*.test.ts", "extensions/**/*.test.ts", "test/format-error.test.ts"],
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
     setupFiles: ["test/setup.ts"],
     exclude: [
       "dist/**",

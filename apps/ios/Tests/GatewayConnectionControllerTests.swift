@@ -1,6 +1,9 @@
 import OpenClawKit
+<<<<<<< HEAD
 import AVFoundation
 import CoreLocation
+=======
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 import Foundation
 import Testing
 import UIKit
@@ -78,6 +81,7 @@ private func withUserDefaults<T>(_ updates: [String: Any?], _ body: () throws ->
             #expect(commands.contains(OpenClawLocationCommand.get.rawValue))
         }
     }
+<<<<<<< HEAD
 
     @Test @MainActor func currentCommandsExcludeSystemExecButKeepNotify() {
         withUserDefaults([
@@ -115,4 +119,6 @@ private func withUserDefaults<T>(_ updates: [String: Any?], _ body: () throws ->
         #expect(permissions["location"] == true)
         #expect(permissions["screenRecording"] == false)
     }
+=======
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 }

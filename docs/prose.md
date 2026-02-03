@@ -4,7 +4,13 @@ read_when:
   - You want to run or write .prose workflows
   - You want to enable the OpenProse plugin
   - You need to understand state storage
+<<<<<<< HEAD
 ---
+=======
+title: "OpenProse"
+---
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 # OpenProse
 
 OpenProse is a portable, markdown-first workflow format for orchestrating AI sessions. In OpenClaw it ships as a plugin that installs an OpenProse skill pack plus a `/prose` slash command. Programs live in `.prose` files and can spawn multiple sub-agents with explicit control flow.
@@ -104,6 +110,10 @@ OpenProse supports multiple state backends:
 - **postgres** (experimental): requires `psql` and a connection string
 
 Notes:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - sqlite/postgres are opt-in and experimental.
 - postgres credentials flow into subagent logs; use a dedicated, least-privileged DB.
 
@@ -116,11 +126,19 @@ Direct URLs are fetched as-is. This uses the `web_fetch` tool (or `exec` for POS
 
 OpenProse programs map to OpenClaw primitives:
 
+<<<<<<< HEAD
 | OpenProse concept | OpenClaw tool |
 | --- | --- |
 | Spawn session / Task tool | `sessions_spawn` |
 | File read/write | `read` / `write` |
 | Web fetch | `web_fetch` |
+=======
+| OpenProse concept         | OpenClaw tool    |
+| ------------------------- | ---------------- |
+| Spawn session / Task tool | `sessions_spawn` |
+| File read/write           | `read` / `write` |
+| Web fetch                 | `web_fetch`      |
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 
 If your tool allowlist blocks these tools, OpenProse programs will fail. See [Skills config](/tools/skills-config).
 

@@ -2,7 +2,13 @@
 summary: "TypeBox schemas as the single source of truth for the gateway protocol"
 read_when:
   - Updating protocol schemas or codegen
+<<<<<<< HEAD
 ---
+=======
+title: "TypeBox"
+---
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 # TypeBox as protocol source of truth
 
 Last updated: 2026-01-10
@@ -40,6 +46,7 @@ Client                    Gateway
 
 Common methods + events:
 
+<<<<<<< HEAD
 | Category | Examples | Notes |
 | --- | --- | --- |
 | Core | `connect`, `health`, `status` | `connect` must be first |
@@ -48,6 +55,16 @@ Common methods + events:
 | Sessions | `sessions.list`, `sessions.patch`, `sessions.delete` | session admin |
 | Nodes | `node.list`, `node.invoke`, `node.pair.*` | Gateway WS + node actions |
 | Events | `tick`, `presence`, `agent`, `chat`, `health`, `shutdown` | server push |
+=======
+| Category  | Examples                                                  | Notes                              |
+| --------- | --------------------------------------------------------- | ---------------------------------- |
+| Core      | `connect`, `health`, `status`                             | `connect` must be first            |
+| Messaging | `send`, `poll`, `agent`, `agent.wait`                     | side-effects need `idempotencyKey` |
+| Chat      | `chat.history`, `chat.send`, `chat.abort`, `chat.inject`  | WebChat uses these                 |
+| Sessions  | `sessions.list`, `sessions.patch`, `sessions.delete`      | session admin                      |
+| Nodes     | `node.list`, `node.invoke`, `node.pair.*`                 | Gateway WS + node actions          |
+| Events    | `tick`, `presence`, `agent`, `chat`, `health`, `shutdown` | server push                        |
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 
 Authoritative list lives in `src/gateway/server.ts` (`METHODS`, `EVENTS`).
 
@@ -114,7 +131,16 @@ Hello-ok response:
     "protocol": 2,
     "server": { "version": "dev", "connId": "ws-1" },
     "features": { "methods": ["health"], "events": ["tick"] },
+<<<<<<< HEAD
     "snapshot": { "presence": [], "health": {}, "stateVersion": { "presence": 0, "health": 0 }, "uptimeMs": 0 },
+=======
+    "snapshot": {
+      "presence": [],
+      "health": {},
+      "stateVersion": { "presence": 0, "health": 0 },
+      "uptimeMs": 0
+    },
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
     "policy": { "maxPayload": 1048576, "maxBufferedBytes": 1048576, "tickIntervalMs": 30000 }
   }
 }
@@ -146,6 +172,7 @@ import { WebSocket } from "ws";
 const ws = new WebSocket("ws://127.0.0.1:18789");
 
 ws.on("open", () => {
+<<<<<<< HEAD
   ws.send(JSON.stringify({
     type: "req",
     id: "c1",
@@ -162,6 +189,26 @@ ws.on("open", () => {
       }
     }
   }));
+=======
+  ws.send(
+    JSON.stringify({
+      type: "req",
+      id: "c1",
+      method: "connect",
+      params: {
+        minProtocol: 3,
+        maxProtocol: 3,
+        client: {
+          id: "cli",
+          displayName: "example",
+          version: "dev",
+          platform: "node",
+          mode: "cli",
+        },
+      },
+    }),
+  );
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 });
 
 ws.on("message", (data) => {
@@ -180,7 +227,11 @@ ws.on("message", (data) => {
 
 Example: add a new `system.echo` request that returns `{ ok: true, text }`.
 
+<<<<<<< HEAD
 1) **Schema (source of truth)**
+=======
+1. **Schema (source of truth)**
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 
 Add to `src/gateway/protocol/schema.ts`:
 
@@ -208,16 +259,27 @@ export type SystemEchoParams = Static<typeof SystemEchoParamsSchema>;
 export type SystemEchoResult = Static<typeof SystemEchoResultSchema>;
 ```
 
+<<<<<<< HEAD
 2) **Validation**
+=======
+2. **Validation**
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 
 In `src/gateway/protocol/index.ts`, export an AJV validator:
 
 ```ts
+<<<<<<< HEAD
 export const validateSystemEchoParams =
   ajv.compile<SystemEchoParams>(SystemEchoParamsSchema);
 ```
 
 3) **Server behavior**
+=======
+export const validateSystemEchoParams = ajv.compile<SystemEchoParams>(SystemEchoParamsSchema);
+```
+
+3. **Server behavior**
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 
 Add a handler in `src/gateway/server-methods/system.ts`:
 
@@ -233,13 +295,21 @@ export const systemHandlers: GatewayRequestHandlers = {
 Register it in `src/gateway/server-methods.ts` (already merges `systemHandlers`),
 then add `"system.echo"` to `METHODS` in `src/gateway/server.ts`.
 
+<<<<<<< HEAD
 4) **Regenerate**
+=======
+4. **Regenerate**
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 
 ```bash
 pnpm protocol:check
 ```
 
+<<<<<<< HEAD
 5) **Tests + docs**
+=======
+5. **Tests + docs**
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 
 Add a server test in `src/gateway/server.*.test.ts` and note the method in docs.
 
@@ -276,6 +346,12 @@ published raw file is typically available at:
 
 ## When you change schemas
 
+<<<<<<< HEAD
 1) Update the TypeBox schemas.
 2) Run `pnpm protocol:check`.
 3) Commit the regenerated schema + Swift models.
+=======
+1. Update the TypeBox schemas.
+2. Run `pnpm protocol:check`.
+3. Commit the regenerated schema + Swift models.
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3

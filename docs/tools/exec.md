@@ -3,6 +3,10 @@ summary: "Exec tool usage, stdin modes, and TTY support"
 read_when:
   - Using or modifying the exec tool
   - Debugging stdin or TTY behavior
+<<<<<<< HEAD
+=======
+title: "Exec Tool"
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ---
 
 # Exec tool
@@ -27,6 +31,10 @@ Background sessions are scoped per agent; `process` only sees sessions from the 
 - `elevated` (bool): request elevated mode (gateway host); `security=full` is only forced when elevated resolves to `full`
 
 Notes:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `host` defaults to `sandbox`.
 - `elevated` is ignored when sandboxing is off (exec already runs on the host).
 - `gateway`/`node` approvals are controlled by `~/.openclaw/exec-approvals.json`.
@@ -34,6 +42,11 @@ Notes:
 - If multiple nodes are available, set `exec.node` or `tools.exec.node` to select one.
 - On non-Windows hosts, exec uses `SHELL` when set; if `SHELL` is `fish`, it prefers `bash` (or `sh`)
   from `PATH` to avoid fish-incompatible scripts, then falls back to `SHELL` if neither exists.
+<<<<<<< HEAD
+=======
+- Host execution (`gateway`/`node`) rejects `env.PATH` and loader overrides (`LD_*`/`DYLD_*`) to
+  prevent binary hijacking or injected code.
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - Important: sandboxing is **off by default**. If sandboxing is off, `host=sandbox` runs directly on
   the gateway host (no container) and **does not require approvals**. To require approvals, run with
   `host=gateway` and configure exec approvals (or enable sandboxing).
@@ -50,28 +63,49 @@ Notes:
 - `tools.exec.safeBins`: stdin-only safe binaries that can run without explicit allowlist entries.
 
 Example:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ```json5
 {
   tools: {
     exec: {
+<<<<<<< HEAD
       pathPrepend: ["~/bin", "/opt/oss/bin"]
     }
   }
+=======
+      pathPrepend: ["~/bin", "/opt/oss/bin"],
+    },
+  },
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 }
 ```
 
 ### PATH handling
 
+<<<<<<< HEAD
 - `host=gateway`: merges your login-shell `PATH` into the exec environment (unless the exec call
   already sets `env.PATH`). The daemon itself still runs with a minimal `PATH`:
+=======
+- `host=gateway`: merges your login-shell `PATH` into the exec environment. `env.PATH` overrides are
+  rejected for host execution. The daemon itself still runs with a minimal `PATH`:
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
   - macOS: `/opt/homebrew/bin`, `/usr/local/bin`, `/usr/bin`, `/bin`
   - Linux: `/usr/local/bin`, `/usr/bin`, `/bin`
 - `host=sandbox`: runs `sh -lc` (login shell) inside the container, so `/etc/profile` may reset `PATH`.
   OpenClaw prepends `env.PATH` after profile sourcing via an internal env var (no shell interpolation);
   `tools.exec.pathPrepend` applies here too.
+<<<<<<< HEAD
 - `host=node`: only env overrides you pass are sent to the node. `tools.exec.pathPrepend` only applies
   if the exec call already sets `env.PATH`. Headless node hosts accept `PATH` only when it prepends
   the node host PATH (no replacement). macOS nodes drop `PATH` overrides entirely.
+=======
+- `host=node`: only non-blocked env overrides you pass are sent to the node. `env.PATH` overrides are
+  rejected for host execution. Headless node hosts accept `PATH` only when it prepends the node host
+  PATH (no replacement). macOS nodes drop `PATH` overrides entirely.
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 
 Per-agent node binding (use the agent list index in config):
 
@@ -88,6 +122,10 @@ Use `/exec` to set **per-session** defaults for `host`, `security`, `ask`, and `
 Send `/exec` with no arguments to show the current values.
 
 Example:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ```
 /exec host=gateway security=allowlist ask=on-miss node=mac-1
 ```
@@ -119,17 +157,31 @@ allowlist mode.
 ## Examples
 
 Foreground:
+<<<<<<< HEAD
 ```json
 {"tool":"exec","command":"ls -la"}
 ```
 
 Background + poll:
+=======
+
+```json
+{ "tool": "exec", "command": "ls -la" }
+```
+
+Background + poll:
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ```json
 {"tool":"exec","command":"npm run build","yieldMs":1000}
 {"tool":"process","action":"poll","sessionId":"<id>"}
 ```
 
 Send keys (tmux-style):
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ```json
 {"tool":"process","action":"send-keys","sessionId":"<id>","keys":["Enter"]}
 {"tool":"process","action":"send-keys","sessionId":"<id>","keys":["C-c"]}
@@ -137,6 +189,7 @@ Send keys (tmux-style):
 ```
 
 Submit (send CR only):
+<<<<<<< HEAD
 ```json
 {"tool":"process","action":"submit","sessionId":"<id>"}
 ```
@@ -144,6 +197,17 @@ Submit (send CR only):
 Paste (bracketed by default):
 ```json
 {"tool":"process","action":"paste","sessionId":"<id>","text":"line1\nline2\n"}
+=======
+
+```json
+{ "tool": "process", "action": "submit", "sessionId": "<id>" }
+```
+
+Paste (bracketed by default):
+
+```json
+{ "tool": "process", "action": "paste", "sessionId": "<id>", "text": "line1\nline2\n" }
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ```
 
 ## apply_patch (experimental)
@@ -155,13 +219,23 @@ Enable it explicitly:
 {
   tools: {
     exec: {
+<<<<<<< HEAD
       applyPatch: { enabled: true, allowModels: ["gpt-5.2"] }
     }
   }
+=======
+      applyPatch: { enabled: true, allowModels: ["gpt-5.2"] },
+    },
+  },
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 }
 ```
 
 Notes:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - Only available for OpenAI/OpenAI Codex models.
 - Tool policy still applies; `allow: ["exec"]` implicitly allows `apply_patch`.
 - Config lives under `tools.exec.applyPatch`.

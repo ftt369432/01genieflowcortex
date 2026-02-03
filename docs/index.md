@@ -2,6 +2,7 @@
 summary: "Top-level overview of OpenClaw, features, and purpose"
 read_when:
   - Introducing OpenClaw to newcomers
+<<<<<<< HEAD
 ---
 # OpenClaw 🦞
 
@@ -16,6 +17,30 @@ read_when:
 </p>
 
 
+=======
+title: "OpenClaw"
+---
+
+# OpenClaw 🦞
+
+> _"EXFOLIATE! EXFOLIATE!"_ — A space lobster, probably
+
+<p align="center">
+    <img
+        src="/assets/openclaw-logo-text-dark.png"
+        alt="OpenClaw"
+        width="500"
+        class="dark:hidden"
+    />
+    <img
+        src="/assets/openclaw-logo-text.png"
+        alt="OpenClaw"
+        width="500"
+        class="hidden dark:block"
+    />
+</p>
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 <p align="center">
   <strong>Any OS + WhatsApp/Telegram/Discord/iMessage gateway for AI agents (Pi).</strong><br />
   Plugins add Mattermost and more.
@@ -167,10 +192,17 @@ Example:
   channels: {
     whatsapp: {
       allowFrom: ["+15555550123"],
+<<<<<<< HEAD
       groups: { "*": { requireMention: true } }
     }
   },
   messages: { groupChat: { mentionPatterns: ["@openclaw"] } }
+=======
+      groups: { "*": { requireMention: true } },
+    },
+  },
+  messages: { groupChat: { mentionPatterns: ["@openclaw"] } },
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 }
 ```
 
@@ -178,7 +210,11 @@ Example:
 
 - Start here:
   - [Docs hubs (all pages linked)](/start/hubs)
+<<<<<<< HEAD
   - [Help](/help) ← *common fixes + troubleshooting*
+=======
+  - [Help](/help) ← _common fixes + troubleshooting_
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
   - [Configuration](/gateway/configuration)
   - [Configuration examples](/gateway/configuration-examples)
   - [Slash commands](/tools/slash-commands)
@@ -227,12 +263,21 @@ Example:
 
 ---
 
+<<<<<<< HEAD
 *"We're all just playing with our own prompts."* — an AI, probably high on tokens
 
 ## Credits
 
 - **Peter Steinberger** ([@steipete](https://twitter.com/steipete)) — Creator, lobster whisperer
 - **Mario Zechner** ([@badlogicc](https://twitter.com/badlogicgames)) — Pi creator, security pen-tester
+=======
+_"We're all just playing with our own prompts."_ — an AI, probably high on tokens
+
+## Credits
+
+- **Peter Steinberger** ([@steipete](https://x.com/steipete)) — Creator, lobster whisperer
+- **Mario Zechner** ([@badlogicc](https://x.com/badlogicgames)) — Pi creator, security pen-tester
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - **Clawd** — The space lobster who demanded a better name
 
 ## Core Contributors
@@ -246,4 +291,8 @@ MIT — Free as a lobster in the ocean 🦞
 
 ---
 
+<<<<<<< HEAD
 *"We're all just playing with our own prompts."* — An AI, probably high on tokens
+=======
+_"We're all just playing with our own prompts."_ — An AI, probably high on tokens
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3

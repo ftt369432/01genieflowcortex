@@ -3,6 +3,10 @@ summary: "CLI reference for `openclaw voicecall` (voice-call plugin command surf
 read_when:
   - You use the voice-call plugin and want the CLI entry points
   - You want quick examples for `voicecall call|continue|status|tail|expose`
+<<<<<<< HEAD
+=======
+title: "voicecall"
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ---
 
 # `openclaw voicecall`
@@ -10,6 +14,10 @@ read_when:
 `voicecall` is a plugin-provided command. It only appears if the voice-call plugin is installed and enabled.
 
 Primary doc:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - Voice-call plugin: [Voice Call](/plugins/voice-call)
 
 ## Common commands
@@ -30,4 +38,7 @@ openclaw voicecall unexpose
 ```
 
 Security note: only expose the webhook endpoint to networks you trust. Prefer Tailscale Serve over Funnel when possible.
+<<<<<<< HEAD
 
+=======
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3

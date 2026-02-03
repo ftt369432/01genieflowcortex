@@ -1,9 +1,16 @@
 import { expect } from "vitest";
+<<<<<<< HEAD
 
 import { normalizeChatType } from "../../src/channels/chat-type.js";
 import { resolveConversationLabel } from "../../src/channels/conversation-label.js";
 import { validateSenderIdentity } from "../../src/channels/sender-identity.js";
 import type { MsgContext } from "../../src/auto-reply/templating.js";
+=======
+import type { MsgContext } from "../../src/auto-reply/templating.js";
+import { normalizeChatType } from "../../src/channels/chat-type.js";
+import { resolveConversationLabel } from "../../src/channels/conversation-label.js";
+import { validateSenderIdentity } from "../../src/channels/sender-identity.js";
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 
 export function expectInboundContextContract(ctx: MsgContext) {
   expect(validateSenderIdentity(ctx)).toEqual([]);

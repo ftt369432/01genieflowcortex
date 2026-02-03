@@ -4,7 +4,13 @@ read_when:
   - You are changing markdown formatting or chunking for outbound channels
   - You are adding a new channel formatter or style mapping
   - You are debugging formatting regressions across channels
+<<<<<<< HEAD
 ---
+=======
+title: "Markdown Formatting"
+---
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 # Markdown formatting
 
 OpenClaw formats outbound Markdown by converting it into a shared intermediate
@@ -47,12 +53,17 @@ IR (schematic):
 ```json
 {
   "text": "Hello world — see docs.",
+<<<<<<< HEAD
   "styles": [
     { "start": 6, "end": 11, "style": "bold" }
   ],
   "links": [
     { "start": 19, "end": 23, "href": "https://docs.openclaw.ai" }
   ]
+=======
+  "styles": [{ "start": 6, "end": 11, "style": "bold" }],
+  "links": [{ "start": 19, "end": 23, "href": "https://docs.openclaw.ai" }]
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 }
 ```
 

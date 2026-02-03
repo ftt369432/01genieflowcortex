@@ -3,6 +3,10 @@ summary: "Troubleshooting hub: symptoms → checks → fixes"
 read_when:
   - You see an error and want the fix path
   - The installer says “success” but the CLI doesn’t work
+<<<<<<< HEAD
+=======
+title: "Troubleshooting"
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ---
 
 # Troubleshooting
@@ -38,13 +42,21 @@ Almost always a Node/npm PATH issue. Start here:
 Re-run the installer in verbose mode to see the full trace and npm output:
 
 ```bash
+<<<<<<< HEAD
 curl -fsSL https://openclaw.bot/install.sh | bash -s -- --verbose
+=======
+curl -fsSL https://openclaw.ai/install.sh | bash -s -- --verbose
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ```
 
 For beta installs:
 
 ```bash
+<<<<<<< HEAD
 curl -fsSL https://openclaw.bot/install.sh | bash -s -- --beta --verbose
+=======
+curl -fsSL https://openclaw.ai/install.sh | bash -s -- --beta --verbose
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 ```
 
 You can also set `OPENCLAW_VERBOSE=1` instead of the flag.

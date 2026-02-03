@@ -3,7 +3,13 @@ summary: "Skills config schema and examples"
 read_when:
   - Adding or modifying skills config
   - Adjusting bundled allowlist or install behavior
+<<<<<<< HEAD
 ---
+=======
+title: "Skills Config"
+---
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 # Skills Config
 
 All skills-related configuration lives under `skills` in `~/.openclaw/openclaw.json`.
@@ -13,6 +19,7 @@ All skills-related configuration lives under `skills` in `~/.openclaw/openclaw.j
   skills: {
     allowBundled: ["gemini", "peekaboo"],
     load: {
+<<<<<<< HEAD
       extraDirs: [
         "~/Projects/agent-scripts/skills",
         "~/Projects/oss/some-skill-pack/skills"
@@ -23,12 +30,22 @@ All skills-related configuration lives under `skills` in `~/.openclaw/openclaw.j
     install: {
       preferBrew: true,
       nodeManager: "npm" // npm | pnpm | yarn | bun (Gateway runtime still Node; bun not recommended)
+=======
+      extraDirs: ["~/Projects/agent-scripts/skills", "~/Projects/oss/some-skill-pack/skills"],
+      watch: true,
+      watchDebounceMs: 250,
+    },
+    install: {
+      preferBrew: true,
+      nodeManager: "npm", // npm | pnpm | yarn | bun (Gateway runtime still Node; bun not recommended)
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
     },
     entries: {
       "nano-banana-pro": {
         enabled: true,
         apiKey: "GEMINI_KEY_HERE",
         env: {
+<<<<<<< HEAD
           GEMINI_API_KEY: "GEMINI_KEY_HERE"
         }
       },
@@ -36,6 +53,15 @@ All skills-related configuration lives under `skills` in `~/.openclaw/openclaw.j
       sag: { enabled: false }
     }
   }
+=======
+          GEMINI_API_KEY: "GEMINI_KEY_HERE",
+        },
+      },
+      peekaboo: { enabled: true },
+      sag: { enabled: false },
+    },
+  },
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 }
 ```
 
@@ -53,6 +79,10 @@ All skills-related configuration lives under `skills` in `~/.openclaw/openclaw.j
 - `entries.<skillKey>`: per-skill overrides.
 
 Per-skill fields:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `enabled`: set `false` to disable a skill even if it’s bundled/installed.
 - `env`: environment variables injected for the agent run (only if not already set).
 - `apiKey`: optional convenience for skills that declare a primary env var.
@@ -69,6 +99,10 @@ When a session is **sandboxed**, skill processes run inside Docker. The sandbox
 does **not** inherit the host `process.env`.
 
 Use one of:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `agents.defaults.sandbox.docker.env` (or per-agent `agents.list[].sandbox.docker.env`)
 - bake the env into your custom sandbox image
 

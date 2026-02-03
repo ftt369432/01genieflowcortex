@@ -2,7 +2,11 @@ name: Auto response
 
 on:
   issues:
+<<<<<<< HEAD
     types: [labeled]
+=======
+    types: [opened, edited, labeled]
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
   pull_request_target:
     types: [labeled]
 
@@ -31,22 +35,64 @@ jobs:
                 label: "r: skill",
                 close: true,
                 message:
+<<<<<<< HEAD
                   "Thanks for the contribution! New skills should be published to Clawdhub for everyone to use. We’re keeping the core lean on skills, so I’m closing this out.",
+=======
+                  "Thanks for the contribution! New skills should be published to [Clawhub](https://clawhub.ai) for everyone to use. We’re keeping the core lean on skills, so I’m closing this out.",
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
               },
               {
                 label: "r: support",
                 close: true,
                 message:
+<<<<<<< HEAD
                   "Please use our support server https://molt.bot/discord and ask in #help or #users-helping-users to resolve this, or follow the stuck FAQ at https://docs.molt.bot/help/faq#im-stuck-whats-the-fastest-way-to-get-unstuck.",
+=======
+                  "Please use [our support server](https://discord.gg/clawd) and ask in #help or #users-helping-users to resolve this, or follow the stuck FAQ at https://docs.openclaw.ai/help/faq#im-stuck-whats-the-fastest-way-to-get-unstuck.",
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
               },
               {
                 label: "r: third-party-extension",
                 close: true,
                 message:
+<<<<<<< HEAD
                   "This would be better made as a third-party extension with our SDK that you maintain yourself. Docs: https://docs.molt.bot/plugin.",
               },
             ];
 
+=======
+                  "This would be better made as a third-party extension with our SDK that you maintain yourself. Docs: https://docs.openclaw.ai/plugin.",
+              },
+              {
+                label: "r: moltbook",
+                close: true,
+                lock: true,
+                lockReason: "off-topic",
+                message:
+                  "OpenClaw is not affiliated with Moltbook, and issues related to Moltbook should not be submitted here.",
+              },
+            ];
+
+            const issue = context.payload.issue;
+            if (issue) {
+              const title = issue.title ?? "";
+              const body = issue.body ?? "";
+              const haystack = `${title}\n${body}`.toLowerCase();
+              const hasLabel = (issue.labels ?? []).some((label) =>
+                typeof label === "string" ? label === "r: moltbook" : label?.name === "r: moltbook",
+              );
+              if (haystack.includes("moltbook") && !hasLabel) {
+                await github.rest.issues.addLabels({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  issue_number: issue.number,
+                  labels: ["r: moltbook"],
+                });
+                return;
+              }
+            }
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
             const labelName = context.payload.label?.name;
             if (!labelName) {
               return;
@@ -77,3 +123,15 @@ jobs:
                 state: "closed",
               });
             }
+<<<<<<< HEAD
+=======
+
+            if (rule.lock) {
+              await github.rest.issues.lock({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: issueNumber,
+                lock_reason: rule.lockReason ?? "resolved",
+              });
+            }
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3

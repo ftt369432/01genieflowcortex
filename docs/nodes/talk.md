@@ -3,6 +3,7 @@ summary: "Talk mode: continuous speech conversations with ElevenLabs TTS"
 read_when:
   - Implementing Talk mode on macOS/iOS/Android
   - Changing voice/TTS/interrupt behavior
+<<<<<<< HEAD
 ---
 # Talk Mode
 
@@ -13,6 +14,22 @@ Talk mode is a continuous voice conversation loop:
 4) Speak it via ElevenLabs (streaming playback)
 
 ## Behavior (macOS)
+=======
+title: "Talk Mode"
+---
+
+# Talk Mode
+
+Talk mode is a continuous voice conversation loop:
+
+1. Listen for speech
+2. Send transcript to the model (main session, chat.send)
+3. Wait for the response
+4. Speak it via ElevenLabs (streaming playback)
+
+## Behavior (macOS)
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - **Always-on overlay** while Talk mode is enabled.
 - **Listening → Thinking → Speaking** phase transitions.
 - On a **short pause** (silence window), the current transcript is sent.
@@ -20,6 +37,7 @@ Talk mode is a continuous voice conversation loop:
 - **Interrupt on speech** (default on): if the user starts talking while the assistant is speaking, we stop playback and note the interruption timestamp for the next prompt.
 
 ## Voice directives in replies
+<<<<<<< HEAD
 The assistant may prefix its reply with a **single JSON line** to control voice:
 
 ```json
@@ -27,6 +45,17 @@ The assistant may prefix its reply with a **single JSON line** to control voice:
 ```
 
 Rules:
+=======
+
+The assistant may prefix its reply with a **single JSON line** to control voice:
+
+```json
+{ "voice": "<voice-id>", "once": true }
+```
+
+Rules:
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - First non-empty line only.
 - Unknown keys are ignored.
 - `once: true` applies to the current reply only.
@@ -34,6 +63,10 @@ Rules:
 - The JSON line is stripped before TTS playback.
 
 Supported keys:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `voice` / `voice_id` / `voiceId`
 - `model` / `model_id` / `modelId`
 - `speed`, `rate` (WPM), `stability`, `similarity`, `style`, `speakerBoost`
@@ -41,6 +74,7 @@ Supported keys:
 - `once`
 
 ## Config (`~/.openclaw/openclaw.json`)
+<<<<<<< HEAD
 ```json5
 {
   "talk": {
@@ -50,10 +84,26 @@ Supported keys:
     "apiKey": "elevenlabs_api_key",
     "interruptOnSpeech": true
   }
+=======
+
+```json5
+{
+  talk: {
+    voiceId: "elevenlabs_voice_id",
+    modelId: "eleven_v3",
+    outputFormat: "mp3_44100_128",
+    apiKey: "elevenlabs_api_key",
+    interruptOnSpeech: true,
+  },
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 }
 ```
 
 Defaults:
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - `interruptOnSpeech`: true
 - `voiceId`: falls back to `ELEVENLABS_VOICE_ID` / `SAG_VOICE_ID` (or first ElevenLabs voice when API key is available)
 - `modelId`: defaults to `eleven_v3` when unset
@@ -61,6 +111,10 @@ Defaults:
 - `outputFormat`: defaults to `pcm_44100` on macOS/iOS and `pcm_24000` on Android (set `mp3_*` to force MP3 streaming)
 
 ## macOS UI
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - Menu bar toggle: **Talk**
 - Config tab: **Talk Mode** group (voice id + interrupt toggle)
 - Overlay:
@@ -71,6 +125,10 @@ Defaults:
   - Click X: exit Talk mode
 
 ## Notes
+<<<<<<< HEAD
+=======
+
+>>>>>>> d5593d647c2f1aed1fef6f938f4d6ae95a503af3
 - Requires Speech + Microphone permissions.
 - Uses `chat.send` against session key `main`.
 - TTS uses ElevenLabs streaming API with `ELEVENLABS_API_KEY` and incremental playback on macOS/iOS/Android for lower latency.
